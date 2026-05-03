@@ -121,7 +121,637 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 906
+        width: 179
+        height: 179
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 589a7e8cd8da2084da5ad04eff416c1c
+      internalID: 581022786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 907
+        width: 172
+        height: 182
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 347298ca4b963474cbf00b2fd71cad82
+      internalID: 397463666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 910
+        width: 170
+        height: 182
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc63e1b0a1f203445a846d042595a552
+      internalID: 125070077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 909
+        width: 171
+        height: 185
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12a9e9af447395049b06ceeac7f5af09
+      internalID: -1109468160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 910
+        width: 169
+        height: 181
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f72f713f9533ba4bb1d3a93be14f9db
+      internalID: 1505265496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 910
+        width: 173
+        height: 180
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51d84517325ac544d8f74a80ca57916c
+      internalID: -1074265609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_6
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 685
+        width: 172
+        height: 174
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f7d6b67312e17e448eb62b7dc5c9327
+      internalID: 1001696938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 685
+        width: 169
+        height: 174
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d9554264e89092449b17ee7c09c3fc9
+      internalID: 1643536169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 685
+        width: 164
+        height: 179
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e7910855e21534191b3e1b3f865603
+      internalID: 16816370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 685
+        width: 165
+        height: 177
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f4be36bc468b924e9223ca5c87586cf
+      internalID: -982746350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_10
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 684
+        width: 162
+        height: 178
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7384ccb17783074789ce98358480e77
+      internalID: 1418504646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_11
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 684
+        width: 160
+        height: 175
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67a6dfd28d3040a439c90522e6012b05
+      internalID: 1230574263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 475
+        width: 189
+        height: 169
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 565fefee9f12005469cb68bfc0ec7c5e
+      internalID: 1332659994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 475
+        width: 185
+        height: 169
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ded026825b1e1c24694bbb0e0183f24f
+      internalID: -1816193854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 474
+        width: 172
+        height: 173
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bec54237f2593484698df5a377cb56fc
+      internalID: 1180349353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 474
+        width: 211
+        height: 165
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 623e27df59e68e24fb29d884919f1340
+      internalID: 873786905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_16
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 474
+        width: 183
+        height: 161
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 689ffa92595fc8345a573f24e7e21209
+      internalID: -1298109172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 474
+        width: 156
+        height: 161
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c706c8efa8324da40b67ff6a90a1ccdb
+      internalID: 1466136751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 262
+        width: 153
+        height: 163
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92d2e0e44a8f17b4984fd2a0822f0c7a
+      internalID: -829520692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 263
+        width: 146
+        height: 165
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 836586fb8b012dc41926687982a5f98a
+      internalID: -107025643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_20
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 262
+        width: 147
+        height: 163
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a56a63d9579631e4ba6c6b5a70f49051
+      internalID: 2044313687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_21
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 261
+        width: 140
+        height: 163
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b61d230f8728714eb2154bba7f8f270
+      internalID: 2020107550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_22
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 260
+        width: 141
+        height: 160
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70ce07249ca337a4fa33bd38b6ebd5e4
+      internalID: -765079190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_23
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 257
+        width: 146
+        height: 163
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a02d7000ae08874d89e1f21b12e85dd
+      internalID: 1265699163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_24
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 58
+        width: 140
+        height: 164
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 446784080e0b86641b3796be32738f8d
+      internalID: -1080119790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_25
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 57
+        width: 160
+        height: 126
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efb87b42959f4464bb65e09ea1fca4e9
+      internalID: -166562062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_26
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 52
+        width: 179
+        height: 112
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec9f469eb1bfd354f82fec876f1be12a
+      internalID: 1849029688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_27
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 54
+        width: 193
+        height: 102
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7b63d1cc5bbc1f4084f9331aae165fc
+      internalID: 945671665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_28
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 49
+        width: 194
+        height: 106
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4add099cf980fd4fac4f0ac387231dc
+      internalID: 2130539254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tank_Cute_SpriteSheet_29
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 53
+        width: 206
+        height: 91
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f2d44abca7f6f14f94b8ba7ba165595
+      internalID: -354593083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +762,37 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Tank_Cute_SpriteSheet_0: 581022786
+      Tank_Cute_SpriteSheet_1: 397463666
+      Tank_Cute_SpriteSheet_10: 1418504646
+      Tank_Cute_SpriteSheet_11: 1230574263
+      Tank_Cute_SpriteSheet_12: 1332659994
+      Tank_Cute_SpriteSheet_13: -1816193854
+      Tank_Cute_SpriteSheet_14: 1180349353
+      Tank_Cute_SpriteSheet_15: 873786905
+      Tank_Cute_SpriteSheet_16: -1298109172
+      Tank_Cute_SpriteSheet_17: 1466136751
+      Tank_Cute_SpriteSheet_18: -829520692
+      Tank_Cute_SpriteSheet_19: -107025643
+      Tank_Cute_SpriteSheet_2: 125070077
+      Tank_Cute_SpriteSheet_20: 2044313687
+      Tank_Cute_SpriteSheet_21: 2020107550
+      Tank_Cute_SpriteSheet_22: -765079190
+      Tank_Cute_SpriteSheet_23: 1265699163
+      Tank_Cute_SpriteSheet_24: -1080119790
+      Tank_Cute_SpriteSheet_25: -166562062
+      Tank_Cute_SpriteSheet_26: 1849029688
+      Tank_Cute_SpriteSheet_27: 945671665
+      Tank_Cute_SpriteSheet_28: 2130539254
+      Tank_Cute_SpriteSheet_29: -354593083
+      Tank_Cute_SpriteSheet_3: -1109468160
+      Tank_Cute_SpriteSheet_4: 1505265496
+      Tank_Cute_SpriteSheet_5: -1074265609
+      Tank_Cute_SpriteSheet_6: 1001696938
+      Tank_Cute_SpriteSheet_7: 1643536169
+      Tank_Cute_SpriteSheet_8: 16816370
+      Tank_Cute_SpriteSheet_9: -982746350
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

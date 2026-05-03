@@ -121,7 +121,658 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 922
+        width: 146
+        height: 175
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f851f2757f46cc747b04f836357cc15d
+      internalID: -517586908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 922
+        width: 138
+        height: 176
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48d79dc03eec6d4e81d5e68ab7716ef
+      internalID: 1933900090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 922
+        width: 143
+        height: 175
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2908b26c5ed511d41b4d43264a042620
+      internalID: -677550994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 922
+        width: 138
+        height: 175
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35126831b3ee25745ab2b66ba40d330c
+      internalID: -1067295313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 922
+        width: 141
+        height: 175
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70fd4c7e3f04f754c89ab4178bf0437b
+      internalID: 182017292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 922
+        width: 139
+        height: 176
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1630ad561bb2e654a936753fb13d7ac7
+      internalID: 67844389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_6
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 707
+        width: 157
+        height: 166
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eb022d3f7bebc14ea1bea0af30ec467
+      internalID: 1777563693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_7
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 708
+        width: 161
+        height: 164
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8313e2a5a0ea6324ea799da521899eba
+      internalID: 523789094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 708
+        width: 159
+        height: 164
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a64195827a1450743afe6e9173f96680
+      internalID: -1819896179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 707
+        width: 158
+        height: 165
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfb1c04c5c29e674a830aeb60e5f198d
+      internalID: 730693326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_10
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 707
+        width: 157
+        height: 165
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae0f8e816875c724a910bb5b7c71f001
+      internalID: 430967537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_11
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 707
+        width: 159
+        height: 166
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9109809d58ef3874583be271c35487b1
+      internalID: 330206397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 484
+        width: 156
+        height: 164
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4257e6d2ab0f08a4f845d7270067339d
+      internalID: 1747669701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 483
+        width: 154
+        height: 167
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0d824eeac521c745b1ad2bb800431d2
+      internalID: -404375294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_14
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 484
+        width: 146
+        height: 162
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 871416fb6f502de4f8be77fa2e3ac18e
+      internalID: 1626664615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 474
+        width: 193
+        height: 215
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fefaa4e516a995d46921d4b5e8e60f1a
+      internalID: 196141138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 278
+        width: 148
+        height: 155
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac91bd362d0635c4d878bcdd78e33bee
+      internalID: -1288606146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_20
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 277
+        width: 143
+        height: 156
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3eaad1dd3cea4a44097ab1f209aca30e
+      internalID: -1505051260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_22
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 277
+        width: 148
+        height: 152
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3855a1c2991987a47b525679940b64ef
+      internalID: -1097020396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_24
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 70
+        width: 122
+        height: 157
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daeb403e830506448922d5cb5aac020b
+      internalID: -1256602556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_25
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 67
+        width: 166
+        height: 133
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54af50c344e224c4aa4b4fe9a90c24b2
+      internalID: -1512568907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_26
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 63
+        width: 175
+        height: 123
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92fed715fe70df24686cdbffb1c5ed18
+      internalID: -867429569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_27
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 61
+        width: 188
+        height: 102
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfe2fc3a4b15e6e4f81a6664ddff2e71
+      internalID: 1714487187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_29
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 53
+        width: 191
+        height: 97
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b858225a2f3eeb94ebe38a7a84e061aa
+      internalID: -669791245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_16
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 476
+        width: 177
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0781c1ada3d5f642a997277b145fe3c
+      internalID: -656604393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 278
+        width: 129
+        height: 155
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0e2c49298d50a419cd8c33c7af6061
+      internalID: 62006332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_21
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 278
+        width: 148
+        height: 151
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab571905057d99c418d3b33872cbcaf5
+      internalID: 709298317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_23
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 277
+        width: 131
+        height: 148
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19425c3d0954bae4b92420fc9aa1a72a
+      internalID: 1532452476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_28
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 54
+        width: 171
+        height: 106
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be524f4c3adc27f42800ec9514c689e1
+      internalID: 134347184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_30
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 474
+        width: 185
+        height: 215
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9d215ee4b245fb4ebc456c6c2698033
+      internalID: -1984946003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Cute_SpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 475
+        width: 157
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64d220d66b4516844986ded91c503f99
+      internalID: -301789866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +783,39 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Mage_Cute_SpriteSheet_0: -517586908
+      Mage_Cute_SpriteSheet_1: 1933900090
+      Mage_Cute_SpriteSheet_10: 430967537
+      Mage_Cute_SpriteSheet_11: 330206397
+      Mage_Cute_SpriteSheet_12: 1747669701
+      Mage_Cute_SpriteSheet_13: -404375294
+      Mage_Cute_SpriteSheet_14: 1626664615
+      Mage_Cute_SpriteSheet_15: 196141138
+      Mage_Cute_SpriteSheet_16: -656604393
+      Mage_Cute_SpriteSheet_17: -1288606146
+      Mage_Cute_SpriteSheet_18: 62006332
+      Mage_Cute_SpriteSheet_19: -301789866
+      Mage_Cute_SpriteSheet_2: -677550994
+      Mage_Cute_SpriteSheet_20: -1505051260
+      Mage_Cute_SpriteSheet_21: 709298317
+      Mage_Cute_SpriteSheet_22: -1097020396
+      Mage_Cute_SpriteSheet_23: 1532452476
+      Mage_Cute_SpriteSheet_24: -1256602556
+      Mage_Cute_SpriteSheet_25: -1512568907
+      Mage_Cute_SpriteSheet_26: -867429569
+      Mage_Cute_SpriteSheet_27: 1714487187
+      Mage_Cute_SpriteSheet_28: 134347184
+      Mage_Cute_SpriteSheet_29: -669791245
+      Mage_Cute_SpriteSheet_3: -1067295313
+      Mage_Cute_SpriteSheet_30: -1984946003
+      Mage_Cute_SpriteSheet_31: -1093377142
+      Mage_Cute_SpriteSheet_4: 182017292
+      Mage_Cute_SpriteSheet_5: 67844389
+      Mage_Cute_SpriteSheet_6: 1777563693
+      Mage_Cute_SpriteSheet_7: 523789094
+      Mage_Cute_SpriteSheet_8: -1819896179
+      Mage_Cute_SpriteSheet_9: 730693326
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

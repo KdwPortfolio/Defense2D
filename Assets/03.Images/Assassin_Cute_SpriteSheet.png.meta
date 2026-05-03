@@ -121,7 +121,637 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 924
+        width: 139
+        height: 173
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36c8b85bf42b1fe418cfd1090e66237f
+      internalID: 1484712437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 926
+        width: 150
+        height: 168
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c7ed15cebc3f84da48ff4a0a6096b8
+      internalID: -1664104481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 924
+        width: 144
+        height: 170
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21f683252614751419b03731a6673bf7
+      internalID: -1666168881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 925
+        width: 158
+        height: 167
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ba66450c3dda224e9228024438d1ca6
+      internalID: 1972854601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 926
+        width: 138
+        height: 166
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cba0847dc80b4f84887f620a9e648892
+      internalID: 1815692801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 926
+        width: 149
+        height: 166
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcb573df19b0cfc40a817014cf5d2ba7
+      internalID: -2004206658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_6
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 707
+        width: 138
+        height: 162
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9926701cacd571f4c833e3c08e0bc96e
+      internalID: -2041350549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_7
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 707
+        width: 133
+        height: 161
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afef28e5e9e03fb41bf429d20c82e85a
+      internalID: 1866130025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 705
+        width: 137
+        height: 161
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a7193603b74d8748b4a754e95080570
+      internalID: -71028262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 706
+        width: 138
+        height: 160
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb1b45a649240f945bf373cac259df62
+      internalID: 1003566270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_10
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 708
+        width: 140
+        height: 159
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f361fe6e2412f6a43bb670df143b4982
+      internalID: 1368561399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_11
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 706
+        width: 139
+        height: 160
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3ee30075c1769547bcc15dea315131e
+      internalID: -1915540192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 505
+        width: 160
+        height: 148
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc006f893640a2140878ad4c57f06a25
+      internalID: 1676827375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 500
+        width: 172
+        height: 149
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59ceccfbd88184846bf6e03a663a1184
+      internalID: 267943412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 496
+        width: 187
+        height: 149
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25c202c80961e014eb0c4f0831671eb1
+      internalID: -1643698353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_16
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 496
+        width: 213
+        height: 149
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf1a553e70dcef043879e9a1b1118a8b
+      internalID: -1274850873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 496
+        width: 200
+        height: 148
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e9aefe090eeea6499928e05641ae9d1
+      internalID: -197654223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 496
+        width: 158
+        height: 148
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0deb41c3fadc5f438af0a3976e728bf
+      internalID: -1136527132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 292
+        width: 136
+        height: 156
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fe6f1f51e8d8ac47bdebad2e5d41bf0
+      internalID: -398105457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_21
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 292
+        width: 133
+        height: 153
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5a90d195bcdd8247ab39f7d88ae0a42
+      internalID: -1656205128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_23
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 289
+        width: 131
+        height: 155
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a49276a927b07ec4097c4b40be5f7689
+      internalID: 1662154251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_25
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 288
+        width: 130
+        height: 154
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 587f5d1ec1551154985e2391d03a6056
+      internalID: -294590723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_27
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 287
+        width: 126
+        height: 154
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29e8d19f1bcc1984ea8d581f7be51c2b
+      internalID: 2120224842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_29
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 288
+        width: 126
+        height: 154
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 106a4eb7bf0467843bac1d03bcfc08ef
+      internalID: 1997463970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_31
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 83
+        width: 118
+        height: 158
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3ed7ec412dd9d843802b575fefea17b
+      internalID: 286405271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_33
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 81
+        width: 176
+        height: 115
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05e97ed467a190f40981a8ef3991b067
+      internalID: 1209140533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_34
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 75
+        width: 178
+        height: 109
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4caa1275d7165a74395c84d5a1a9869a
+      internalID: -1442878540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_35
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 69
+        width: 188
+        height: 110
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc90cdd14b1fb8b4d9098ad9e887dc25
+      internalID: 1585329759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_36
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 68
+        width: 183
+        height: 114
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 556a24e50e8cdaa439e93eaf371f8d4b
+      internalID: -1734217243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Assassin_Cute_SpriteSheet_37
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 62
+        width: 186
+        height: 105
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 359b08b04a7405f40bd69f7f05902342
+      internalID: 1504030667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +762,45 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Assassin_Cute_SpriteSheet_0: 1484712437
+      Assassin_Cute_SpriteSheet_1: -1664104481
+      Assassin_Cute_SpriteSheet_10: 1368561399
+      Assassin_Cute_SpriteSheet_11: -1915540192
+      Assassin_Cute_SpriteSheet_12: 1676827375
+      Assassin_Cute_SpriteSheet_13: 267943412
+      Assassin_Cute_SpriteSheet_14: -886799002
+      Assassin_Cute_SpriteSheet_15: -1643698353
+      Assassin_Cute_SpriteSheet_16: -1274850873
+      Assassin_Cute_SpriteSheet_17: -197654223
+      Assassin_Cute_SpriteSheet_18: -1136527132
+      Assassin_Cute_SpriteSheet_19: -398105457
+      Assassin_Cute_SpriteSheet_2: -1666168881
+      Assassin_Cute_SpriteSheet_20: -602966995
+      Assassin_Cute_SpriteSheet_21: -1656205128
+      Assassin_Cute_SpriteSheet_22: 1765818266
+      Assassin_Cute_SpriteSheet_23: 1662154251
+      Assassin_Cute_SpriteSheet_24: 711552820
+      Assassin_Cute_SpriteSheet_25: -294590723
+      Assassin_Cute_SpriteSheet_26: -670620083
+      Assassin_Cute_SpriteSheet_27: 2120224842
+      Assassin_Cute_SpriteSheet_28: 1145924104
+      Assassin_Cute_SpriteSheet_29: 1997463970
+      Assassin_Cute_SpriteSheet_3: 1972854601
+      Assassin_Cute_SpriteSheet_30: -2062356937
+      Assassin_Cute_SpriteSheet_31: 286405271
+      Assassin_Cute_SpriteSheet_32: -1946790352
+      Assassin_Cute_SpriteSheet_33: 1209140533
+      Assassin_Cute_SpriteSheet_34: -1442878540
+      Assassin_Cute_SpriteSheet_35: 1585329759
+      Assassin_Cute_SpriteSheet_36: -1734217243
+      Assassin_Cute_SpriteSheet_37: 1504030667
+      Assassin_Cute_SpriteSheet_4: 1815692801
+      Assassin_Cute_SpriteSheet_5: -2004206658
+      Assassin_Cute_SpriteSheet_6: -2041350549
+      Assassin_Cute_SpriteSheet_7: 1866130025
+      Assassin_Cute_SpriteSheet_8: -71028262
+      Assassin_Cute_SpriteSheet_9: 1003566270
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

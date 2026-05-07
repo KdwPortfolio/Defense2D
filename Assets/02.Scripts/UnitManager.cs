@@ -8,11 +8,14 @@ public class UnitManager : MonoBehaviour
     public StatSO statSO;
 
     Animator anim;
+    Rigidbody2D rb;
 
-    List<Collider2D> target;
+    GameObject firstEnemy;
 
-    bool isBlocked => target.Count > 0;
-    bool isKnockBacked = false;
+    bool isKnockBacked;
+
+    float closestPosX;
+    static float distance;
 
     int firstHealth;
     int health;
@@ -23,7 +26,10 @@ public class UnitManager : MonoBehaviour
     void Start()
     {
         anim = GetComponent<Animator>();
-        target = new List<Collider2D>();
+        rb = GetComponent<Rigidbody2D>();
+        firstEnemy = GetComponent<GameObject>();
+
+        closestPosX = 12f;
 
         firstHealth = statSO.health;
         health = statSO.health;
@@ -31,16 +37,21 @@ public class UnitManager : MonoBehaviour
         attackSpeed = statSO.attackSpeed;
         moveSpeed = statSO.moveSpeed;
 
-        Debug.Log(gameObject.name + "체력: " + health);
+        Debug.Log("[아군] " + gameObject.name + " 체력: " + health);
     }
 
     void Update()
     {
-        if (isBlocked == false)
-        {
-            Move();
-        }
+        //if (GetDistance() >= 2.0f)
+        //{
+        //    Move();
+        //}
+        //else
+        //{
+        //    Attack();
+        //}
 
+        DistanceEnemy();
     }
 
     void Move()
@@ -60,58 +71,67 @@ public class UnitManager : MonoBehaviour
         anim.SetBool("isAttack", true);
     }
 
-    public void GetHit(int enemyDamage)
+    void GetHit(int enemyDamage)
     {
         health -= enemyDamage;
         Debug.Log(gameObject.name + "체력: " + health);
 
         if (health <= 0)
         {
-            Die();
+            anim.SetBool("isDie", true);
         }
 
         if (health <= firstHealth * 0.4f && isKnockBacked == false)
         {
+            rb.AddForce(Vector2.left * Time.deltaTime * 100, ForceMode2D.Impulse);
+
             anim.SetBool("isGetHit", true);
             isKnockBacked = true;
         }
     }
 
-    void Die()
+    void DistanceEnemy()
     {
-        anim.SetBool("isDie", true);
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+        if (enemies.Length == 0)
+        {
+            return;
+        }
+        else
+        {
+            for (int i = 0; i < enemies.Length; i++)
+            {
+                if (Vector2.Distance(transform.position, enemies[i].transform.position) <= 3.0f)
+                {
+                    Attack();
+                }
+                else
+                {
+                    Move();
+                }
+
+                //float posX = enemies[i].gameObject.transform.position.x;
+
+                //if (posX < closestPosX)
+                //{
+                //    closestPosX = posX;
+                //    firstEnemy = enemies[i];
+                //}
+            }
+        }
+    }
+
+    public static float GetDistance()
+    {
+        return distance;
     }
 
     void OnTriggerEnter2D(Collider2D coll)
     {
-        if (coll.gameObject.CompareTag("Enemy").Equals(false))
+        if (coll.gameObject.CompareTag("EnemyAttack").Equals(true))
         {
-            return;
-        }
-
-        if (target.Contains(coll).Equals(false))
-        {
-            target.Add(coll);
-        }
-
-        Attack();
-    }
-
-    void OnTriggerExit2D(Collider2D coll)
-    {
-        if (coll.gameObject.CompareTag("Enemy").Equals(false))
-        {
-            return;
-        }
-
-        if (target.Contains(coll).Equals(true))
-        {
-            target.Remove(coll);
-        }
-
-        if (target.Count == 0)
-        {
-            Move();
+            GetHit(80);
         }
     }
 }

@@ -176,16 +176,16 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: isDie
+  - m_Name: isGetHit
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: hp
-    m_Type: 3
+  - m_Name: isDie
+    m_Type: 4
     m_DefaultFloat: 0
-    m_DefaultInt: 200
+    m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
   m_AnimatorLayers:
@@ -265,12 +265,9 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 4
-    m_ConditionEvent: hp
+  - m_ConditionMode: 1
+    m_ConditionEvent: isGetHit
     m_EventTreshold: 120
-  - m_ConditionMode: 4
-    m_ConditionEvent: hp
-    m_EventTreshold: 60
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -20243999383555858}
   m_Solo: 0
@@ -327,12 +324,9 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 4
-    m_ConditionEvent: hp
+  - m_ConditionMode: 1
+    m_ConditionEvent: isGetHit
     m_EventTreshold: 120
-  - m_ConditionMode: 4
-    m_ConditionEvent: hp
-    m_EventTreshold: 60
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -20243999383555858}
   m_Solo: 0

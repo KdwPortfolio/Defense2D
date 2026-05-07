@@ -4,11 +4,11 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - Warrior
-  - Tank
-  - Archor
-  - Mage
-  - Assassin
+  - Team
+  - Enemy
+  - TeamAttack
+  - EnemyAttack
+  - Hitbox
   layers:
   - Default
   - TransparentFX

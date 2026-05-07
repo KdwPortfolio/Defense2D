@@ -7,11 +7,12 @@ public class UnitManager : MonoBehaviour
 {
     public StatSO statSO;
 
-    Rigidbody2D rb;
     Animator anim;
 
     List<Collider2D> target;
+
     bool isBlocked => target.Count > 0;
+    bool isKnockBacked = false;
 
     int firstHealth;
     int health;
@@ -22,7 +23,6 @@ public class UnitManager : MonoBehaviour
     void Start()
     {
         anim = GetComponent<Animator>();
-        rb = GetComponent<Rigidbody2D>();
         target = new List<Collider2D>();
 
         firstHealth = statSO.health;
@@ -30,6 +30,8 @@ public class UnitManager : MonoBehaviour
         damage = statSO.damage;
         attackSpeed = statSO.attackSpeed;
         moveSpeed = statSO.moveSpeed;
+
+        Debug.Log(gameObject.name + "체력: " + health);
     }
 
     void Update()
@@ -61,10 +63,17 @@ public class UnitManager : MonoBehaviour
     public void GetHit(int enemyDamage)
     {
         health -= enemyDamage;
+        Debug.Log(gameObject.name + "체력: " + health);
 
-        if (health <= firstHealth * 0.4f)
+        if (health <= 0)
+        {
+            Die();
+        }
+
+        if (health <= firstHealth * 0.4f && isKnockBacked == false)
         {
             anim.SetBool("isGetHit", true);
+            isKnockBacked = true;
         }
     }
 

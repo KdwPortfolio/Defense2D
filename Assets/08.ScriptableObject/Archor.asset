@@ -15,4 +15,4 @@ MonoBehaviour:
   damage: 30
   health: 75
   attackSpeed: 2
-  moveSpeed: 2.5
+  moveSpeed: 1.5

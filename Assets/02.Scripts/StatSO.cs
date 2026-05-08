@@ -5,8 +5,23 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Stat", menuName = "StatSO")]
 public class StatSO : ScriptableObject
 {
-    public int damage;
-    public int health;
-    public float attackSpeed;
-    public float moveSpeed;
+    
+
+    [SerializeField] private int health;
+    public int Health { get { return health; } }
+
+    [SerializeField] private int damage;
+    public int Damage { get { return damage; } }
+
+    [SerializeField] private float attackRange;
+    public float AttackRange { get { return attackRange; } }
+
+    [SerializeField] private float attackSpeed;
+    public float AttackSpeed { get { return attackSpeed; } }
+
+    [SerializeField] private float moveSpeed;
+    public float MoveSpeed { get { return moveSpeed; } }
+
+    [SerializeField] private int knockBackCount;
+    public float KnockBackCount { get { return knockBackCount; } }
 }

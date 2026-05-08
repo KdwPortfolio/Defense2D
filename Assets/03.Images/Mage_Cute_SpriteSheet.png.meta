@@ -130,8 +130,8 @@ TextureImporter:
         y: 922
         width: 146
         height: 175
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -151,8 +151,8 @@ TextureImporter:
         y: 922
         width: 138
         height: 176
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -172,8 +172,8 @@ TextureImporter:
         y: 922
         width: 143
         height: 175
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -193,8 +193,8 @@ TextureImporter:
         y: 922
         width: 138
         height: 175
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -214,8 +214,8 @@ TextureImporter:
         y: 922
         width: 141
         height: 175
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -235,8 +235,8 @@ TextureImporter:
         y: 922
         width: 139
         height: 176
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -256,8 +256,8 @@ TextureImporter:
         y: 707
         width: 157
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -277,8 +277,8 @@ TextureImporter:
         y: 708
         width: 161
         height: 164
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -298,8 +298,8 @@ TextureImporter:
         y: 708
         width: 159
         height: 164
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -319,8 +319,8 @@ TextureImporter:
         y: 707
         width: 158
         height: 165
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -340,8 +340,8 @@ TextureImporter:
         y: 707
         width: 157
         height: 165
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -360,9 +360,9 @@ TextureImporter:
         x: 1169
         y: 707
         width: 159
-        height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+        height: 167
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -382,8 +382,8 @@ TextureImporter:
         y: 484
         width: 156
         height: 164
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -403,8 +403,8 @@ TextureImporter:
         y: 483
         width: 154
         height: 167
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -424,8 +424,8 @@ TextureImporter:
         y: 484
         width: 146
         height: 162
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -438,15 +438,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_15
+      name: Magic
       rect:
         serializedVersion: 2
-        x: 1136
-        y: 474
-        width: 193
-        height: 215
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 1164
+        y: 477
+        width: 173
+        height: 222
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -459,15 +459,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_17
+      name: Mage_Cute_SpriteSheet_15
       rect:
         serializedVersion: 2
         x: 49
         y: 278
         width: 148
         height: 155
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -480,15 +480,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_20
+      name: Mage_Cute_SpriteSheet_17
       rect:
         serializedVersion: 2
         x: 499
         y: 277
         width: 143
         height: 156
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -501,15 +501,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_22
+      name: Mage_Cute_SpriteSheet_19
       rect:
         serializedVersion: 2
         x: 969
         y: 277
         width: 148
         height: 152
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -522,15 +522,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_24
+      name: Mage_Cute_SpriteSheet_21
       rect:
         serializedVersion: 2
         x: 54
         y: 70
         width: 122
         height: 157
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -543,15 +543,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_25
+      name: Mage_Cute_SpriteSheet_22
       rect:
         serializedVersion: 2
         x: 269
         y: 67
         width: 166
         height: 133
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -564,15 +564,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_26
+      name: Mage_Cute_SpriteSheet_23
       rect:
         serializedVersion: 2
         x: 481
         y: 63
         width: 175
         height: 123
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -585,15 +585,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_27
+      name: Mage_Cute_SpriteSheet_24
       rect:
         serializedVersion: 2
         x: 698
         y: 61
         width: 188
         height: 102
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -606,15 +606,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_29
+      name: Mage_Cute_SpriteSheet_26
       rect:
         serializedVersion: 2
         x: 1134
         y: 53
         width: 191
         height: 97
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -627,15 +627,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_16
+      name: Spell
       rect:
         serializedVersion: 2
-        x: 957
-        y: 476
-        width: 177
-        height: 192
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 976
+        y: 477
+        width: 158
+        height: 189
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -648,15 +648,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_18
+      name: Mage_Cute_SpriteSheet_16
       rect:
         serializedVersion: 2
         x: 283
         y: 278
         width: 129
         height: 155
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -669,15 +669,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_21
+      name: Mage_Cute_SpriteSheet_18
       rect:
         serializedVersion: 2
         x: 725
         y: 278
         width: 148
         height: 151
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -690,15 +690,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_23
+      name: Mage_Cute_SpriteSheet_20
       rect:
         serializedVersion: 2
         x: 1191
         y: 277
         width: 131
         height: 148
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -711,15 +711,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_28
+      name: Mage_Cute_SpriteSheet_25
       rect:
         serializedVersion: 2
         x: 930
         y: 54
         width: 171
         height: 106
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -727,48 +727,6 @@ TextureImporter:
       bones: []
       spriteID: be524f4c3adc27f42800ec9514c689e1
       internalID: 134347184
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_30
-      rect:
-        serializedVersion: 2
-        x: 1156
-        y: 474
-        width: 185
-        height: 215
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f9d215ee4b245fb4ebc456c6c2698033
-      internalID: -1984946003
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Mage_Cute_SpriteSheet_19
-      rect:
-        serializedVersion: 2
-        x: 976
-        y: 475
-        width: 157
-        height: 191
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 64d220d66b4516844986ded91c503f99
-      internalID: -301789866
       vertices: []
       indices: 
       edges: []
@@ -791,31 +749,28 @@ TextureImporter:
       Mage_Cute_SpriteSheet_12: 1747669701
       Mage_Cute_SpriteSheet_13: -404375294
       Mage_Cute_SpriteSheet_14: 1626664615
-      Mage_Cute_SpriteSheet_15: 196141138
-      Mage_Cute_SpriteSheet_16: -656604393
-      Mage_Cute_SpriteSheet_17: -1288606146
-      Mage_Cute_SpriteSheet_18: 62006332
-      Mage_Cute_SpriteSheet_19: -301789866
+      Mage_Cute_SpriteSheet_15: -1288606146
+      Mage_Cute_SpriteSheet_16: 62006332
+      Mage_Cute_SpriteSheet_17: -1505051260
+      Mage_Cute_SpriteSheet_18: 709298317
+      Mage_Cute_SpriteSheet_19: -1097020396
       Mage_Cute_SpriteSheet_2: -677550994
-      Mage_Cute_SpriteSheet_20: -1505051260
-      Mage_Cute_SpriteSheet_21: 709298317
-      Mage_Cute_SpriteSheet_22: -1097020396
-      Mage_Cute_SpriteSheet_23: 1532452476
-      Mage_Cute_SpriteSheet_24: -1256602556
-      Mage_Cute_SpriteSheet_25: -1512568907
-      Mage_Cute_SpriteSheet_26: -867429569
-      Mage_Cute_SpriteSheet_27: 1714487187
-      Mage_Cute_SpriteSheet_28: 134347184
-      Mage_Cute_SpriteSheet_29: -669791245
+      Mage_Cute_SpriteSheet_20: 1532452476
+      Mage_Cute_SpriteSheet_21: -1256602556
+      Mage_Cute_SpriteSheet_22: -1512568907
+      Mage_Cute_SpriteSheet_23: -867429569
+      Mage_Cute_SpriteSheet_24: 1714487187
+      Mage_Cute_SpriteSheet_25: 134347184
+      Mage_Cute_SpriteSheet_26: -669791245
       Mage_Cute_SpriteSheet_3: -1067295313
-      Mage_Cute_SpriteSheet_30: -1984946003
-      Mage_Cute_SpriteSheet_31: -1093377142
       Mage_Cute_SpriteSheet_4: 182017292
       Mage_Cute_SpriteSheet_5: 67844389
       Mage_Cute_SpriteSheet_6: 1777563693
       Mage_Cute_SpriteSheet_7: 523789094
       Mage_Cute_SpriteSheet_8: -1819896179
       Mage_Cute_SpriteSheet_9: 730693326
+      Magic: 196141138
+      Spell: -656604393
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

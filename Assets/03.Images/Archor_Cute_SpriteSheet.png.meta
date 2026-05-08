@@ -130,8 +130,8 @@ TextureImporter:
         y: 923
         width: 132
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -151,8 +151,8 @@ TextureImporter:
         y: 923
         width: 131
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -172,8 +172,8 @@ TextureImporter:
         y: 923
         width: 136
         height: 165
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -193,8 +193,8 @@ TextureImporter:
         y: 922
         width: 132
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -214,8 +214,8 @@ TextureImporter:
         y: 922
         width: 134
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -235,8 +235,8 @@ TextureImporter:
         y: 923
         width: 132
         height: 165
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -256,8 +256,8 @@ TextureImporter:
         y: 715
         width: 150
         height: 164
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -277,8 +277,8 @@ TextureImporter:
         y: 716
         width: 145
         height: 165
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -298,8 +298,8 @@ TextureImporter:
         y: 716
         width: 150
         height: 161
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -319,8 +319,8 @@ TextureImporter:
         y: 716
         width: 152
         height: 163
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -340,8 +340,8 @@ TextureImporter:
         y: 719
         width: 149
         height: 158
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -361,8 +361,8 @@ TextureImporter:
         y: 715
         width: 151
         height: 163
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -382,8 +382,8 @@ TextureImporter:
         y: 502
         width: 156
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -403,8 +403,8 @@ TextureImporter:
         y: 502
         width: 162
         height: 167
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -424,8 +424,8 @@ TextureImporter:
         y: 501
         width: 157
         height: 164
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -445,8 +445,8 @@ TextureImporter:
         y: 502
         width: 145
         height: 163
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -459,15 +459,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_16
+      name: Arrow_1
       rect:
         serializedVersion: 2
         x: 862
         y: 569
         width: 57
         height: 22
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -480,15 +480,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_17
+      name: Archor_Cute_SpriteSheet_16
       rect:
         serializedVersion: 2
         x: 935
         y: 501
         width: 193
         height: 163
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -501,15 +501,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_18
+      name: Archor_Cute_SpriteSheet_17
       rect:
         serializedVersion: 2
         x: 1143
         y: 501
         width: 136
         height: 162
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -522,15 +522,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_19
+      name: Arrow_2
       rect:
         serializedVersion: 2
         x: 1283
         y: 564
         width: 61
         height: 23
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -543,15 +543,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_20
+      name: Archor_Cute_SpriteSheet_18
       rect:
         serializedVersion: 2
         x: 51
         y: 301
         width: 158
         height: 156
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -564,15 +564,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_22
+      name: Archor_Cute_SpriteSheet_19
       rect:
         serializedVersion: 2
         x: 267
-        y: 301
+        y: 303
         width: 153
         height: 156
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -585,15 +585,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_24
+      name: Archor_Cute_SpriteSheet_20
       rect:
         serializedVersion: 2
         x: 483
         y: 300
         width: 154
         height: 153
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -606,15 +606,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_25
+      name: Archor_Cute_SpriteSheet_21
       rect:
         serializedVersion: 2
         x: 710
         y: 301
         width: 150
         height: 155
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -627,15 +627,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_26
+      name: Archor_Cute_SpriteSheet_22
       rect:
         serializedVersion: 2
         x: 935
         y: 299
         width: 143
         height: 157
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -648,15 +648,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_27
+      name: Archor_Cute_SpriteSheet_23
       rect:
         serializedVersion: 2
         x: 1149
         y: 299
         width: 145
         height: 154
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -669,15 +669,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_28
+      name: Archor_Cute_SpriteSheet_24
       rect:
         serializedVersion: 2
         x: 53
         y: 97
         width: 154
         height: 157
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -690,15 +690,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_29
+      name: Archor_Cute_SpriteSheet_25
       rect:
         serializedVersion: 2
         x: 260
         y: 92
         width: 168
         height: 127
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -711,15 +711,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_30
+      name: Archor_Cute_SpriteSheet_26
       rect:
         serializedVersion: 2
         x: 466
         y: 88
         width: 180
         height: 115
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -732,15 +732,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_31
+      name: Archor_Cute_SpriteSheet_27
       rect:
         serializedVersion: 2
         x: 686
         y: 85
         width: 186
         height: 109
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -753,15 +753,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_32
+      name: Archor_Cute_SpriteSheet_28
       rect:
         serializedVersion: 2
         x: 912
         y: 83
         width: 177
         height: 103
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -774,15 +774,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Archor_Cute_SpriteSheet_33
+      name: Archor_Cute_SpriteSheet_29
       rect:
         serializedVersion: 2
         x: 1122
         y: 85
         width: 205
         height: 93
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -813,32 +813,30 @@ TextureImporter:
       Archor_Cute_SpriteSheet_13: -1696207444
       Archor_Cute_SpriteSheet_14: 822295798
       Archor_Cute_SpriteSheet_15: 1750470352
-      Archor_Cute_SpriteSheet_16: 2003302190
-      Archor_Cute_SpriteSheet_17: 573248932
-      Archor_Cute_SpriteSheet_18: -457367414
-      Archor_Cute_SpriteSheet_19: 764877288
+      Archor_Cute_SpriteSheet_16: 573248932
+      Archor_Cute_SpriteSheet_17: -457367414
+      Archor_Cute_SpriteSheet_18: 1851254035
+      Archor_Cute_SpriteSheet_19: -505029158
       Archor_Cute_SpriteSheet_2: -182144418
-      Archor_Cute_SpriteSheet_20: 1851254035
-      Archor_Cute_SpriteSheet_21: -2045689070
-      Archor_Cute_SpriteSheet_22: -505029158
-      Archor_Cute_SpriteSheet_23: -2060824959
-      Archor_Cute_SpriteSheet_24: 1790646419
-      Archor_Cute_SpriteSheet_25: 1684934066
-      Archor_Cute_SpriteSheet_26: 1195648773
-      Archor_Cute_SpriteSheet_27: 1723900848
-      Archor_Cute_SpriteSheet_28: -1284263680
-      Archor_Cute_SpriteSheet_29: -468959624
+      Archor_Cute_SpriteSheet_20: 1790646419
+      Archor_Cute_SpriteSheet_21: 1684934066
+      Archor_Cute_SpriteSheet_22: 1195648773
+      Archor_Cute_SpriteSheet_23: 1723900848
+      Archor_Cute_SpriteSheet_24: -1284263680
+      Archor_Cute_SpriteSheet_25: -468959624
+      Archor_Cute_SpriteSheet_26: -788369744
+      Archor_Cute_SpriteSheet_27: 1919835892
+      Archor_Cute_SpriteSheet_28: -134188398
+      Archor_Cute_SpriteSheet_29: 20669439
       Archor_Cute_SpriteSheet_3: -3244763
-      Archor_Cute_SpriteSheet_30: -788369744
-      Archor_Cute_SpriteSheet_31: 1919835892
-      Archor_Cute_SpriteSheet_32: -134188398
-      Archor_Cute_SpriteSheet_33: 20669439
       Archor_Cute_SpriteSheet_4: -1156686497
       Archor_Cute_SpriteSheet_5: 865824012
       Archor_Cute_SpriteSheet_6: -2110259447
       Archor_Cute_SpriteSheet_7: -58026288
       Archor_Cute_SpriteSheet_8: 259078496
       Archor_Cute_SpriteSheet_9: -1563382910
+      Arrow_1: 2003302190
+      Arrow_2: 764877288
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

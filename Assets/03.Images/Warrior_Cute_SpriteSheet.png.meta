@@ -127,11 +127,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 52
-        y: 915
+        y: 917
         width: 145
         height: 183
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -151,8 +151,8 @@ TextureImporter:
         y: 916
         width: 140
         height: 177
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -172,8 +172,8 @@ TextureImporter:
         y: 914
         width: 146
         height: 178
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -193,8 +193,8 @@ TextureImporter:
         y: 915
         width: 143
         height: 174
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -214,8 +214,8 @@ TextureImporter:
         y: 915
         width: 139
         height: 175
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -235,8 +235,8 @@ TextureImporter:
         y: 915
         width: 139
         height: 177
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -256,8 +256,8 @@ TextureImporter:
         y: 694
         width: 151
         height: 179
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -277,8 +277,8 @@ TextureImporter:
         y: 696
         width: 148
         height: 177
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -298,8 +298,8 @@ TextureImporter:
         y: 693
         width: 149
         height: 179
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -319,8 +319,8 @@ TextureImporter:
         y: 696
         width: 146
         height: 177
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -340,8 +340,8 @@ TextureImporter:
         y: 694
         width: 142
         height: 179
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -361,8 +361,8 @@ TextureImporter:
         y: 695
         width: 155
         height: 179
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -382,8 +382,8 @@ TextureImporter:
         y: 480
         width: 151
         height: 173
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -403,8 +403,8 @@ TextureImporter:
         y: 480
         width: 148
         height: 173
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -424,8 +424,8 @@ TextureImporter:
         y: 480
         width: 182
         height: 165
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -445,8 +445,8 @@ TextureImporter:
         y: 479
         width: 198
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -466,8 +466,8 @@ TextureImporter:
         y: 479
         width: 155
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -480,15 +480,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_18
+      name: Warrior_Cute_SpriteSheet_17
       rect:
         serializedVersion: 2
         x: 1162
         y: 479
         width: 156
         height: 166
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -501,15 +501,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_19
+      name: Warrior_Cute_SpriteSheet_18
       rect:
         serializedVersion: 2
         x: 60
         y: 279
         width: 140
         height: 167
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -522,15 +522,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_20
+      name: Warrior_Cute_SpriteSheet_19
       rect:
         serializedVersion: 2
         x: 280
         y: 279
         width: 138
         height: 163
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -543,15 +543,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_21
+      name: Warrior_Cute_SpriteSheet_20
       rect:
         serializedVersion: 2
         x: 494
         y: 279
         width: 141
         height: 164
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -564,15 +564,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_22
+      name: Warrior_Cute_SpriteSheet_21
       rect:
         serializedVersion: 2
-        x: 728
+        x: 730
         y: 279
         width: 125
         height: 158
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -585,15 +585,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_24
+      name: Warrior_Cute_SpriteSheet_22
       rect:
         serializedVersion: 2
         x: 957
         y: 275
         width: 138
         height: 162
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -606,15 +606,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_25
+      name: Warrior_Cute_SpriteSheet_23
       rect:
         serializedVersion: 2
         x: 1171
         y: 274
         width: 137
         height: 155
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -627,15 +627,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_27
+      name: Warrior_Cute_SpriteSheet_24
       rect:
         serializedVersion: 2
         x: 55
         y: 66
         width: 121
         height: 161
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -648,15 +648,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_30
+      name: Warrior_Cute_SpriteSheet_26
       rect:
         serializedVersion: 2
         x: 472
         y: 58
         width: 181
         height: 115
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -669,15 +669,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_31
+      name: Warrior_Cute_SpriteSheet_27
       rect:
         serializedVersion: 2
         x: 691
         y: 56
         width: 190
         height: 109
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -690,15 +690,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_29
+      name: Warrior_Cute_SpriteSheet_25
       rect:
         serializedVersion: 2
         x: 268
         y: 62
         width: 170
         height: 115
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -711,15 +711,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_32
+      name: Warrior_Cute_SpriteSheet_28
       rect:
         serializedVersion: 2
         x: 918
         y: 52
         width: 184
         height: 102
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -732,15 +732,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Warrior_Cute_SpriteSheet_33
+      name: Warrior_Cute_SpriteSheet_29
       rect:
         serializedVersion: 2
         x: 1134
         y: 46
         width: 190
         height: 97
-      alignment: 6
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -772,25 +772,21 @@ TextureImporter:
       Warrior_Cute_SpriteSheet_14: -162210237
       Warrior_Cute_SpriteSheet_15: -1169378488
       Warrior_Cute_SpriteSheet_16: -1293784589
-      Warrior_Cute_SpriteSheet_17: -1060935260
-      Warrior_Cute_SpriteSheet_18: 606150027
-      Warrior_Cute_SpriteSheet_19: 786703824
+      Warrior_Cute_SpriteSheet_17: 606150027
+      Warrior_Cute_SpriteSheet_18: 786703824
+      Warrior_Cute_SpriteSheet_19: -112959971
       Warrior_Cute_SpriteSheet_2: 925647377
-      Warrior_Cute_SpriteSheet_20: -112959971
-      Warrior_Cute_SpriteSheet_21: -1983676274
-      Warrior_Cute_SpriteSheet_22: 1587055274
-      Warrior_Cute_SpriteSheet_23: -219872605
-      Warrior_Cute_SpriteSheet_24: 145445781
-      Warrior_Cute_SpriteSheet_25: 2052321665
-      Warrior_Cute_SpriteSheet_26: -1144560400
-      Warrior_Cute_SpriteSheet_27: 999582835
-      Warrior_Cute_SpriteSheet_28: -737647088
-      Warrior_Cute_SpriteSheet_29: -70424929
+      Warrior_Cute_SpriteSheet_20: -1983676274
+      Warrior_Cute_SpriteSheet_21: 1587055274
+      Warrior_Cute_SpriteSheet_22: 145445781
+      Warrior_Cute_SpriteSheet_23: 2052321665
+      Warrior_Cute_SpriteSheet_24: 999582835
+      Warrior_Cute_SpriteSheet_25: -70424929
+      Warrior_Cute_SpriteSheet_26: -1545415717
+      Warrior_Cute_SpriteSheet_27: 2143177261
+      Warrior_Cute_SpriteSheet_28: 1694435796
+      Warrior_Cute_SpriteSheet_29: -618366780
       Warrior_Cute_SpriteSheet_3: 1028283931
-      Warrior_Cute_SpriteSheet_30: -1545415717
-      Warrior_Cute_SpriteSheet_31: 2143177261
-      Warrior_Cute_SpriteSheet_32: 1694435796
-      Warrior_Cute_SpriteSheet_33: -618366780
       Warrior_Cute_SpriteSheet_4: 1620474421
       Warrior_Cute_SpriteSheet_5: -353869307
       Warrior_Cute_SpriteSheet_6: -824272200

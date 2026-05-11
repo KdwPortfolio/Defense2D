@@ -2,11 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Stat", menuName = "StatSO")]
-public class StatSO : ScriptableObject
-{
-    
-
+[CreateAssetMenu(fileName = "Unit", menuName = "UnitSO")]
+public class UnitSO : ScriptableObject
+{  
     [SerializeField] private int health;
     public int Health { get { return health; } }
 

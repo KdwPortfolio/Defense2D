@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e71edfd9028aa9f4d876e49594fa1581, type: 3}
   m_Name: Boss1
   m_EditorClassIdentifier: 
-  damage: 80
   health: 500
+  damage: 80
+  attackRange: 0
   attackSpeed: 8
   moveSpeed: 0.5
+  knockBackCount: 0
+  spawnCooltime: -1

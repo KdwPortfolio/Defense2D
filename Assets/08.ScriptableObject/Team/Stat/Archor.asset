@@ -18,3 +18,5 @@ MonoBehaviour:
   attackSpeed: 2
   moveSpeed: 1.5
   knockBackCount: 1
+  spawnCooltime: 5
+  spawnCost: 2

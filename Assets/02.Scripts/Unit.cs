@@ -9,7 +9,7 @@ public enum UnitType
 
 public class Unit : MonoBehaviour
 {
-    public StatSO statSO;
+    public UnitSO unitSO;
     public UnitType unitType = UnitType.None;
 
     Animator anim;
@@ -31,10 +31,10 @@ public class Unit : MonoBehaviour
 
     void Start()
     {
-        health = statSO.Health;
-        damage = statSO.Damage;
-        attackSpeed = statSO.AttackSpeed;
-        moveSpeed = statSO.MoveSpeed;
+        health = unitSO.Health;
+        damage = unitSO.Damage;
+        attackSpeed = unitSO.AttackSpeed;
+        moveSpeed = unitSO.MoveSpeed;
 
         Debug.Log("[" + gameObject.tag + "]" + "[" + gameObject.name + "] Ã¼·Â: " + health);
     }
@@ -50,7 +50,7 @@ public class Unit : MonoBehaviour
         anim.SetBool("isAttack", false);
         anim.SetBool("isMove", true);
 
-        moveSpeed = statSO.MoveSpeed;
+        moveSpeed = unitSO.MoveSpeed;
 
         gameObject.transform.Translate( 
             unitType == UnitType.Team ?
@@ -89,7 +89,7 @@ public class Unit : MonoBehaviour
             anim.SetBool("isDie", true);
         }
 
-        if (health <= statSO.Health / (knockBackCount + 1) &&  knockBackCount > 0)
+        if (health <= unitSO.Health / (knockBackCount + 1) &&  knockBackCount > 0)
         {
             rb.AddForce(
                     unitType == UnitType.Team ?
@@ -124,7 +124,7 @@ public class Unit : MonoBehaviour
             }
         }
         
-        if (closestDistance <= statSO.AttackRange)
+        if (closestDistance <= unitSO.AttackRange)
         {
             Attack();
         }

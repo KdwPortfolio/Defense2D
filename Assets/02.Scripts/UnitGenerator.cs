@@ -3,43 +3,81 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class UnitGenerator : MonoBehaviour
 {
-    public GameObject warriorPrefab;
-    public GameObject archorPrefab;
-    public GameObject magePrefab;
-    public GameObject tankPrefab;
-    public GameObject assasinPrefab;
+    public SpawnSO[] spawnSO;
+    public GameObject teamCastle;
+    public Image[] buttonFills;
+    public TextMeshProUGUI[] spawnPrices;
+    public TextMeshProUGUI goldText;
 
     Vector3 spawnPos;
-    
+
+    private float[] cooltimes;
+    private float goldTimer = 0;
+    private float goldIncreaseRate = 1f;
+
+    private int currentGold = 0;
+    private int goldAddAmount = 3;
+
     void Start()
     {
-        spawnPos = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-    }
-    public void WarriorButtonClicked()
-    {
-        GameObject warrior = Instantiate(warriorPrefab, spawnPos, Quaternion.identity);
+        spawnPos = new Vector3(teamCastle.transform.position.x, -1.5f, 0f);
+        cooltimes = new float[spawnSO.Length];
+
+        for (int i = 0; i < spawnSO.Length; i++)
+        {
+            spawnPrices[i].text = spawnSO[i].Cost.ToString() + "G";
+        }
     }
 
-    public void ArchorButtonClicked()
+    void Update()
     {
-        GameObject archor = Instantiate(archorPrefab, spawnPos, Quaternion.identity);
+        GoldIncrease();
+        Cooldown();
     }
 
-    public void MageButtonClicked()
+    private void Cooldown()
     {
-        GameObject mage = Instantiate(magePrefab, spawnPos, Quaternion.identity);
+        for (int i = 0; i < spawnSO.Length; i++)
+        {
+            if (cooltimes[i] > 0)
+            {
+                cooltimes[i] -= Time.deltaTime;
+            }
+
+            buttonFills[i].fillAmount = cooltimes[i] / spawnSO[i].Cooltime;
+        }
     }
 
-    public void TankButtonClicked()
+    private void GoldIncrease()
     {
-        GameObject tank = Instantiate(tankPrefab, spawnPos, Quaternion.identity);
+        goldTimer += Time.deltaTime;
+
+        if (goldTimer >= goldIncreaseRate)
+        {
+            currentGold += goldAddAmount;
+            goldText.text = currentGold.ToString() + "G";
+            goldTimer = 0f;
+        }
     }
 
-    public void AssassinButtonClicked()
+    public void SpawnUnit(int index)
     {
-        GameObject assassin = Instantiate(assasinPrefab, spawnPos, Quaternion.identity);
+        if (cooltimes[index] > 0 || currentGold < spawnSO[index].Cost )
+            return;
+
+        if (cooltimes[index] <= 0 && currentGold >= spawnSO[index].Cost)
+        {
+            currentGold -= spawnSO[index].Cost;
+            goldText.text = currentGold.ToString() + "G" ;
+
+            cooltimes[index] = spawnSO[index].Cooltime;
+            Button.
+
+            Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
+        }
     }
 }

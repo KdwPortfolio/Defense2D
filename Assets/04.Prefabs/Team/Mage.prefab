@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statSO: {fileID: 11400000, guid: 0abd5ad5a680e764294d126007760250, type: 2}
+  unitSO: {fileID: 11400000, guid: 0abd5ad5a680e764294d126007760250, type: 2}
   unitType: 1
 --- !u!212 &4055177843919856018
 SpriteRenderer:

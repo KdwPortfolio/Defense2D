@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e71edfd9028aa9f4d876e49594fa1581, type: 3}
   m_Name: Enemy1
   m_EditorClassIdentifier: 
-  damage: 10
   health: 50
+  damage: 10
+  attackRange: 0
   attackSpeed: 3
   moveSpeed: 1.5
+  knockBackCount: 0
+  spawnCooltime: 5

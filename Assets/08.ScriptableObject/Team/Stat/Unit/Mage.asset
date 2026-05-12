@@ -14,9 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 50
   damage: 100
-  attackRange: 10
-  attackSpeed: 5
+  attackRange: 7
+  attackSpeed: 8
   moveSpeed: 1
   knockBackCount: 1
-  spawnCooltime: 8
-  spawnCost: 3

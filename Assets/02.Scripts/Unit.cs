@@ -7,23 +7,32 @@ public enum ObjectType
     None, Team, Enemy, TeamCastle, EnemyCastle
 }
 
+public enum AttackType
+{
+    None, Warrior, Tank, Archer, Mage, Assassin
+}
+
 public class Unit: MonoBehaviour
 {
     public StatSO statSO;
     public ObjectType objectType = ObjectType.None;
-
-    public GameObject[] UnitAttack;
+    public AttackType attackType = AttackType.None;
 
     Animator anim;
     Rigidbody2D rb;
-    
-    float coolTimer = 0;
 
-    int health;
-    int damage;
-    float attackSpeed;
-    float moveSpeed;
-    float knockBackCount;
+    public GameObject[] attackPrefabs;
+
+    GameObject target;
+
+    private float distance;
+    private float coolTimer = float.MaxValue;
+
+    private int health;
+    private int damage;
+    private float attackSpeed;
+    private float moveSpeed;
+    private float knockBackCount;
 
     void Awake()
     {
@@ -33,6 +42,8 @@ public class Unit: MonoBehaviour
 
     void Start()
     {
+        Debug.Log("Ω√¿€");
+
         health = statSO.Health;
         damage = statSO.Damage;
         attackSpeed = statSO.AttackSpeed;
@@ -42,7 +53,6 @@ public class Unit: MonoBehaviour
     void Update()
     {
         DistanceEnemy();
-        CoolTime();
     }
 
     void Move()
@@ -64,31 +74,33 @@ public class Unit: MonoBehaviour
 
     void Attack()
     {
-        if (statSO.AttackRange <= 0 && statSO.AttackSpeed <= 0)
-        {
-            return;
-        }
+        //if (statSO.AttackRange <= 0 && statSO.AttackSpeed <= 0)
+        //{
+        //    return;
+        //}
 
         anim.SetBool("isMove", false);
         anim.SetBool("isAttack", true);
 
         moveSpeed = 0;
 
-        Vector3 unitPos = new Vector3(objectType == ObjectType.Team ? transform.position.x + 0.5f : transform.position.x - 0.5f, transform.position.y, transform.position.z);
-        Instantiate(UnitAttack[0], unitPos, Quaternion.identity);
+        AttackEffect();
     }
 
-    void CoolTime()
+    void AttackEffect()
     {
-        if (anim.GetBool("isAttack"))
-        {
-            coolTimer += Time.deltaTime;
+        Vector3 attackPos = new Vector3(0, 0, 0);
 
-            if (coolTimer >= attackSpeed)
-            {
-                Attack();
-            }
+        if (attackType == AttackType.Warrior || attackType == AttackType.Tank || attackType == AttackType.Assassin || attackType == AttackType.Archer)
+        {
+            attackPos = new Vector3(gameObject.CompareTag("TeamAttack") ? transform.position.x + 0.5f : transform.position.x - 0.5f, transform.position.y, transform.position.z);
         }
+        else if (attackType == AttackType.Mage)
+        {
+            attackPos = new Vector3(target.transform.position.x, target.transform.position.y + 2f, target.transform.position.z);
+        }
+
+        GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity);
     }
 
     void GetHit(int enemyDamage)
@@ -148,17 +160,26 @@ public class Unit: MonoBehaviour
 
         foreach (var closeTarget in targets)
         {
-            float distance = Vector2.Distance(transform.position, closeTarget.transform.position);
+            distance = Vector2.Distance(transform.position, closeTarget.transform.position);
 
             if (distance < closestDistance)
             {
                 closestDistance = distance;
+                target = closeTarget;
             }
         }
         
         if (closestDistance <= statSO.AttackRange)
         {
-            Attack();
+            coolTimer += Time.deltaTime;
+
+            if (coolTimer >= attackSpeed)
+            {
+                Debug.Log(attackSpeed);
+                Attack();
+
+                coolTimer = 0;
+            }
         }
         else
         {
@@ -189,5 +210,10 @@ public class Unit: MonoBehaviour
     public int GetDamage()
     {
         return damage;
+    }
+
+    public GameObject GetTarget()
+    {
+        return target;
     }
 }

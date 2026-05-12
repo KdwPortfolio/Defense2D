@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 7355120691771291809}
   m_Layer: 0
   m_Name: Tank
-  m_TagString: Untagged
+  m_TagString: Team
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -101,10 +101,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attack: {fileID: 0}
   statSO: {fileID: 11400000, guid: 6efd78ddd1ce03c4e9b680ae07dc2db1, type: 2}
   objectType: 1
-  UnitAttacks:
-  - {fileID: 250426458116701990, guid: 2f6163df41678e644bf82d1f1c24c5ee, type: 3}
+  unitType: 2
+  attackPrefabs:
+  - {fileID: 8434088174975693773, guid: 2f6163df41678e644bf82d1f1c24c5ee, type: 3}
 --- !u!114 &2767215262623027371
 MonoBehaviour:
   m_ObjectHideFlags: 0

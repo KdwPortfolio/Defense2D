@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 6082855318832136645}
   m_Layer: 0
   m_Name: Warrior
-  m_TagString: Untagged
+  m_TagString: Team
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -101,9 +101,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attack: {fileID: 0}
   statSO: {fileID: 11400000, guid: 1fc370b370837be4da73188316a166cd, type: 2}
   objectType: 1
-  UnitAttacks:
+  unitType: 1
+  attackPrefabs:
   - {fileID: 8167942147142050110, guid: 2118ca1c22277554eab565f7614b1726, type: 3}
 --- !u!114 &7719531011035512464
 MonoBehaviour:

@@ -6,6 +6,8 @@ TagManager:
   tags:
   - TeamAttack
   - EnemyAttack
+  - Team
+  - Enemy
   layers:
   - Default
   - TransparentFX

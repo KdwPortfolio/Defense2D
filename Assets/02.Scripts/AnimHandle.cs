@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DieAnimHandle : MonoBehaviour
+public class AnimHandle : MonoBehaviour
 {
     Animator anim;
 
@@ -11,13 +11,18 @@ public class DieAnimHandle : MonoBehaviour
         anim = GetComponent<Animator>();
     }
 
-    public void Despawn()
+    public void UnitDespawn()
     {
         Destroy(this.gameObject);
     }
 
-    public void StopGetHit()
+    public void UnitStopGetHit()
     {
         anim.SetBool("isGetHit", false);
+    }
+
+    public void AttackDespawn()
+    {
+        Destroy(this.gameObject);
     }
 }

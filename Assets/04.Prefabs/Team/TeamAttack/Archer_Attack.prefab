@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5998604407309166807}
   m_Layer: 0
   m_Name: Archer_Attack
-  m_TagString: Untagged
+  m_TagString: TeamAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

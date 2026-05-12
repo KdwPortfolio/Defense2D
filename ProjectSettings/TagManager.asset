@@ -4,11 +4,8 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - Team
-  - Enemy
   - TeamAttack
   - EnemyAttack
-  - Hitbox
   layers:
   - Default
   - TransparentFX

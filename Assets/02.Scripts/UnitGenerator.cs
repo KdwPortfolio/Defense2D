@@ -24,8 +24,9 @@ public class UnitGenerator : MonoBehaviour
 
     void Start()
     {
-        spawnPos = new Vector3(teamCastle.transform.position.x, -1.5f, 0f);
+        spawnPos = new Vector3(teamCastle.transform.position.x + 1.5f, -1.5f, 0f);
         cooltimes = new float[spawnSO.Length];
+        goldText.text = currentGold.ToString() + "G";
 
         for (int i = 0; i < spawnSO.Length; i++)
         {

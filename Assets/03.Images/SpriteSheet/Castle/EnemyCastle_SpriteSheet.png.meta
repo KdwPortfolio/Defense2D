@@ -1,0 +1,593 @@
+fileFormatVersion: 2
+guid: c3807ce1c0dee1445883765a35ee6bc8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 572
+        width: 269
+        height: 233
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eba7734c110540943893a9581d2e0aac
+      internalID: -75758727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 570
+        width: 203
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 885b24bfe871a0f46a87fdef3d0c8ba9
+      internalID: -1083661253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 571
+        width: 191
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa04a37c31aa3e74fbee304a5206b736
+      internalID: -703857153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 574
+        width: 193
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b50315bb8efe07d41be74d6fbbe8f5f7
+      internalID: 810501577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 574
+        width: 189
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c36b85d46cc76243bffd60351c99c28
+      internalID: 745113910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 575
+        width: 189
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e4cba35cc63a2a458ca19efb6dc9699
+      internalID: -1622677591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_6
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 574
+        width: 187
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5712ca929dacc54bbb19fa3e651f4f2
+      internalID: 2044625041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_7
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 351
+        width: 254
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b8a82ea1dc626c4bbc669d517a9f253
+      internalID: -387740574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 369
+        width: 169
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3044205cb2029c346aafcac33b899683
+      internalID: -919808063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 367
+        width: 197
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b4e6ba9726b34344bb210eb0cfc2715
+      internalID: 1701138914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_10
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 371
+        width: 207
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5121c578b9ab9f489d1f410d8ff5852
+      internalID: 1930043243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_11
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 370
+        width: 203
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46507b0b78cf0654d995aeac4cff076d
+      internalID: 500091302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 370
+        width: 206
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a51ed695763fc468b6f1cb440c72e7
+      internalID: 559821192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 365
+        width: 202
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07f6c9212a5faaf469ef391a6e9cbb88
+      internalID: 358716330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_14
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 146
+        width: 236
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4c669a72af20504f9e60daae6dcd3cd
+      internalID: -393143311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_16
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 148
+        width: 205
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 901f6ccd8067da74fa069016247c78d5
+      internalID: -1225218500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 146
+        width: 202
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9997406a4f9e8b4598e94d75e48cfe3
+      internalID: 1036447706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 146
+        width: 200
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b270f52516b370444b80d7abfd3c061e
+      internalID: 254168581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 146
+        width: 192
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 620a5a348988537438cdaf5a80de7e83
+      internalID: 2023465169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 146
+        width: 205
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f2a63223d2f3f943ab0909431399657
+      internalID: -251974671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyCastle_SpriteSheet_20
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 146
+        width: 150
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52be4f44b895a994ab1b8ef471b15bc2
+      internalID: -1565311633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      EnemyCastle_SpriteSheet_0: -75758727
+      EnemyCastle_SpriteSheet_1: -1083661253
+      EnemyCastle_SpriteSheet_10: 1930043243
+      EnemyCastle_SpriteSheet_11: 500091302
+      EnemyCastle_SpriteSheet_12: 559821192
+      EnemyCastle_SpriteSheet_13: 358716330
+      EnemyCastle_SpriteSheet_14: -393143311
+      EnemyCastle_SpriteSheet_15: 1036447706
+      EnemyCastle_SpriteSheet_16: -1225218500
+      EnemyCastle_SpriteSheet_17: 254168581
+      EnemyCastle_SpriteSheet_18: 2023465169
+      EnemyCastle_SpriteSheet_19: -251974671
+      EnemyCastle_SpriteSheet_2: -703857153
+      EnemyCastle_SpriteSheet_20: -1565311633
+      EnemyCastle_SpriteSheet_23: -966856447
+      EnemyCastle_SpriteSheet_24: 1905476800
+      EnemyCastle_SpriteSheet_25: -2055597539
+      EnemyCastle_SpriteSheet_26: 1357141667
+      EnemyCastle_SpriteSheet_27: -1733622865
+      EnemyCastle_SpriteSheet_28: -1362151666
+      EnemyCastle_SpriteSheet_29: -602151381
+      EnemyCastle_SpriteSheet_3: 810501577
+      EnemyCastle_SpriteSheet_30: -480956445
+      EnemyCastle_SpriteSheet_31: -1606309096
+      EnemyCastle_SpriteSheet_32: 627305181
+      EnemyCastle_SpriteSheet_33: -1391560693
+      EnemyCastle_SpriteSheet_34: -930544510
+      EnemyCastle_SpriteSheet_36: -2122006241
+      EnemyCastle_SpriteSheet_37: 63145172
+      EnemyCastle_SpriteSheet_38: -492483273
+      EnemyCastle_SpriteSheet_39: 1799643797
+      EnemyCastle_SpriteSheet_4: 745113910
+      EnemyCastle_SpriteSheet_41: -1182722652
+      EnemyCastle_SpriteSheet_5: -1622677591
+      EnemyCastle_SpriteSheet_6: 2044625041
+      EnemyCastle_SpriteSheet_7: -387740574
+      EnemyCastle_SpriteSheet_8: -919808063
+      EnemyCastle_SpriteSheet_9: 1701138914
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

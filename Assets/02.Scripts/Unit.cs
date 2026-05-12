@@ -2,15 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum UnitType
+public enum ObjectType
 {
-    None, Team, Enemy
+    None, Team, Enemy, TeamCastle, EnemyCastle
 }
 
-public class Unit : MonoBehaviour
+public class Unit: MonoBehaviour
 {
-    public UnitSO unitSO;
-    public UnitType unitType = UnitType.None;
+    public StatSO statSO;
+    public ObjectType objectType = ObjectType.None;
+
+    public GameObject[] UnitAttack;
 
     Animator anim;
     Rigidbody2D rb;
@@ -31,12 +33,10 @@ public class Unit : MonoBehaviour
 
     void Start()
     {
-        health = unitSO.Health;
-        damage = unitSO.Damage;
-        attackSpeed = unitSO.AttackSpeed;
-        moveSpeed = unitSO.MoveSpeed;
-
-        Debug.Log("[" + gameObject.tag + "]" + "[" + gameObject.name + "] 체력: " + health);
+        health = statSO.Health;
+        damage = statSO.Damage;
+        attackSpeed = statSO.AttackSpeed;
+        moveSpeed = statSO.MoveSpeed;
     }
 
     void Update()
@@ -47,22 +47,35 @@ public class Unit : MonoBehaviour
 
     void Move()
     {
+        if (statSO.MoveSpeed <= 0)
+        {
+            return;
+        }
+
         anim.SetBool("isAttack", false);
         anim.SetBool("isMove", true);
 
-        moveSpeed = unitSO.MoveSpeed;
+        moveSpeed = statSO.MoveSpeed;
 
-        gameObject.transform.Translate( 
-            unitType == UnitType.Team ?
+        gameObject.transform.Translate(
+            objectType == ObjectType.Team ?
             moveSpeed * Time.deltaTime : -moveSpeed * Time.deltaTime, 0, 0);
     }
 
     void Attack()
     {
+        if (statSO.AttackRange <= 0 && statSO.AttackSpeed <= 0)
+        {
+            return;
+        }
+
         anim.SetBool("isMove", false);
         anim.SetBool("isAttack", true);
 
         moveSpeed = 0;
+
+        Vector3 unitPos = new Vector3(objectType == ObjectType.Team ? transform.position.x + 0.5f : transform.position.x - 0.5f, transform.position.y, transform.position.z);
+        Instantiate(UnitAttack[0], unitPos, Quaternion.identity);
     }
 
     void CoolTime()
@@ -82,17 +95,17 @@ public class Unit : MonoBehaviour
     {
         health -= enemyDamage;
 
-        Debug.Log("[" + gameObject.tag + "]" + "[" + gameObject.name + "] 체력: " + health);
+        Debug.Log("[" + gameObject.tag + "]" + "[" + gameObject.name + "] 남은 체력: " + health);
 
         if (health <= 0)
         {
-            anim.SetBool("isDie", true);
+            Die();
         }
 
-        if (health <= unitSO.Health / (knockBackCount + 1) &&  knockBackCount > 0)
+        if (health <= statSO.Health / (knockBackCount + 1) && knockBackCount > 0)
         {
             rb.AddForce(
-                    unitType == UnitType.Team ?
+                    objectType == ObjectType.Team ?
                     Vector2.left * Time.deltaTime * 100 : Vector2.right * Time.deltaTime * 100, ForceMode2D.Impulse);
 
             anim.SetBool("isGetHit", true);
@@ -100,11 +113,30 @@ public class Unit : MonoBehaviour
         }
     }
 
+    void Die()
+    {
+        if (health <= 0)
+        {
+            if (objectType == ObjectType.Team || objectType == ObjectType.Enemy)
+            {
+                anim.SetBool("isDie", true);
+            }
+            else if (objectType == ObjectType.TeamCastle)
+            {
+                GameManager.instance.GameOver();
+            }
+            else if (objectType == ObjectType.EnemyCastle)
+            {
+                GameManager.instance.GameClear();
+            }
+        }
+    }
+
     void DistanceEnemy()
     {
         GameObject[] targets = null;
 
-        string findTagName = unitType == UnitType.Team ? "Enemy" : "Team";
+        string findTagName = objectType == ObjectType.Team ? "Enemy" : "Team";
         targets = GameObject.FindGameObjectsWithTag(findTagName);
 
         if (targets == null || targets.Length == 0)
@@ -124,7 +156,7 @@ public class Unit : MonoBehaviour
             }
         }
         
-        if (closestDistance <= unitSO.AttackRange)
+        if (closestDistance <= statSO.AttackRange)
         {
             Attack();
         }
@@ -138,14 +170,14 @@ public class Unit : MonoBehaviour
     {
         Unit theirManager = coll.GetComponent<Unit>();
 
-        if (unitType == UnitType.Team)
+        if (objectType == ObjectType.Team || objectType == ObjectType.TeamCastle)
         {
             if (coll.gameObject.CompareTag("EnemyAttack"))
             {
                 GetHit(theirManager.GetDamage());
             }
         }
-        else if (unitType == UnitType.Enemy)
+        else if (objectType == ObjectType.Enemy || objectType == ObjectType.EnemyCastle)
         {
             if (coll.gameObject.CompareTag("TeamAttack"))
             {

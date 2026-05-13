@@ -16,17 +16,11 @@ public class UnitGenerator : MonoBehaviour
     Vector3 spawnPos;
 
     private float[] cooltimes;
-    private float goldTimer = 0;
-    private float goldIncreaseRate = 1f;
-
-    private int currentGold = 0;
-    private int goldAddAmount = 3;
 
     void Start()
     {
         spawnPos = new Vector3(teamCastle.transform.position.x + 1.5f, -1.5f, 0f);
         cooltimes = new float[spawnSO.Length];
-        goldText.text = currentGold.ToString() + "G";
 
         for (int i = 0; i < spawnSO.Length; i++)
         {
@@ -36,7 +30,6 @@ public class UnitGenerator : MonoBehaviour
 
     void Update()
     {
-        GoldIncrease();
         Cooldown();
     }
 
@@ -53,30 +46,15 @@ public class UnitGenerator : MonoBehaviour
         }
     }
 
-    private void GoldIncrease()
-    {
-        goldTimer += Time.deltaTime;
-
-        if (goldTimer >= goldIncreaseRate)
-        {
-            currentGold += goldAddAmount;
-            goldText.text = currentGold.ToString() + "G";
-            goldTimer = 0f;
-        }
-    }
-
     public void SpawnUnit(int index)
     {
-        if (cooltimes[index] > 0 || currentGold < spawnSO[index].Cost )
+        if (cooltimes[index] > 0 || GameManager.instance.GetGold() < spawnSO[index].Cost )
             return;
 
-        if (cooltimes[index] <= 0 && currentGold >= spawnSO[index].Cost)
+        if (cooltimes[index] <= 0 && GameManager.instance.GetGold() >= spawnSO[index].Cost)
         {
-            currentGold -= spawnSO[index].Cost;
-            goldText.text = currentGold.ToString() + "G" ;
-
+            GameManager.instance.SetGold(-spawnSO[index].Cost);
             cooltimes[index] = spawnSO[index].Cooltime;
-            Button.
 
             Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
         }

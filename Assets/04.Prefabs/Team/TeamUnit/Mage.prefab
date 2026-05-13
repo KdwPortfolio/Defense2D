@@ -101,13 +101,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attack: {fileID: 0}
   statSO: {fileID: 11400000, guid: 0abd5ad5a680e764294d126007760250, type: 2}
   objectType: 1
-  unitType: 4
+  attackType: 4
   attackPrefabs:
-  - {fileID: 894023805511835463, guid: fab72b860a374c143a2e9bf77be5c952, type: 3}
-  - {fileID: 1978797867233697928, guid: 1489f479367285c479530f957dcc9e35, type: 3}
+  - {fileID: 3081187445737557785, guid: fab72b860a374c143a2e9bf77be5c952, type: 3}
+  - {fileID: 2070732345838639752, guid: 1489f479367285c479530f957dcc9e35, type: 3}
 --- !u!114 &1514918884045173420
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5e3c52ad6a24904bab6b5c92b799b01, type: 3}
   m_Name: Assassin
   m_EditorClassIdentifier: 
-  prefab: {fileID: 8492952856103379590, guid: d22ed83e07bc4934c85a7a7e634b467f, type: 3}
+  prefab: {fileID: 8679661949836932877, guid: e482714e46e46ad4e9e8b5eb8b21938e, type: 3}
   cost: 15
   cooltime: 10

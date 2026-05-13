@@ -1,21 +1,43 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
+    public TextMeshProUGUI goldText;
 
-    void Awake()
+    private int currentGold;
+    private const float goldIncreaseRate = 1f;
+    private int goldAddAmount = 3;
+    private float goldTimer = 0;
+
+    void Update()
     {
-        if (instance != null)
+        GoldIncrease();
+    }
+
+    private void GoldIncrease()
+    {
+        goldTimer += Time.deltaTime;
+
+        if (goldTimer >= goldIncreaseRate)
         {
-            Destroy(gameObject);
+            currentGold += goldAddAmount;
+            goldText.text = currentGold.ToString() + "G";
+            goldTimer = 0f;
         }
-        else
-        {
-            instance = this;
-        }
+    }
+
+    public int GetGold()
+    {
+        return currentGold;
+    }
+
+    public void SetGold(int value)
+    {
+        currentGold += value;
     }
 
     public void GameOver()

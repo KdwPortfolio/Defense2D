@@ -15,6 +15,7 @@ public enum AttackType
 public class Unit: MonoBehaviour
 {
     public StatSO statSO;
+
     public ObjectType objectType = ObjectType.None;
     public AttackType attackType = AttackType.None;
 
@@ -25,7 +26,6 @@ public class Unit: MonoBehaviour
 
     GameObject target;
 
-    private float distance;
     private float coolTimer = float.MaxValue;
 
     private int health;
@@ -42,8 +42,6 @@ public class Unit: MonoBehaviour
 
     void Start()
     {
-        Debug.Log("Ω√¿€");
-
         health = statSO.Health;
         damage = statSO.Damage;
         attackSpeed = statSO.AttackSpeed;
@@ -74,10 +72,10 @@ public class Unit: MonoBehaviour
 
     void Attack()
     {
-        //if (statSO.AttackRange <= 0 && statSO.AttackSpeed <= 0)
-        //{
-        //    return;
-        //}
+        if (statSO.AttackRange <= 0 || statSO.AttackSpeed <= 0)
+        {
+            return;
+        }
 
         anim.SetBool("isMove", false);
         anim.SetBool("isAttack", true);
@@ -89,21 +87,11 @@ public class Unit: MonoBehaviour
 
     void AttackEffect()
     {
-        Vector3 attackPos = new Vector3(0, 0, 0);
-
-        if (attackType == AttackType.Warrior || attackType == AttackType.Tank || attackType == AttackType.Assassin || attackType == AttackType.Archer)
-        {
-            attackPos = new Vector3(gameObject.CompareTag("TeamAttack") ? transform.position.x + 0.5f : transform.position.x - 0.5f, transform.position.y, transform.position.z);
-        }
-        else if (attackType == AttackType.Mage)
-        {
-            attackPos = new Vector3(target.transform.position.x, target.transform.position.y + 2f, target.transform.position.z);
-        }
-
+        Vector3 attackPos = attackType == AttackType.Mage ? new(target.transform.position.x, target.transform.position.y + 2f, target.transform.position.z) : new(target.transform.position.x, target.transform.position.y + 2f, target.transform.position.z);
         GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity);
     }
 
-    void GetHit(int enemyDamage)
+    public void GetHit(int enemyDamage)
     {
         health -= enemyDamage;
 
@@ -135,50 +123,60 @@ public class Unit: MonoBehaviour
             }
             else if (objectType == ObjectType.TeamCastle)
             {
-                GameManager.instance.GameOver();
+                GetComponent<GameManager>().GameOver();
             }
             else if (objectType == ObjectType.EnemyCastle)
             {
-                GameManager.instance.GameClear();
+                GetComponent<GameManager>().GameClear();
             }
         }
     }
 
     void DistanceEnemy()
     {
-        GameObject[] targets = null;
-
         string findTagName = objectType == ObjectType.Team ? "Enemy" : "Team";
-        targets = GameObject.FindGameObjectsWithTag(findTagName);
+        GameObject[] targets = GameObject.FindGameObjectsWithTag(findTagName);
 
-        if (targets == null || targets.Length == 0)
+        if (targets == null || targets.Length == 1)
         {
+            Move();
             return;
         }
 
         float closestDistance = float.MaxValue;
+        GameObject closestTarget = null;
 
-        foreach (var closeTarget in targets)
+        foreach (GameObject closeTarget in targets)
         {
-            distance = Vector2.Distance(transform.position, closeTarget.transform.position);
+            if (closeTarget == null)
+                continue;
 
-            if (distance < closestDistance)
+            float currentDistance = Vector2.Distance(transform.position, closeTarget.transform.position);
+
+            if (currentDistance < closestDistance)
             {
-                closestDistance = distance;
-                target = closeTarget;
+                closestDistance = currentDistance;
+                closestTarget = closeTarget;
             }
         }
-        
+
+        target = closestTarget;
+
+        if (target == null)
+        {
+            Move();
+            return;
+        }
+
         if (closestDistance <= statSO.AttackRange)
         {
+            anim.SetBool("isMove", false);
             coolTimer += Time.deltaTime;
 
             if (coolTimer >= attackSpeed)
             {
-                Debug.Log(attackSpeed);
                 Attack();
-
-                coolTimer = 0;
+                coolTimer = 0f;
             }
         }
         else
@@ -189,20 +187,20 @@ public class Unit: MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D coll)
     {
-        Unit theirManager = coll.GetComponent<Unit>();
+        Unit target = coll.GetComponent<Unit>();
 
         if (objectType == ObjectType.Team || objectType == ObjectType.TeamCastle)
         {
             if (coll.gameObject.CompareTag("EnemyAttack"))
             {
-                GetHit(theirManager.GetDamage());
+                GetHit(target.GetDamage());
             }
         }
         else if (objectType == ObjectType.Enemy || objectType == ObjectType.EnemyCastle)
         {
             if (coll.gameObject.CompareTag("TeamAttack"))
             {
-                GetHit(theirManager.GetDamage());
+                GetHit(target.GetDamage());
             }
         }
     }

@@ -25,4 +25,10 @@ public class AnimHandle : MonoBehaviour
     {
         Destroy(this.gameObject);
     }
+
+    public void MageAttack()
+    {
+        GameObject target = GetComponent<Unit>().GetTarget();
+        Vector3 attackPos = new(target.transform.position.x, target.transform.position.y + 2f, transform.position.z);
+    }
 }

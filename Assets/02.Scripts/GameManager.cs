@@ -13,6 +13,18 @@ public class GameManager : MonoBehaviour
     private int goldAddAmount = 3;
     private float goldTimer = 0;
 
+    void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            instance = this;
+        }
+    }
+
     void Update()
     {
         GoldIncrease();

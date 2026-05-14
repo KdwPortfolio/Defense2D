@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 1355586157596645141}
   m_Layer: 0
   m_Name: E_Assassin
-  m_TagString: Team
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105,7 +105,7 @@ MonoBehaviour:
   objectType: 2
   attackType: 5
   attackPrefabs:
-  - {fileID: 3920194281893835019, guid: 5499b1e87a2c70447a3b53bac5e1ccca, type: 3}
+  - {fileID: 3920194281893835019, guid: e3f3eae39d8dc4449bee85d57cc58dcf, type: 3}
 --- !u!114 &4979681201959724830
 MonoBehaviour:
   m_ObjectHideFlags: 0

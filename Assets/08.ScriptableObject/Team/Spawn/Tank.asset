@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Tank
   m_EditorClassIdentifier: 
   prefab: {fileID: 4051182594426098546, guid: 03d74d33073d3ec46bfeffca360d6c67, type: 3}
-  cost: 3
-  cooltime: 2
+  cost: 10
+  cooltime: 4

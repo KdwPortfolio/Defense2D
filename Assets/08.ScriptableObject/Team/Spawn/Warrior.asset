@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Warrior
   m_EditorClassIdentifier: 
   prefab: {fileID: 1659153614136072447, guid: 6218acbcb33f0724781fcdf1a7524512, type: 3}
-  cost: 2
-  cooltime: 1.5
+  cost: 8
+  cooltime: 3

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Assassin
   m_EditorClassIdentifier: 
   prefab: {fileID: 8679661949836932877, guid: e482714e46e46ad4e9e8b5eb8b21938e, type: 3}
-  cost: 15
-  cooltime: 10
+  cost: 20
+  cooltime: 8

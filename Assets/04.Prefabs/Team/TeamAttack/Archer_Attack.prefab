@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 640454995370282654}
   - component: {fileID: 7742899951995246182}
-  - component: {fileID: 50329537325330308}
+  - component: {fileID: 8335299646139359747}
   - component: {fileID: 6391430678726423232}
   - component: {fileID: 6508322050646536429}
+  - component: {fileID: 6258459430421300798}
   m_Layer: 0
   m_Name: Archer_Attack
   m_TagString: TeamAttack
@@ -87,7 +88,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &50329537325330308
+--- !u!114 &8335299646139359747
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -96,9 +97,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8357168464373924075}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
+  m_Script: {fileID: 11500000, guid: c86b794802f8c1946b03ee68ee4cbc65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  side: 1
+  arrowExplode: {fileID: 1172829011853759009, guid: 41f16d65d63893d41a892d3e86a0e4c0, type: 3}
 --- !u!95 &6391430678726423232
 Animator:
   serializedVersion: 5
@@ -132,7 +135,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -152,7 +155,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 1.3, y: 0}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -163,5 +166,32 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.2, y: 2}
+  m_Size: {x: 2.5, y: 2}
   m_EdgeRadius: 0
+--- !u!50 &6258459430421300798
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8357168464373924075}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

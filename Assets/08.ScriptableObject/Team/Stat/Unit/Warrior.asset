@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Warrior
   m_EditorClassIdentifier: 
   health: 120
-  damage: 30
+  damage: 25
   attackRange: 1
   attackSpeed: 2
   moveSpeed: 1.2

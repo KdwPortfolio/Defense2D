@@ -14,6 +14,7 @@ public class UnitGenerator : MonoBehaviour
     public TextMeshProUGUI goldText;
 
     Vector3 spawnPos;
+    Color ogColor;
 
     private float[] cooltimes;
 
@@ -26,6 +27,8 @@ public class UnitGenerator : MonoBehaviour
         {
             spawnPrices[i].text = spawnSO[i].Cost.ToString() + "G";
         }
+
+        ogColor = buttonFills[0].color;
     }
 
     void Update()
@@ -57,6 +60,21 @@ public class UnitGenerator : MonoBehaviour
             cooltimes[index] = spawnSO[index].Cooltime;
 
             Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
+        }
+        else
+        {
+            if (GameManager.instance.GetGold() < spawnSO[index].Cost)
+            {
+                GameManager.instance.goldText.color = new(1f, 0, 0, 0.7f);
+                GameManager.Delay(0.5f);
+                GameManager.instance.goldText.color = ogColor;
+            }
+            else if (cooltimes[index] > 0)
+            {
+                buttonFills[index].color = new(1f, 0, 0, 0.7f);
+                GameManager.Delay(0.5f);
+                buttonFills[index].color = ogColor;
+            }
         }
     }
 }

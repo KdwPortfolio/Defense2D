@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3466856518982890607}
   - component: {fileID: 4340881426965622397}
-  - component: {fileID: 9175016874785451317}
+  - component: {fileID: 1230740153886022332}
   - component: {fileID: 3379655255768457899}
   m_Layer: 0
   m_Name: Mage_Circle
@@ -74,7 +74,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 2
   m_Sprite: {fileID: 1888900195, guid: fc8566767b010b44785d058b19ef1dd2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &9175016874785451317
+--- !u!114 &1230740153886022332
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -98,6 +98,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  unit: {fileID: 6204337533638932000, guid: 2771534df81b5a64ca9ff784883df00e, type: 3}
 --- !u!95 &3379655255768457899
 Animator:
   serializedVersion: 5

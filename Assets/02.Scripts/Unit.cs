@@ -23,8 +23,7 @@ public class Unit: MonoBehaviour
     Rigidbody2D rb;
 
     public GameObject[] attackPrefabs;
-
-    GameObject target;
+    GameObject closeTarget;
 
     private float coolTimer = float.MaxValue;
 
@@ -32,7 +31,8 @@ public class Unit: MonoBehaviour
     private int damage;
     private float attackSpeed;
     private float moveSpeed;
-    private float knockBackCount;
+    private int knockBackCount;
+    private int maxKnockBack;
 
     void Awake()
     {
@@ -46,6 +46,8 @@ public class Unit: MonoBehaviour
         damage = statSO.Damage;
         attackSpeed = statSO.AttackSpeed;
         moveSpeed = statSO.MoveSpeed;
+        maxKnockBack = statSO.KnockBackCount;
+        knockBackCount = maxKnockBack;
     }
 
     void Update()
@@ -85,25 +87,34 @@ public class Unit: MonoBehaviour
 
     void AttackEffect()
     {
-        GameObject attack = null;
-        Vector3 attackPos = new Vector3(0, 0, 0);
-
         if (objectType == ObjectType.Team)
         {
             if (attackType == AttackType.Mage)
             {
-                Vector3 circlePos = new(transform.position.x, transform.position.y - 1f, transform.position.z);
-                GameObject circle = Instantiate(attackPrefabs[1], circlePos, Quaternion.identity);
-
-                attackPos = new(target.transform.position.x, target.transform.position.y + 2f, transform.position.z);
-                attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity);
-                attack.name = $"{gameObject.name}|{"Attack"}|{damage}";
+                Vector3 circlePos = new(transform.position.x, transform.position.y, transform.position.z);
+                GameObject circle = Instantiate(attackPrefabs[1], circlePos, Quaternion.identity, gameObject.transform);
+                circle.name = $"{gameObject.tag} {gameObject.name}";
             }
             else
             {
-                attackPos = new(transform.position.x + 1f, transform.position.y + 0.5f, transform.position.z);
-                attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity);
-                attack.name = $"{gameObject.name}|{"Attack"}|{damage}";
+                Vector3 attackPos = new(transform.position.x + 1f, transform.position.y + 0.5f, transform.position.z);
+                GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity);
+                attack.name = $"{gameObject.tag} {gameObject.name}|{"Attack"}|{damage}";
+            }
+        }
+        else if (objectType == ObjectType.Enemy)
+        {
+            if (attackType == AttackType.Mage)
+            {
+                Vector3 circlePos = new(transform.position.x, transform.position.y, transform.position.z);
+                GameObject circle = Instantiate(attackPrefabs[1], circlePos, Quaternion.identity);
+                circle.name = $"{gameObject.tag} {gameObject.name}";
+            }
+            else
+            {
+                Vector3 attackPos = new(transform.position.x - 1f, transform.position.y + 0.5f, transform.position.z);
+                GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity);
+                attack.name = $"{gameObject.tag} {gameObject.name}|{"Attack"}|{damage}";
             }
         }
     }
@@ -115,18 +126,22 @@ public class Unit: MonoBehaviour
 
         if (health <= 0 && anim.GetBool("isDie").Equals(false))
         {
+            anim.SetBool("isGetHit", true);
             Die();
             return;
         }
 
-        if (health <= statSO.Health / (knockBackCount + 1) && knockBackCount > 0)
+        if (maxKnockBack > 0)
         {
-            rb.AddForce(
-                    objectType == ObjectType.Team ?
-                    Vector2.left * Time.deltaTime * 100 : Vector2.right * Time.deltaTime * 100, ForceMode2D.Impulse);
+            if (health <= statSO.Health * (knockBackCount / maxKnockBack + 1) && knockBackCount > 0)
+            {
+                rb.AddForce(
+                        objectType == ObjectType.Team ?
+                        Vector2.left * Time.deltaTime * 300f : Vector2.right * Time.deltaTime * 300f, ForceMode2D.Impulse);
 
-            anim.SetBool("isGetHit", true);
-            knockBackCount--;
+                anim.SetBool("isGetHit", true);
+                knockBackCount--;
+            }
         }
     }
 
@@ -134,15 +149,16 @@ public class Unit: MonoBehaviour
     {
         if (objectType == ObjectType.Team || objectType == ObjectType.Enemy)
         {
+            moveSpeed = 0;
             anim.SetBool("isDie", true);
         }
         else if (objectType == ObjectType.TeamCastle)
         {
-            GetComponent<GameManager>().GameOver();
+            GameManager.instance.GameOver();
         }
         else if (objectType == ObjectType.EnemyCastle)
         {
-            GetComponent<GameManager>().GameClear();
+            GameManager.instance.GameClear();
         }
     }
 
@@ -151,15 +167,13 @@ public class Unit: MonoBehaviour
         string findTagName = objectType == ObjectType.Team ? "Enemy" : "Team";
         GameObject[] targets = GameObject.FindGameObjectsWithTag(findTagName);
 
-        if (targets == null || targets.Length <= 1)
+        if (targets.Length == 0)
         {
             Move();
             return;
         }
 
-        float closeDistance = 100f;
-
-        GameObject closeTarget = null;
+        float closeDistance = float.MaxValue;
 
         foreach (GameObject target in targets)
         {
@@ -210,16 +224,16 @@ public class Unit: MonoBehaviour
         {
             if (coll.gameObject.CompareTag("EnemyAttack"))
             {
-                int dmg = int.Parse(coll.gameObject.name.Split('|')[2]);
-                GetHit(dmg);
+                int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
+                GetHit(damage);
             }
         }
         else if (objectType == ObjectType.Enemy || objectType == ObjectType.EnemyCastle)
         {
             if (coll.gameObject.CompareTag("TeamAttack"))
             {
-                int dmg = int.Parse(coll.gameObject.name.Split('|')[2]);
-                GetHit(dmg);
+                int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
+                GetHit(damage);
             }
         }
     }
@@ -229,8 +243,8 @@ public class Unit: MonoBehaviour
         return damage;
     }
 
-    public GameObject GetTarget()
+    public GameObject GetAttackPrefab(int index)
     {
-        return target;
+        return attackPrefabs[index];
     }
 }

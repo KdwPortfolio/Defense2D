@@ -21,5 +21,5 @@ public class StatSO : ScriptableObject
     public float MoveSpeed { get { return moveSpeed; } }
 
     [SerializeField] private int knockBackCount;
-    public float KnockBackCount { get { return knockBackCount; } }
+    public int KnockBackCount { get { return knockBackCount; } }
 }

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class AnimHandle : MonoBehaviour
 {
+    public Unit unit;
     Animator anim;
 
     void Start()
@@ -11,24 +12,23 @@ public class AnimHandle : MonoBehaviour
         anim = GetComponent<Animator>();
     }
 
-    public void UnitDespawn()
+    void Despawn()
     {
-        Destroy(this.gameObject);
+        Destroy(gameObject);
     }
 
-    public void UnitStopGetHit()
+    void UnitStopGetHit()
     {
         anim.SetBool("isGetHit", false);
     }
 
-    public void AttackDespawn()
+    void MageAttack()
     {
-        Destroy(this.gameObject);
-    }
+        GameObject mageAttackPrefab = unit.GetAttackPrefab(0);
+        int damage = unit.GetDamage();
+        Vector3 attackPos = new Vector3(unit.gameObject.transform.position.x, unit.gameObject.transform.position.y + 1f, unit.gameObject.transform.position.z);
 
-    public void MageAttack()
-    {
-        GameObject target = GetComponent<Unit>().GetTarget();
-        Vector3 attackPos = new(target.transform.position.x, target.transform.position.y + 2f, transform.position.z);
+        GameObject mageAttack = Instantiate(mageAttackPrefab, attackPos, Quaternion.identity);
+        mageAttack.name = $"{gameObject.name}|{"Attack"}|{damage}";
     }
 }

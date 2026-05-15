@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Mage
   m_EditorClassIdentifier: 
   prefab: {fileID: 2908744032242313427, guid: 2771534df81b5a64ca9ff784883df00e, type: 3}
-  cost: 8
-  cooltime: 5
+  cost: 15
+  cooltime: 7

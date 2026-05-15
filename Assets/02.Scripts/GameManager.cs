@@ -9,9 +9,11 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI goldText;
 
     private int currentGold;
-    private const float goldIncreaseRate = 1f;
-    private int goldAddAmount = 3;
+    private const float goldIncreaseRate = 0.5f;
+    private int goldAddAmount = 1;
     private float goldTimer = 0;
+
+    Color ogColor;
 
     void Awake()
     {
@@ -23,6 +25,12 @@ public class GameManager : MonoBehaviour
         {
             instance = this;
         }
+    }
+
+    void Start()
+    {
+        goldText.text = currentGold.ToString() + "G";
+        ogColor = goldText.color;
     }
 
     void Update()
@@ -38,6 +46,7 @@ public class GameManager : MonoBehaviour
         {
             currentGold += goldAddAmount;
             goldText.text = currentGold.ToString() + "G";
+
             goldTimer = 0f;
         }
     }
@@ -60,5 +69,10 @@ public class GameManager : MonoBehaviour
     public void GameClear()
     {
         Debug.Log("Å¬¸®¾î");
+    }
+
+    public static IEnumerator Delay(float time)
+    {
+        yield return new WaitForSeconds(time);
     }
 }

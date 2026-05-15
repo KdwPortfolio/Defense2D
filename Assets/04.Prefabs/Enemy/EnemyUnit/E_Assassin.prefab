@@ -101,7 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statSO: {fileID: 11400000, guid: 3e563a7ed8dd99147b9c263c147f95cc, type: 2}
+  statSO: {fileID: 11400000, guid: d73ebe1aacdb3b648a62c0223c2ff9e5, type: 2}
   objectType: 2
   attackType: 5
   attackPrefabs:
@@ -118,6 +118,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  unit: {fileID: 7156795503070238082}
 --- !u!70 &144770589660487826
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -166,7 +167,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 0
+  m_LinearDrag: 3
   m_AngularDrag: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}

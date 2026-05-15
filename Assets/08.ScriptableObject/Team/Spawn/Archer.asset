@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Archer
   m_EditorClassIdentifier: 
   prefab: {fileID: 7750026983092341713, guid: 73eba0cac7414124db2413652a0aa8cb, type: 3}
-  cost: 5
-  cooltime: 4
+  cost: 12
+  cooltime: 5

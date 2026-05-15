@@ -13,10 +13,8 @@ MonoBehaviour:
   m_Name: Tank
   m_EditorClassIdentifier: 
   health: 200
-  damage: 10
+  damage: 15
   attackRange: 1
   attackSpeed: 3
   moveSpeed: 1
-  knockBackCount: 2
-  spawnCooltime: 3
-  spawnCost: 1
+  knockBackCount: 1

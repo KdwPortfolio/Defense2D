@@ -6,14 +6,12 @@ using TMPro;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
-    public TextMeshProUGUI goldText;
 
+    public TextMeshProUGUI goldText;
     private int currentGold;
     private const float goldIncreaseRate = 0.5f;
     private int goldAddAmount = 1;
     private float goldTimer = 0;
-
-    Color ogColor;
 
     void Awake()
     {
@@ -29,8 +27,9 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        currentGold = 10;
+
         goldText.text = currentGold.ToString() + "G";
-        ogColor = goldText.color;
     }
 
     void Update()
@@ -69,10 +68,5 @@ public class GameManager : MonoBehaviour
     public void GameClear()
     {
         Debug.Log("Å¬¸®¾î");
-    }
-
-    public static IEnumerator Delay(float time)
-    {
-        yield return new WaitForSeconds(time);
     }
 }

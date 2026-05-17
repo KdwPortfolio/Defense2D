@@ -15,6 +15,7 @@ public enum AttackType
 public class Unit: MonoBehaviour
 {
     public StatSO statSO;
+    private UnitGenerator unitGenerator;
 
     public ObjectType objectType = ObjectType.None;
     public AttackType attackType = AttackType.None;
@@ -24,6 +25,7 @@ public class Unit: MonoBehaviour
 
     public GameObject[] attackPrefabs;
     GameObject closeTarget;
+    GameObject[] targets;
 
     private float coolTimer = float.MaxValue;
 
@@ -165,9 +167,9 @@ public class Unit: MonoBehaviour
     void DistanceEnemy()
     {
         string findTagName = objectType == ObjectType.Team ? "Enemy" : "Team";
-        GameObject[] targets = GameObject.FindGameObjectsWithTag(findTagName);
+        targets = GameObject.FindGameObjectsWithTag(findTagName);
 
-        if (targets.Length == 0)
+        if (targets.Length == 1)
         {
             Move();
             return;

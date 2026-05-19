@@ -28,7 +28,7 @@ public class Arrow : MonoBehaviour
 
         if (side == Side.Team)
         {
-            if (theirUnit.objectType == ObjectType.Enemy || theirUnit.objectType == ObjectType.EnemyCastle)
+            if (theirUnit.objectType == ObjectType.Enemy)
             {
                 Vector3 currentPos = new Vector3(transform.position.x, transform.position.y, transform.position.z);
                 Destroy(gameObject);
@@ -37,7 +37,7 @@ public class Arrow : MonoBehaviour
         }
         else if (side == Side.Enemy)
         {
-            if (theirUnit.objectType == ObjectType.Team || theirUnit.objectType == ObjectType.TeamCastle)
+            if (theirUnit.objectType == ObjectType.Team)
             {
                 Vector3 currentPos = new Vector3(transform.position.x, transform.position.y, transform.position.z);
                 Destroy(gameObject);

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public enum ObjectType
 {
-    None, Team, Enemy, TeamCastle, EnemyCastle
+    None, Team, Enemy
 }
 
 public enum AttackType
@@ -154,14 +154,6 @@ public class Unit: MonoBehaviour
             moveSpeed = 0;
             anim.SetBool("isDie", true);
         }
-        else if (objectType == ObjectType.TeamCastle)
-        {
-            GameManager.instance.GameOver();
-        }
-        else if (objectType == ObjectType.EnemyCastle)
-        {
-            GameManager.instance.GameClear();
-        }
     }
 
     void DistanceEnemy()
@@ -222,7 +214,7 @@ public class Unit: MonoBehaviour
     {
         Unit target = coll.GetComponent<Unit>();
 
-        if (objectType == ObjectType.Team || objectType == ObjectType.TeamCastle)
+        if (objectType == ObjectType.Team)
         {
             if (coll.gameObject.CompareTag("EnemyAttack"))
             {
@@ -230,7 +222,7 @@ public class Unit: MonoBehaviour
                 GetHit(damage);
             }
         }
-        else if (objectType == ObjectType.Enemy || objectType == ObjectType.EnemyCastle)
+        else if (objectType == ObjectType.Enemy)
         {
             if (coll.gameObject.CompareTag("TeamAttack"))
             {

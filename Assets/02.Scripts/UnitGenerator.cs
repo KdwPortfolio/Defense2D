@@ -21,11 +21,10 @@ public class UnitGenerator : MonoBehaviour
     public Image[] buttonFills;
     public TextMeshProUGUI[] spawnPrices;
     public TextMeshProUGUI goldText;
+    private float[] cooltimes;
 
     private int currentSpawn = 0;
     private int maxSpawn;
-
-    private float[] cooltimes;
 
     void Start()
     {
@@ -105,18 +104,6 @@ public class UnitGenerator : MonoBehaviour
 
         Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
         currentSpawn++;
-        Debug.Log(currentSpawn + " / " + maxSpawn);
-    }
-
-    public void DecreaseCurrentSpawn()
-    {
-        currentSpawn--;
-
-        if (currentSpawn < 0)
-        {
-            currentSpawn = 0;
-        }
-
         Debug.Log(currentSpawn + " / " + maxSpawn);
     }
 }

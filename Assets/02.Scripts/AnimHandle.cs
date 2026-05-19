@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class AnimHandle : MonoBehaviour
 {
-    public Unit unit;
-
+    Unit unit;
     Animator anim;
 
     void Start()
@@ -25,6 +24,8 @@ public class AnimHandle : MonoBehaviour
 
     void MageAttack()
     {
+        unit = GetComponent<Unit>();
+
         GameObject mageAttackPrefab = unit.GetAttackPrefab(0);
         int damage = unit.GetDamage();
         Vector3 attackPos = new Vector3(unit.gameObject.transform.position.x, unit.gameObject.transform.position.y + 1f, unit.gameObject.transform.position.z);

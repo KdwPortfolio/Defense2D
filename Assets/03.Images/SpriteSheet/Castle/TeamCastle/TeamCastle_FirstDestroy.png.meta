@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -93,9 +93,161 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: TeamCastle_FirstDestroy_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 181
+        width: 323
+        height: 304
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcc5c9a28ce1c3b44815442052c3240c
+      internalID: -619817354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_FirstDestroy_1
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 180
+        width: 302
+        height: 305
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5d52f194648820439dd55f3ed1a4d01
+      internalID: -218476762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_FirstDestroy_2
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 181
+        width: 300
+        height: 306
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 671de7d02647ec64fa1f31b5d96df582
+      internalID: 2118039162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_FirstDestroy_3
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 180
+        width: 299
+        height: 310
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a3ea8a793e1238409198804d5ce3b93
+      internalID: -272689708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_FirstDestroy_4
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 179
+        width: 289
+        height: 311
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb8bac8a8a7aa6f49be5c784ff8e83fa
+      internalID: 1665065916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_FirstDestroy_5
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 176
+        width: 320
+        height: 301
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eb6fdd761011d94bb8fbd8c2d68b854
+      internalID: 74981246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +258,27 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      TeamCastle_FirstDestroy_0: -619817354
+      TeamCastle_FirstDestroy_1: -218476762
+      TeamCastle_FirstDestroy_10: -197797489
+      TeamCastle_FirstDestroy_11: -400076535
+      TeamCastle_FirstDestroy_12: 1957217862
+      TeamCastle_FirstDestroy_13: 1555624632
+      TeamCastle_FirstDestroy_14: -821335831
+      TeamCastle_FirstDestroy_15: 504137484
+      TeamCastle_FirstDestroy_16: -200667767
+      TeamCastle_FirstDestroy_17: 2003954609
+      TeamCastle_FirstDestroy_18: 1721442220
+      TeamCastle_FirstDestroy_19: -402757856
+      TeamCastle_FirstDestroy_2: 2118039162
+      TeamCastle_FirstDestroy_20: -164933885
+      TeamCastle_FirstDestroy_21: 997404476
+      TeamCastle_FirstDestroy_3: -272689708
+      TeamCastle_FirstDestroy_4: 1665065916
+      TeamCastle_FirstDestroy_5: 74981246
+      TeamCastle_FirstDestroy_8: 1647217878
+      TeamCastle_FirstDestroy_9: -504252869
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

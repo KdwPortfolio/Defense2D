@@ -15,7 +15,8 @@ public enum AttackType
 public class Unit: MonoBehaviour
 {
     public StatSO statSO;
-    private UnitGenerator unitGenerator;
+    UnitGenerator unitGenerator;
+    AnimHandle animHandle;
 
     public ObjectType objectType = ObjectType.None;
     public AttackType attackType = AttackType.None;
@@ -57,6 +58,11 @@ public class Unit: MonoBehaviour
         DistanceEnemy();
     }
 
+    public void SetGenerator(UnitGenerator ug)
+    {
+        unitGenerator = ug;
+    }
+
     void Move()
     {
         if (statSO.MoveSpeed <= 0)
@@ -96,6 +102,8 @@ public class Unit: MonoBehaviour
                 Vector3 circlePos = new(transform.position.x, transform.position.y, transform.position.z);
                 GameObject circle = Instantiate(attackPrefabs[1], circlePos, Quaternion.identity, gameObject.transform);
                 circle.name = $"{gameObject.tag} {gameObject.name}";
+
+                circle.GetComponent<AnimHandle>().SetUnit(this);
             }
             else
             {
@@ -161,7 +169,7 @@ public class Unit: MonoBehaviour
         string findTagName = objectType == ObjectType.Team ? "Enemy" : "Team";
         targets = GameObject.FindGameObjectsWithTag(findTagName);
 
-        if (targets.Length == 1)
+        if (targets.Length <= 1)
         {
             Move();
             return;
@@ -232,6 +240,11 @@ public class Unit: MonoBehaviour
         }
     }
 
+    void DecreaseSpawnCount()
+    {
+        unitGenerator.SetCurrentSpawn();
+    }
+
     public int GetDamage()
     {
         return damage;
@@ -240,5 +253,10 @@ public class Unit: MonoBehaviour
     public GameObject GetAttackPrefab(int index)
     {
         return attackPrefabs[index];
+    }
+
+    public GameObject GetCloseTarget()
+    {
+        return closeTarget;
     }
 }

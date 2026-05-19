@@ -34,18 +34,45 @@ public class Castle : MonoBehaviour
 
         if (health <= 0)
         {
+            anim.SetInteger("DestroyCount", 3);
+
             if (castleType == CastleType.Team)
                 GameManager.instance.GameOver();
             else if (castleType == CastleType.Enemy)
                 GameManager.instance.GameClear(); 
         }
-        else if (health < 0.3f && health > 0)
+        else if (health < statSO.Health * 0.3f && health > 0)
         {
-            spriteRenderer.sprite = castleLevel[2];
+            anim.SetInteger("DestroyCount", 2);
         }
-        else if (health <= statSO.Health * 0.6f && health > 0.3f)
+        else if (health <= statSO.Health * 0.6f && health > statSO.Health * 0.3f)
         {
-            spriteRenderer.sprite = castleLevel[1];
+            anim.SetInteger("DestroyCount", 1);
         }
+    }
+
+    void OnTriggerEnter2D(Collider2D coll)
+    {
+        if (castleType == CastleType.Team)
+        {
+            if (coll.gameObject.CompareTag("EnemyAttack"))
+            {
+                int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
+                GetHit(damage);
+            }
+        }
+        else if (castleType == CastleType.Enemy)
+        {
+            if (coll.gameObject.CompareTag("TeamAttack"))
+            {
+                int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
+                GetHit(damage);
+            }
+        }
+    }
+
+    public void SetSprite(int index)
+    {
+        spriteRenderer.sprite = castleLevel[index];
     }
 }

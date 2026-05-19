@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -93,9 +93,161 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: TeamCastle_SecondDestory_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 195
+        width: 327
+        height: 335
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae5190ffec516db41baffabbedd3a8bc
+      internalID: 410306423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_SecondDestory_1
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 192
+        width: 297
+        height: 337
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad494b93cc6013e46bd768dcbd027d9e
+      internalID: -108288533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_SecondDestory_2
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 185
+        width: 307
+        height: 342
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef55c3468dfb0043b15f5c7da65aa8a
+      internalID: 993032463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_SecondDestory_3
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 179
+        width: 315
+        height: 347
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e91ebc57804b2724db27ea3dbfb97e3a
+      internalID: -1295710732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_SecondDestory_5
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 181
+        width: 320
+        height: 346
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0787a56b8883b2e43a5ca15a59e90d7e
+      internalID: 1568325162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_SecondDestory_6
+      rect:
+        serializedVersion: 2
+        x: 1676
+        y: 180
+        width: 349
+        height: 348
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54f8d45ff5e73004dab66e70c8c7c386
+      internalID: 543923043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +258,22 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      TeamCastle_SecondDestory_0: 410306423
+      TeamCastle_SecondDestory_1: -108288533
+      TeamCastle_SecondDestory_10: 784880486
+      TeamCastle_SecondDestory_11: 1678178319
+      TeamCastle_SecondDestory_12: 1606586401
+      TeamCastle_SecondDestory_13: 1520993161
+      TeamCastle_SecondDestory_14: 1467370151
+      TeamCastle_SecondDestory_15: -1520930917
+      TeamCastle_SecondDestory_2: 993032463
+      TeamCastle_SecondDestory_3: -1295710732
+      TeamCastle_SecondDestory_5: 1568325162
+      TeamCastle_SecondDestory_6: 543923043
+      TeamCastle_SecondDestory_7: 2133046272
+      TeamCastle_SecondDestory_8: 1858238368
+      TeamCastle_SecondDestory_9: -1825846880
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

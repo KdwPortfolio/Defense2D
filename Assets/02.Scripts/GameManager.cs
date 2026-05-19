@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
     private int goldAddAmount = 1;
     private float goldTimer = 0;
 
+    public GameObject stageClearScreen;
+    public GameObject gameOverScreen;
+
     void Awake()
     {
         if (instance != null)
@@ -27,9 +30,13 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        gameOverScreen.SetActive(false);
+        stageClearScreen.SetActive(false);
+
         currentGold = 10;
 
         goldText.text = currentGold.ToString() + "G";
+
     }
 
     void Update()
@@ -63,10 +70,16 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         Debug.Log("게임오버");
+        Time.timeScale = 0f;
+
+        gameOverScreen.SetActive(true);
     }
 
     public void GameClear()
     {
         Debug.Log("클리어");
+        Time.timeScale = 0f;
+
+        stageClearScreen.SetActive(true);
     }
 }

@@ -73,37 +73,31 @@ public class UnitGenerator : MonoBehaviour
 
     public void TeamSpawn(int index)
     {
-        if (cooltimes[index] > 0 || GameManager.instance.GetGold() < spawnSO[index].Cost || currentSpawn - 1 >= maxSpawn)
+        if (cooltimes[index] > 0 || GameManager.instance.GetGold() < spawnSO[index].Cost || currentSpawn >= maxSpawn)
             return;
 
-        if (cooltimes[index] <= 0 && GameManager.instance.GetGold() >= spawnSO[index].Cost && currentSpawn - 1 < maxSpawn)
-        {
-            GameManager.instance.SetGold(-spawnSO[index].Cost);
-            cooltimes[index] = spawnSO[index].Cooltime;
+        GameManager.instance.SetGold(-spawnSO[index].Cost);
+        cooltimes[index] = spawnSO[index].Cooltime;
 
-            Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
-            currentSpawn++;
-            Debug.Log(currentSpawn + " / " + maxSpawn);
-        }
-        else
-        {
-            if (GameManager.instance.GetGold() < spawnSO[index].Cost)
-            {
-                GameManager.instance.goldText.color = new(1f, 0, 0, 0.7f);
-            }
-            else if (cooltimes[index] > 0)
-            {
-                buttonFills[index].color = new(1f, 0, 0, 0.7f);
-            }
-        }
+        GameObject obj = Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
+        obj.GetComponent<Unit>().SetGenerator(this);
+        currentSpawn++;
+        Debug.Log(currentSpawn + " / " + maxSpawn);
     }
 
     private void EnemySpawn(int index)
     {
         cooltimes[index] = spawnSO[index].Cooltime;
 
-        Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
+        GameObject obj = Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
+        obj.GetComponent<Unit>().SetGenerator(this);
         currentSpawn++;
+        Debug.Log(currentSpawn + " / " + maxSpawn);
+    }
+
+    public void SetCurrentSpawn()
+    {
+        currentSpawn--;
         Debug.Log(currentSpawn + " / " + maxSpawn);
     }
 }

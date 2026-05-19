@@ -22,14 +22,18 @@ public class AnimHandle : MonoBehaviour
         anim.SetBool("isGetHit", false);
     }
 
+    public void SetUnit(Unit u)
+    {
+        unit = u;
+    }
+
     void MageAttack()
     {
-        unit = GetComponent<Unit>();
-
+        GameObject closeTarget = unit.GetCloseTarget();
         GameObject mageAttackPrefab = unit.GetAttackPrefab(0);
         int damage = unit.GetDamage();
-        Vector3 attackPos = new Vector3(unit.gameObject.transform.position.x, unit.gameObject.transform.position.y + 1f, unit.gameObject.transform.position.z);
 
+        Vector3 attackPos = new Vector3(closeTarget.transform.position.x, closeTarget.transform.position.y + 2.5f, closeTarget.transform.position.z);
         GameObject mageAttack = Instantiate(mageAttackPrefab, attackPos, Quaternion.identity);
         mageAttack.name = $"{gameObject.name}|{"Attack"}|{damage}";
     }

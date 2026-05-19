@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: EnemyCastle_SecondDestroy
+  m_Name: TeamCastle_Third
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,17 +21,9 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -1892351081, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - time: 0.083333336
-      value: {fileID: 1242288313, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - time: 0.16666667
-      value: {fileID: 223768891, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - time: 0.25
-      value: {fileID: 115559684, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - time: 0.33333334
-      value: {fileID: -549628936, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - time: 0.41666666
-      value: {fileID: -2021742193, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
+      value: {fileID: -1349300403, guid: d7f60d5853d21034aba253abb0e6eb37, type: 3}
+    - time: 1
+      value: {fileID: -1349300403, guid: d7f60d5853d21034aba253abb0e6eb37, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -54,23 +46,19 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -1892351081, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - {fileID: 1242288313, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - {fileID: 223768891, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - {fileID: 115559684, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - {fileID: -549628936, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
-    - {fileID: -2021742193, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
+    - {fileID: -1349300403, guid: d7f60d5853d21034aba253abb0e6eb37, type: 3}
+    - {fileID: -1349300403, guid: d7f60d5853d21034aba253abb0e6eb37, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.43333334
+    m_StopTime: 1.0166667
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
     m_HasAdditiveReferencePose: 0
-    m_LoopTime: 0
+    m_LoopTime: 1
     m_LoopBlend: 0
     m_LoopBlendOrientation: 0
     m_LoopBlendPositionY: 0

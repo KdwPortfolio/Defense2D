@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -93,9 +93,161 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: TeamCastle_GameOver_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 95
+        width: 375
+        height: 389
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e54bcbf127481d4fb48d34ca4daae7d
+      internalID: -1349300403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_GameOver_1
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 103
+        width: 340
+        height: 385
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01866bf3b82cf8848bf53fa0c66d352e
+      internalID: 1205300375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_GameOver_2
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 102
+        width: 319
+        height: 362
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbd7dede6b15a95489f72a1bec4e0cd5
+      internalID: -450446932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_GameOver_3
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 105
+        width: 317
+        height: 302
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b95c35edbd775247b284e65d1a3a155
+      internalID: -1369331938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_GameOver_4
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 104
+        width: 317
+        height: 190
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5423b412b36a194f83828a3f3f14cd9
+      internalID: -1400168240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeamCastle_GameOver_5
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 101
+        width: 306
+        height: 124
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d25ab459ed53aa42806be76c9916eee
+      internalID: -1746737778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +258,22 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      TeamCastle_GameOver_0: -1349300403
+      TeamCastle_GameOver_1: 1205300375
+      TeamCastle_GameOver_11: 1098849493
+      TeamCastle_GameOver_12: -674289387
+      TeamCastle_GameOver_13: -201527019
+      TeamCastle_GameOver_14: -1795437131
+      TeamCastle_GameOver_15: 1166512137
+      TeamCastle_GameOver_16: 917734631
+      TeamCastle_GameOver_2: -450446932
+      TeamCastle_GameOver_3: -1369331938
+      TeamCastle_GameOver_4: -1400168240
+      TeamCastle_GameOver_5: -1746737778
+      TeamCastle_GameOver_7: 286731726
+      TeamCastle_GameOver_8: -1834520580
+      TeamCastle_GameOver_9: -1991135586
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

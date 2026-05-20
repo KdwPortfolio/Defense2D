@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 500
   damage: 80
-  attackRange: 0
+  range: 1
   attackSpeed: 8
   moveSpeed: 0.5
   knockBackCount: 0
-  spawnCooltime: -1
+  goldDrop: 20

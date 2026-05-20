@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7270194054509710443}
   - component: {fileID: 7578083146351152728}
   - component: {fileID: 7156795503070238082}
+  - component: {fileID: -6408537472973413925}
   - component: {fileID: 4979681201959724830}
   - component: {fileID: 144770589660487826}
   - component: {fileID: 912855596127116488}
@@ -101,11 +102,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statSO: {fileID: 11400000, guid: d73ebe1aacdb3b648a62c0223c2ff9e5, type: 2}
-  objectType: 2
-  attackType: 5
+  teamCheck: {fileID: -6408537472973413925}
+  statSO: {fileID: 11400000, guid: 2600a778685c1f3479ce437105567d54, type: 2}
+  attackType: 1
   attackPrefabs:
   - {fileID: 3920194281893835019, guid: e3f3eae39d8dc4449bee85d57cc58dcf, type: 3}
+--- !u!114 &-6408537472973413925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4516139799614404757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  teamType: 2
 --- !u!114 &4979681201959724830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,7 +132,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unit: {fileID: 7156795503070238082}
 --- !u!70 &144770589660487826
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

@@ -11,8 +11,8 @@ public class StatSO : ScriptableObject
     [SerializeField] private int damage;
     public int Damage { get { return damage; } }
 
-    [SerializeField] private float attackRange;
-    public float AttackRange { get { return attackRange; } }
+    [SerializeField] private float range;
+    public float Range { get { return range; } }
 
     [SerializeField] private float attackSpeed;
     public float AttackSpeed { get { return attackSpeed; } }
@@ -22,4 +22,7 @@ public class StatSO : ScriptableObject
 
     [SerializeField] private int knockBackCount;
     public int KnockBackCount { get { return knockBackCount; } }
+
+    [SerializeField] private int goldDrop;
+    public int GoldDrop { get { return goldDrop; } }
 }

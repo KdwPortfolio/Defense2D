@@ -65,6 +65,7 @@ public class GameManager : MonoBehaviour
     public void SetGold(int value)
     {
         currentGold += value;
+        goldText.text = currentGold.ToString() + "G";
     }
 
     public void GameOver()

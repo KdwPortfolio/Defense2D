@@ -485,6 +485,7 @@ GameObject:
   m_Component:
   - component: {fileID: 271501883}
   - component: {fileID: 271501882}
+  - component: {fileID: 271501884}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -522,6 +523,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &271501884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 271501881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d54787059cede54dbf9888625424a07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &339467737
 GameObject:
   m_ObjectHideFlags: 0
@@ -1722,11 +1735,12 @@ GameObject:
   - component: {fileID: 673889856}
   - component: {fileID: 673889855}
   - component: {fileID: 673889861}
+  - component: {fileID: 673889862}
   - component: {fileID: 673889859}
   - component: {fileID: 673889860}
   m_Layer: 0
   m_Name: EnemyCastle
-  m_TagString: Enemy
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1876,12 +1890,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e4a2a770b69c714c813db45fc3ea476, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  castleType: 2
+  teamCheck: {fileID: 673889862}
   statSO: {fileID: 11400000, guid: ba9688ad392dd054f88c3c1bace1c2e3, type: 2}
   castleLevel:
   - {fileID: -1261728842, guid: 9cb03ed12a46ed9498c713bab81b273e, type: 3}
   - {fileID: -1892351081, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
   - {fileID: 1800990691, guid: 1b53574db591b6142b70f92de2f0bf3e, type: 3}
+  - {fileID: 1844301011, guid: 1b53574db591b6142b70f92de2f0bf3e, type: 3}
+--- !u!114 &673889862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673889854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  teamType: 2
 --- !u!1 &678466951
 GameObject:
   m_ObjectHideFlags: 0
@@ -1892,6 +1920,7 @@ GameObject:
   m_Component:
   - component: {fileID: 678466953}
   - component: {fileID: 678466954}
+  - component: {fileID: 678466955}
   m_Layer: 0
   m_Name: TeamGenerator
   m_TagString: Untagged
@@ -1926,7 +1955,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30bb982eedf6ac4d8ae5b437b3e8d88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnType: 1
+  teamCheck: {fileID: 678466955}
   spawnSO:
   - {fileID: 11400000, guid: 69104f586207ea24d98e44f7584a627f, type: 2}
   - {fileID: 11400000, guid: 6bc0d11eff1cfdd42a69a4c3ab8ed307, type: 2}
@@ -1947,6 +1976,19 @@ MonoBehaviour:
   - {fileID: 852504616}
   - {fileID: 1368870248}
   goldText: {fileID: 679518527}
+--- !u!114 &678466955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678466951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  teamType: 1
 --- !u!1 &679518525
 GameObject:
   m_ObjectHideFlags: 0
@@ -2333,6 +2375,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1105752069}
   - component: {fileID: 1105752068}
+  - component: {fileID: 1105752070}
   m_Layer: 0
   m_Name: EnemyGenerator
   m_TagString: Untagged
@@ -2352,7 +2395,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30bb982eedf6ac4d8ae5b437b3e8d88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnType: 2
+  teamCheck: {fileID: 1105752070}
   spawnSO:
   - {fileID: 11400000, guid: e9196fd25ab6b984188d44db9f8802bf, type: 2}
   - {fileID: 11400000, guid: d2f1108983374e54eac807ac23785495, type: 2}
@@ -2375,6 +2418,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1105752070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105752067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  teamType: 2
 --- !u!1 &1261279947
 GameObject:
   m_ObjectHideFlags: 0
@@ -2863,11 +2919,12 @@ GameObject:
   - component: {fileID: 1535157380}
   - component: {fileID: 1535157379}
   - component: {fileID: 1535157385}
+  - component: {fileID: 1535157386}
   - component: {fileID: 1535157383}
   - component: {fileID: 1535157384}
   m_Layer: 0
   m_Name: TeamCastle
-  m_TagString: Team
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3017,12 +3074,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e4a2a770b69c714c813db45fc3ea476, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  castleType: 1
+  teamCheck: {fileID: 1535157386}
   statSO: {fileID: 11400000, guid: dc91207c667f2e7458d573aa54ea5839, type: 2}
   castleLevel:
   - {fileID: -619817354, guid: 49b4f2107e06e9d49876f2d87ed9f457, type: 3}
   - {fileID: 410306423, guid: 7a205959b7577fc42b4fa3995d3fdcac, type: 3}
   - {fileID: -1349300403, guid: d7f60d5853d21034aba253abb0e6eb37, type: 3}
+  - {fileID: -1746737778, guid: d7f60d5853d21034aba253abb0e6eb37, type: 3}
+--- !u!114 &1535157386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535157378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  teamType: 1
 --- !u!1 &1548237710
 GameObject:
   m_ObjectHideFlags: 0

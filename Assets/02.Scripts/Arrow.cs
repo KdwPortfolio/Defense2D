@@ -2,45 +2,44 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum Side
-{
-    None, Team, Enemy
-}
-
 public class Arrow : MonoBehaviour
 {
-    public Side side;
+    public TeamCheck teamCheck;
     public GameObject arrowExplode;
 
-    private float arrowSpeed = 0.05f;
+    Rigidbody2D rb;
 
-    void Update()
+    private float arrowSpeed = 100f;
+
+    void Start()
     {
-        transform.Translate(side == Side.Team ? arrowSpeed : -arrowSpeed, 0, 0);
+        rb = GetComponent<Rigidbody2D>();
+        rb.velocity = new Vector2(teamCheck.TeamType == TeamType.TeamAttack ? arrowSpeed: -arrowSpeed, 0f);
     }
-
     void OnTriggerEnter2D(Collider2D coll)
     {
-        if (coll.TryGetComponent<Arrow>(out _) || !coll.TryGetComponent<Unit>(out _))
+        if (coll.GetComponent<Arrow>() || !coll.GetComponent<Unit>()) 
             return;
 
-        Unit theirUnit = coll.GetComponent<Unit>();
+        TeamCheck target = coll.GetComponent<TeamCheck>();
 
-        if (side == Side.Team)
+        if (teamCheck.TeamType == TeamType.TeamAttack)
         {
-            if (theirUnit.objectType == ObjectType.Enemy)
+            if (target.TeamType == TeamType.Enemy)
             {
                 Vector3 currentPos = new Vector3(transform.position.x, transform.position.y, transform.position.z);
                 Destroy(gameObject);
+
                 GameObject explode = Instantiate(arrowExplode, currentPos, Quaternion.identity);
             }
         }
-        else if (side == Side.Enemy)
+        else if (teamCheck.TeamType == TeamType.EnemyAttack)
         {
-            if (theirUnit.objectType == ObjectType.Team)
+            if (target.TeamType == TeamType.Team)
             {
                 Vector3 currentPos = new Vector3(transform.position.x, transform.position.y, transform.position.z);
                 Destroy(gameObject);
+
                 GameObject explode = Instantiate(arrowExplode, currentPos, Quaternion.identity);
             }
         }

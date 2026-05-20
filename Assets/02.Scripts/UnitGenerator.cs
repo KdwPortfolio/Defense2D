@@ -4,14 +4,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public enum SpawnType
-{
-    None, Team, Enemy
-}
 
 public class UnitGenerator : MonoBehaviour
-{   
-    public SpawnType spawnType;
+{
+    public TeamCheck teamCheck;
 
     public SpawnSO[] spawnSO;
     public GameObject castle;
@@ -28,18 +24,18 @@ public class UnitGenerator : MonoBehaviour
 
     void Start()
     {
-        spawnPos = new Vector3(spawnType == SpawnType.Team ? castle.transform.position.x + 1.5f: castle.transform.position.x - 1.5f, -1.5f, 0f);
+        spawnPos = new Vector3(teamCheck.TeamType == TeamType.Team ? castle.transform.position.x + 1.5f: castle.transform.position.x - 1.5f, -1.5f, 0f);
         cooltimes = new float[spawnSO.Length];
-        maxSpawn = spawnType == SpawnType.Team ? 5 : 7;
+        maxSpawn = teamCheck.TeamType == TeamType.Team ? 5 : 7;
 
         for (int i = 0; i < spawnSO.Length; i++)
         {
-            if (spawnType == SpawnType.Team)
+            if (teamCheck.TeamType == TeamType.Team)
             {
                 spawnPrices[i].text = spawnSO[i].Cost.ToString() + "G";
             }
 
-            cooltimes[i] = spawnType == SpawnType.Team ? 0 : spawnSO[i].Cooltime;
+            cooltimes[i] = teamCheck.TeamType == TeamType.Team ? 0 : spawnSO[i].Cooltime;
         }
     }
 
@@ -57,11 +53,11 @@ public class UnitGenerator : MonoBehaviour
                 cooltimes[i] -= Time.deltaTime;
             }
 
-            if (spawnType == SpawnType.Team)
+            if (teamCheck.TeamType == TeamType.Team)
             {
                 buttonFills[i].fillAmount = cooltimes[i] / spawnSO[i].Cooltime;
             }
-            if (spawnType == SpawnType.Enemy && currentSpawn - 1 < maxSpawn)
+            if (teamCheck.TeamType == TeamType.Enemy && currentSpawn - 1 < maxSpawn)
             {
                 if (cooltimes[i] <= 0)
                 {
@@ -82,7 +78,6 @@ public class UnitGenerator : MonoBehaviour
         GameObject obj = Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
         obj.GetComponent<Unit>().SetGenerator(this);
         currentSpawn++;
-        Debug.Log(currentSpawn + " / " + maxSpawn);
     }
 
     private void EnemySpawn(int index)
@@ -92,12 +87,10 @@ public class UnitGenerator : MonoBehaviour
         GameObject obj = Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
         obj.GetComponent<Unit>().SetGenerator(this);
         currentSpawn++;
-        Debug.Log(currentSpawn + " / " + maxSpawn);
     }
 
     public void SetCurrentSpawn()
     {
         currentSpawn--;
-        Debug.Log(currentSpawn + " / " + maxSpawn);
     }
 }

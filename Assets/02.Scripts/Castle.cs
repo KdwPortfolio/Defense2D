@@ -2,14 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum CastleType
-{
-    None, Team, Enemy
-}
-
 public class Castle : MonoBehaviour
 {
-    public CastleType castleType;
+    public TeamCheck teamCheck;
     public StatSO statSO;
 
     SpriteRenderer spriteRenderer;
@@ -25,6 +20,7 @@ public class Castle : MonoBehaviour
         anim = GetComponent<Animator>();
 
         health = statSO.Health;
+        SetSprite(0);
     }
 
     public void GetHit(int enemyDamage)
@@ -35,43 +31,45 @@ public class Castle : MonoBehaviour
         if (health <= 0)
         {
             anim.SetInteger("DestroyCount", 3);
+            SetSprite(3);
 
-            if (castleType == CastleType.Team)
+            if (teamCheck.TeamType == TeamType.Team)
                 GameManager.instance.GameOver();
-            else if (castleType == CastleType.Enemy)
+            else if (teamCheck.TeamType == TeamType.Enemy)
                 GameManager.instance.GameClear(); 
         }
         else if (health < statSO.Health * 0.3f && health > 0)
         {
             anim.SetInteger("DestroyCount", 2);
+            SetSprite(2);
         }
         else if (health <= statSO.Health * 0.6f && health > statSO.Health * 0.3f)
         {
             anim.SetInteger("DestroyCount", 1);
+            SetSprite(1);
         }
     }
 
     void OnTriggerEnter2D(Collider2D coll)
     {
-        if (castleType == CastleType.Team)
+        if (teamCheck.TeamType != TeamType.Team && teamCheck.TeamType != TeamType.Enemy)
+            return;
+
+        TeamCheck theirType = coll.GetComponent<TeamCheck>();
+
+        if (teamCheck.TeamType == TeamType.Team && theirType.TeamType == TeamType.Enemy)
         {
-            if (coll.gameObject.CompareTag("EnemyAttack"))
-            {
-                int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
-                GetHit(damage);
-            }
+            int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
+            GetHit(damage);
         }
-        else if (castleType == CastleType.Enemy)
+        else if (teamCheck.TeamType == TeamType.Enemy && theirType.TeamType == TeamType.Team)
         {
-            if (coll.gameObject.CompareTag("TeamAttack"))
-            {
-                int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
-                GetHit(damage);
-            }
+            int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
+            GetHit(damage);
         }
     }
 
-    public void SetSprite(int index)
+    void SetSprite(int index)
     {
         spriteRenderer.sprite = castleLevel[index];
     }

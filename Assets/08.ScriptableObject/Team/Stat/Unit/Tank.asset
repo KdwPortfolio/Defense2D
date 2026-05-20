@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 200
   damage: 15
-  attackRange: 1
+  range: 1
   attackSpeed: 3
   moveSpeed: 1
   knockBackCount: 1
+  goldDrop: 0

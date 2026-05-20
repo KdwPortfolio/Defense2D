@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5359819820854212488}
   - component: {fileID: 8970435642186061665}
+  - component: {fileID: 2490275238593862618}
   - component: {fileID: -4386128731066982803}
   - component: {fileID: 1939680968771847795}
   - component: {fileID: 1462837314452634643}
@@ -88,6 +89,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2490275238593862618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3081187445737557785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  teamType: 3
 --- !u!114 &-4386128731066982803
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100,7 +114,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unit: {fileID: 6204337533638932000, guid: 2771534df81b5a64ca9ff784883df00e, type: 3}
 --- !u!95 &1939680968771847795
 Animator:
   serializedVersion: 5

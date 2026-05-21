@@ -30,11 +30,6 @@ public class Castle : MonoBehaviour
         {
             anim.SetInteger("DestroyCount", 3);
             SetSprite(3);
-
-            if (teamCheck.TeamType == TeamType.Team)
-                GameManager.instance.GameOver();
-            else if (teamCheck.TeamType == TeamType.Enemy)
-                GameManager.instance.GameClear(); 
         }
         else if (health < statSO.Health * 0.3f && health > 0)
         {

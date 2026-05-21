@@ -1736,6 +1736,7 @@ GameObject:
   - component: {fileID: 673889855}
   - component: {fileID: 673889861}
   - component: {fileID: 673889862}
+  - component: {fileID: 673889863}
   - component: {fileID: 673889859}
   - component: {fileID: 673889860}
   m_Layer: 0
@@ -1865,7 +1866,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 1.835}
+  m_Offset: {x: 0, y: 1.5}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -1876,7 +1877,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 3.42, y: 3.67}
+  m_Size: {x: 2, y: 3}
   m_EdgeRadius: 0
 --- !u!114 &673889861
 MonoBehaviour:
@@ -1910,6 +1911,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   teamType: 2
+--- !u!114 &673889863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673889854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &678466951
 GameObject:
   m_ObjectHideFlags: 0
@@ -1955,7 +1968,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30bb982eedf6ac4d8ae5b437b3e8d88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  teamCheck: {fileID: 678466955}
   spawnSO:
   - {fileID: 11400000, guid: 69104f586207ea24d98e44f7584a627f, type: 2}
   - {fileID: 11400000, guid: 6bc0d11eff1cfdd42a69a4c3ab8ed307, type: 2}
@@ -2374,7 +2386,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1105752069}
-  - component: {fileID: 1105752068}
+  - component: {fileID: 1105752071}
   - component: {fileID: 1105752070}
   m_Layer: 0
   m_Name: EnemyGenerator
@@ -2383,26 +2395,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1105752068
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1105752067}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c30bb982eedf6ac4d8ae5b437b3e8d88, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  teamCheck: {fileID: 1105752070}
-  spawnSO:
-  - {fileID: 11400000, guid: e9196fd25ab6b984188d44db9f8802bf, type: 2}
-  - {fileID: 11400000, guid: d2f1108983374e54eac807ac23785495, type: 2}
-  castle: {fileID: 673889854}
-  buttonFills: []
-  spawnPrices: []
-  goldText: {fileID: 0}
 --- !u!4 &1105752069
 Transform:
   m_ObjectHideFlags: 0
@@ -2431,6 +2423,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   teamType: 2
+--- !u!114 &1105752071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105752067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dcbb51e74eebe2488c7cb54e4a1267f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyPrefabs:
+  - {fileID: 7750026983092341713, guid: fb3940e222d2ef249933cc06fdbd2403, type: 3}
+  - {fileID: 4516139799614404757, guid: 9fdd6180ae3633d4aba8e0e8babfa70b, type: 3}
 --- !u!1 &1261279947
 GameObject:
   m_ObjectHideFlags: 0
@@ -2920,6 +2927,7 @@ GameObject:
   - component: {fileID: 1535157379}
   - component: {fileID: 1535157385}
   - component: {fileID: 1535157386}
+  - component: {fileID: 1535157387}
   - component: {fileID: 1535157383}
   - component: {fileID: 1535157384}
   m_Layer: 0
@@ -3049,7 +3057,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 1.52}
+  m_Offset: {x: 0, y: 1.5}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -3060,7 +3068,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 3.23, y: 3.04}
+  m_Size: {x: 2, y: 3}
   m_EdgeRadius: 0
 --- !u!114 &1535157385
 MonoBehaviour:
@@ -3094,6 +3102,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   teamType: 1
+--- !u!114 &1535157387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535157378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1548237710
 GameObject:
   m_ObjectHideFlags: 0

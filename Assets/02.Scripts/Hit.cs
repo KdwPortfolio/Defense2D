@@ -74,7 +74,7 @@ public class Hit : MonoBehaviour
         }
         else if (targetCastle != null)
         {
-            targetUnit.GetComponent<Castle>().GetHit(damage);
+            targetCastle.GetComponent<Castle>().GetHit(damage);
             Debug.Log(targetCastle.name + "에게 공격으로 " + damage + " 데미지");
         }
     }

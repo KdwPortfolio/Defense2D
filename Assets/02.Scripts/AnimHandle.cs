@@ -36,4 +36,13 @@ public class AnimHandle : MonoBehaviour
         Hit hit = mageAttack.GetComponent<Hit>();
         hit.SetDamage(unit.teamCheck.TeamType, unit.GetDamage());
     }
+    public void GameOver()
+    {
+        GameManager.instance.GameOver();
+    }
+
+    public void GameClear()
+    {
+        GameManager.instance.GameClear();
+    }
 }

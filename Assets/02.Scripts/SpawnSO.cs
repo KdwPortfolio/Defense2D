@@ -13,5 +13,4 @@ public class SpawnSO : ScriptableObject
 
     [SerializeField] private float cooltime;
     public float Cooltime { get { return cooltime; } }
-
 }

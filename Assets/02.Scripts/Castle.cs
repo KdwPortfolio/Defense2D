@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Castle : MonoBehaviour
@@ -47,25 +45,6 @@ public class Castle : MonoBehaviour
         {
             anim.SetInteger("DestroyCount", 1);
             SetSprite(1);
-        }
-    }
-
-    void OnTriggerEnter2D(Collider2D coll)
-    {
-        if (teamCheck.TeamType != TeamType.Team && teamCheck.TeamType != TeamType.Enemy)
-            return;
-
-        TeamCheck theirType = coll.GetComponent<TeamCheck>();
-
-        if (teamCheck.TeamType == TeamType.Team && theirType.TeamType == TeamType.Enemy)
-        {
-            int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
-            GetHit(damage);
-        }
-        else if (teamCheck.TeamType == TeamType.Enemy && theirType.TeamType == TeamType.Team)
-        {
-            int damage = int.Parse(coll.gameObject.name.Split('|')[2]);
-            GetHit(damage);
         }
     }
 

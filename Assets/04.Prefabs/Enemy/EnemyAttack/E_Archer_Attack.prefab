@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 640454995370282654}
   - component: {fileID: 7742899951995246182}
   - component: {fileID: -5468438425621844543}
-  - component: {fileID: -5069329187038946703}
   - component: {fileID: 7886140355620439886}
   - component: {fileID: 2329319120339355530}
   - component: {fileID: 6391430678726423232}
@@ -103,21 +102,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c86b794802f8c1946b03ee68ee4cbc65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  teamCheck: {fileID: -5069329187038946703}
+  sideType: 2
   arrowExplode: {fileID: 1172829011853759009, guid: b23c670a58acaef4eb0b36b32978e27a, type: 3}
---- !u!114 &-5069329187038946703
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8357168464373924075}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  teamType: 4
 --- !u!114 &7886140355620439886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deb7f29379b6ed64bb9c774027d39346, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hitType: 1
 --- !u!114 &2329319120339355530
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -102,9 +102,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  atkType: 1
   teamCheck: {fileID: 3047780302699078471}
   statSO: {fileID: 11400000, guid: d73ebe1aacdb3b648a62c0223c2ff9e5, type: 2}
-  attackType: 1
   attackPrefabs:
   - {fileID: 3920194281893835019, guid: 5499b1e87a2c70447a3b53bac5e1ccca, type: 3}
 --- !u!114 &3047780302699078471

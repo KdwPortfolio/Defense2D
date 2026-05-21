@@ -1,20 +1,23 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+
+public enum SideType
+{
+    None, Team, Enemy
+}
 
 public class Arrow : MonoBehaviour
 {
-    public TeamCheck teamCheck;
+    [SerializeField] private SideType sideType;
     public GameObject arrowExplode;
 
     Rigidbody2D rb;
 
-    private float arrowSpeed = 100f;
+    private float arrowSpeed = 50f;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.velocity = new Vector2(teamCheck.TeamType == TeamType.TeamAttack ? arrowSpeed: -arrowSpeed, 0f);
+        rb.velocity = new Vector2(sideType == SideType.Team ? arrowSpeed: -arrowSpeed, 0f);
     }
     void OnTriggerEnter2D(Collider2D coll)
     {
@@ -23,7 +26,7 @@ public class Arrow : MonoBehaviour
 
         TeamCheck target = coll.GetComponent<TeamCheck>();
 
-        if (teamCheck.TeamType == TeamType.TeamAttack)
+        if (sideType == SideType.Team)
         {
             if (target.TeamType == TeamType.Enemy)
             {
@@ -33,7 +36,7 @@ public class Arrow : MonoBehaviour
                 GameObject explode = Instantiate(arrowExplode, currentPos, Quaternion.identity);
             }
         }
-        else if (teamCheck.TeamType == TeamType.EnemyAttack)
+        else if (sideType == SideType.Enemy)
         {
             if (target.TeamType == TeamType.Team)
             {

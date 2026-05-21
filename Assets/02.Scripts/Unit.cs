@@ -1,17 +1,16 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum AttackType
 {
-    None, Single, Multiple
+    None, Single, Mage, Tank
 }
 
 public class Unit: MonoBehaviour
 {
+    [SerializeField] private AttackType atkType;
+
     public TeamCheck teamCheck;
     public StatSO statSO;
-    public AttackType attackType;
 
     UnitGenerator unitGenerator;
 
@@ -60,7 +59,7 @@ public class Unit: MonoBehaviour
         unitGenerator = ug;
     }
 
-    void Move()
+    private void Move()
     {
         if (statSO.MoveSpeed <= 0)
         {
@@ -77,30 +76,35 @@ public class Unit: MonoBehaviour
             moveSpeed * Time.deltaTime : -moveSpeed * Time.deltaTime, 0, 0);
     }
 
-    void AttackSingle()
+    private void Attack()
     {
         if (statSO.Range <= 0 || statSO.AttackSpeed <= 0)
         {
             return;
         }
 
-        Vector3 attackPos = new Vector3(teamCheck.TeamType == TeamType.Team ? transform.position.x + 0.5f : transform.position.x - 0.5f, transform.position.y + 0.5f, transform.position.z);
-        GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity);
+        if (atkType == AttackType.Single || atkType == AttackType.Tank)
+        {
+            Vector3 attackPos = new Vector3(teamCheck.TeamType == TeamType.Team ? transform.position.x + 0.5f : transform.position.x - 0.5f, transform.position.y + 0.5f, transform.position.z);
+            GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity, gameObject.transform);
 
-        attack.GetComponent<AnimHandle>().SetUnit(this);
+            Hit hit = attack.GetComponent<Hit>();
+            hit.SetDamage(teamCheck.TeamType, damage);
+        }
+        else if (atkType == AttackType.Mage)
+        {
+            Vector3 prePos = new(transform.position.x, transform.position.y, transform.position.z);
+            GameObject preAttack = Instantiate(attackPrefabs[1], prePos, Quaternion.identity, gameObject.transform);
+
+            preAttack.GetComponent<AnimHandle>().SetUnit(this);
+        }        
     }
 
-    void AttackMultiple()
+    private void OnTriggerEnter2D(Collider2D coll)
     {
-        if (statSO.Range <= 0 || statSO.AttackSpeed <= 0)
-        {
+        if (!coll.GetComponent<Hit>())
             return;
-        }
 
-        Vector3 prePos = new(transform.position.x, transform.position.y, transform.position.z);
-        GameObject preAttack = Instantiate(attackPrefabs[1], prePos, Quaternion.identity, gameObject.transform);
-
-        preAttack.GetComponent<AnimHandle>().SetUnit(this);
     }
 
     public void GetHit(int enemyDamage)
@@ -128,7 +132,7 @@ public class Unit: MonoBehaviour
         }
     }
 
-    void Die()
+    private void Die()
     {
         if (teamCheck.TeamType == TeamType.Team || teamCheck.TeamType == TeamType.Enemy)
         {
@@ -146,7 +150,7 @@ public class Unit: MonoBehaviour
         }
     }
 
-    void DistanceEnemy()
+    private void DistanceEnemy()
     {
         TeamCheck[] targets = FindObjectsOfType<TeamCheck>();
 
@@ -158,7 +162,7 @@ public class Unit: MonoBehaviour
             if (target == null || target.gameObject == gameObject || target.TeamType == teamCheck.TeamType)
                 continue;
 
-            if (!target.GetComponent<Unit>() && !target.GetComponent<Castle>())
+            if (!target.TryGetComponent<Unit>(out Unit unit) && !target.TryGetComponent<Castle>(out Castle castle))
                 continue;
 
             float distance = Vector2.Distance(transform.position, target.transform.position);
@@ -188,59 +192,18 @@ public class Unit: MonoBehaviour
                 anim.SetBool("isMove", false);
                 anim.SetBool("isAttack", true);
 
-                if (attackType == AttackType.Multiple)
-                    AttackMultiple();
-                else
-                    AttackSingle();
-
+                Attack();
                 coolTimer = 0f;
+            }
+            else
+            {
+                anim.SetBool("isAttack", false);
             }
         }
         else
         {
             Move();
-        }
-    }
-
-    void OnTriggerEnter2D(Collider2D coll)
-    {
-        TeamCheck team = coll.GetComponent<TeamCheck>();
-
-        if (teamCheck.TeamType == TeamType.Team)
-        {
-            if (team.TeamType == TeamType.EnemyAttack)
-            {
-                if (attackType == AttackType.Multiple)
-                {
-                    Unit multiTarget = team.GetComponent<Unit>();
-                    multiTarget.GetHit(damage);
-
-                    Debug.Log("øÏ∏Æ ∆¿¿Ã " + damage + " ±§ø™ µ•πÃ¡ˆ ¡‹");
-                }
-                else
-                {
-                    Unit singleTarget = closeTarget.GetComponent<Unit>();
-                    singleTarget.GetHit(damage);
-
-                    Debug.Log("øÏ∏Æ ∆¿¿Ã " + singleTarget.name + "ø°∞‘ " + damage + "µ•πÃ¡ˆ ¡‹");
-                }
-            }
-        }
-        else if (teamCheck.TeamType == TeamType.Enemy)
-        {
-            if (team.TeamType == TeamType.TeamAttack)
-            {
-                if (attackType == AttackType.Multiple)
-                {
-                    Unit multiTarget = coll.GetComponent<Unit>();
-                    multiTarget.GetHit(damage);
-                }
-                else
-                {
-                    Unit singleTarget = closeTarget.GetComponent<Unit>();
-                    singleTarget.GetHit(damage);
-                }
-            }
+            return;
         }
     }
 

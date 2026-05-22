@@ -1,5 +1,10 @@
 using UnityEngine;
 
+public enum CardType
+{
+    None, Enviornment, Road, Castle
+}
+
 public enum AttackType
 {
     None, Single, Mage, Tank
@@ -8,6 +13,7 @@ public enum AttackType
 public class Unit: MonoBehaviour
 {
     [SerializeField] private AttackType atkType;
+    public CardType cardType;
 
     public TeamCheck teamCheck;
     public StatSO statSO;
@@ -210,7 +216,7 @@ public class Unit: MonoBehaviour
     public void DecreaseSpawnCount()
     {
         if (unitGenerator != null)
-            unitGenerator.SetCurrentSpawn();
+            unitGenerator.SetCurrentSpawn(-1);
     }
 
     public GameObject GetAttackPrefab(int index)

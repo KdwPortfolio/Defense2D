@@ -103,6 +103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   atkType: 3
+  cardType: 3
   teamCheck: {fileID: 8970333882647383188}
   statSO: {fileID: 11400000, guid: 6efd78ddd1ce03c4e9b680ae07dc2db1, type: 2}
   attackPrefabs:

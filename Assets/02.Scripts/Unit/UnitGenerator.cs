@@ -61,8 +61,13 @@ public class UnitGenerator : MonoBehaviour
         currentSpawn++;
     }
 
-    public void SetCurrentSpawn()
+    public void SetCurrentSpawn(int value)
     {
-        currentSpawn--;
+        currentSpawn += value;
+    }
+
+    public void SetMaxSpawn(int value)
+    {
+        maxSpawn += value;
     }
 }

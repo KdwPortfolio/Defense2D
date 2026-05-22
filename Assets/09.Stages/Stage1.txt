@@ -1,3 +1,5 @@
 E_Archer, 1.5
 E_Assassin, 2
 E_Archer, 1.5
+E_Archer, 5
+E_Archer, 5

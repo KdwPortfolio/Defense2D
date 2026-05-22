@@ -7,77 +7,28 @@ public enum CardName
     Desert, Volcano, Walkway, Wormhole, Tax, Missile
 }
 
+public enum CardType
+{
+    None, Environment, Road, Castle
+}
+
 public class Card : MonoBehaviour
 {
     [SerializeField] private CardName cardName;
     [SerializeField] private CardType cardType;
 
-    [SerializeField] private Sprite[] backGround;
-    [SerializeField] private GameObject[] roadObject;
-    [SerializeField] private GameObject[] castleObject;
-
-    private void UseCard()
+    public CardName GetCardName()
     {
-        if (cardType == CardType.Enviornment)
-        {
-            if (cardName == CardName.Desert)
-            {
-                Desert();
-            }
-            else if (cardName == CardName.Volcano)
-            {
-                Volcano();
-            }
-        }
-        else if (cardType == CardType.Road)
-        {
-            if (cardName == CardName.Walkway)
-            {
-                Walkway();
-            }
-            else if (cardName == CardName.Wormhole)
-            {
-                Wormhole();
-            }
-        }
-        else if (cardType == CardType.Castle)
-        {
-            if (cardName == CardName.Tax)
-            {
-                Tax();
-            }
-            else if (cardName == CardName.Missile)
-            {
-                Missile();
-            }
-        }
+        return cardName;
     }
 
-    private void Desert()
+    public CardType GetCardType()
     {
-
+        return cardType;
     }
 
-    private void Volcano()
+    public void ClickCard()
     {
-
-    }
-    private void Walkway()
-    {
-
-    }
-    private void Wormhole()
-    {
-
-    }
-
-    private void Tax()
-    {
-
-    }
-
-    private void Missile()
-    {
-
+        CardManager.instance.AskUse(gameObject);
     }
 }

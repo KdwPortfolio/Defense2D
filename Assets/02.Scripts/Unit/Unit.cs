@@ -1,10 +1,5 @@
 using UnityEngine;
 
-public enum CardType
-{
-    None, Enviornment, Road, Castle
-}
-
 public enum AttackType
 {
     None, Single, Mage, Tank
@@ -75,8 +70,6 @@ public class Unit: MonoBehaviour
         anim.SetBool("isAttack", false);
         anim.SetBool("isMove", true);
 
-        moveSpeed = statSO.MoveSpeed;
-
         gameObject.transform.Translate(
             teamCheck.TeamType == TeamType.Team ?
             moveSpeed * Time.deltaTime : -moveSpeed * Time.deltaTime, 0, 0);
@@ -84,7 +77,7 @@ public class Unit: MonoBehaviour
 
     private void Attack()
     {
-        if (statSO.Range <= 0 || statSO.AttackSpeed <= 0)
+        if (range <= 0 || attackSpeed <= 0)
         {
             return;
         }
@@ -232,5 +225,31 @@ public class Unit: MonoBehaviour
     public int GetDamage()
     {
         return damage;
+    }
+
+    public void SetMoveSpeed(float percent)
+    {
+        moveSpeed -= (moveSpeed - moveSpeed * percent);
+        Debug.Log(gameObject.name + ": " + moveSpeed);
+    }
+
+    public void OgMoveSpeed()
+    {
+        moveSpeed = statSO.MoveSpeed;
+    }
+
+    public void SetHealth(int value)
+    {
+        GetHit(value);
+    }
+
+    private void OnEnable()
+    {
+        UnitManager.instance.AddList(this);
+    }
+
+    private void OnDisable()
+    {
+        UnitManager.instance.RemoveList(this);
     }
 }

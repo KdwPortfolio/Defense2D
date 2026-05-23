@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public enum CardName
 {
@@ -12,10 +13,22 @@ public enum CardType
     None, Environment, Road, Castle
 }
 
-public class Card : MonoBehaviour
+public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [SerializeField] private CardName cardName;
     [SerializeField] private CardType cardType;
+
+    RectTransform rect;
+    Canvas canvas;
+
+    Vector2 ogPos;
+    bool isDrag;
+
+    private void Start()
+    {
+        rect = GetComponent<RectTransform>();
+        canvas = GetComponentInParent<Canvas>();
+    }
 
     public CardName GetCardName()
     {
@@ -27,8 +40,32 @@ public class Card : MonoBehaviour
         return cardType;
     }
 
-    public void ClickCard()
+    public void OnBeginDrag(PointerEventData eventData)
     {
-        CardManager.instance.AskUse(gameObject);
+        ogPos = rect.anchoredPosition;
+        isDrag = true;
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        if (!isDrag)
+            return;
+
+        rect.anchoredPosition += eventData.delta / canvas.scaleFactor;
+        CardManager.instance.SetActiveCardDrop(true);
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        if (!isDrag)
+            return;
+
+        isDrag = false;
+    }
+
+    public void ResetPos()
+    {
+        rect.anchoredPosition = ogPos;
+        rect.localScale = new Vector2(1f, 1f);
     }
 }

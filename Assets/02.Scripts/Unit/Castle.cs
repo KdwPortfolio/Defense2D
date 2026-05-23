@@ -24,7 +24,7 @@ public class Castle : MonoBehaviour
     public void GetHit(int enemyDamage)
     {
         health -= enemyDamage;
-        Debug.Log("[" + gameObject.tag + "]" + "[" + gameObject.name + "] 남은 체력: " + health);
+        Debug.Log("[" + gameObject.name + "] 남은 체력: " + health);
 
         if (health <= 0)
         {

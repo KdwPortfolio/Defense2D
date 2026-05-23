@@ -13,6 +13,10 @@ public class Unit: MonoBehaviour
     public TeamCheck teamCheck;
     public StatSO statSO;
 
+    Vector2 mousePos;
+    Vector2 ogPos;
+    bool isDrag;
+
     UnitGenerator unitGenerator;
 
     Animator anim;
@@ -63,11 +67,13 @@ public class Unit: MonoBehaviour
     private void Move()
     {
         if (statSO.MoveSpeed <= 0)
-        {
             return;
-        }
+
+        if (isDrag)
+            return;
 
         anim.SetBool("isAttack", false);
+        anim.SetBool("isGetHit", false);
         anim.SetBool("isMove", true);
 
         gameObject.transform.Translate(
@@ -78,9 +84,10 @@ public class Unit: MonoBehaviour
     private void Attack()
     {
         if (range <= 0 || attackSpeed <= 0)
-        {
             return;
-        }
+
+        if (isDrag)
+            return;
 
         if (atkType == AttackType.Single || atkType == AttackType.Tank)
         {
@@ -99,15 +106,11 @@ public class Unit: MonoBehaviour
         }        
     }
 
-    private void OnTriggerEnter2D(Collider2D coll)
-    {
-        if (!coll.GetComponent<Hit>())
-            return;
-
-    }
-
     public void GetHit(int enemyDamage)
     {
+        if (isDrag)
+            return;
+
         health -= enemyDamage;
 
         if (health <= 0 && anim.GetBool("isDie").Equals(false))
@@ -161,7 +164,13 @@ public class Unit: MonoBehaviour
             if (target == null || target.gameObject == gameObject || target.TeamType == teamCheck.TeamType)
                 continue;
 
-            if (!target.TryGetComponent<Unit>(out Unit unit) && !target.TryGetComponent<Castle>(out Castle castle))
+            Unit targetUnit = target.GetComponent<Unit>();
+            Castle targetCastle = target.GetComponent<Castle>();
+
+            if (targetUnit == null && targetCastle == null)
+                continue;
+
+            if (targetUnit != null && targetUnit.GetIsDrag())
                 continue;
 
             float distance = Vector2.Distance(transform.position, target.transform.position);
@@ -188,7 +197,6 @@ public class Unit: MonoBehaviour
 
             if (coolTimer >= attackSpeed)
             {
-                anim.SetBool("isMove", false);
                 anim.SetBool("isAttack", true);
 
                 Attack();
@@ -227,6 +235,11 @@ public class Unit: MonoBehaviour
         return damage;
     }
 
+    public bool GetIsDrag()
+    {
+        return isDrag;
+    }
+
     public void SetMoveSpeed(float percent)
     {
         moveSpeed -= (moveSpeed - moveSpeed * percent);
@@ -243,13 +256,52 @@ public class Unit: MonoBehaviour
         GetHit(value);
     }
 
-    private void OnEnable()
+    void OnEnable()
     {
         UnitManager.instance.AddList(this);
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
         UnitManager.instance.RemoveList(this);
+    }
+
+    void OnMouseDown()
+    {
+        if (teamCheck.TeamType != TeamType.Team)
+            return;
+
+        ogPos = gameObject.transform.position;
+        isDrag = true;
+    }
+
+    void OnMouseDrag()
+    {
+        if (!isDrag)
+            return;
+
+        mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        gameObject.transform.position = mousePos;
+
+        anim.SetBool("isMove", false);
+        anim.SetBool("isAttack", false);
+        anim.SetBool("isGetHit", false);
+
+        UnitManager.instance.RemoveList(this);
+        CardManager.instance.ColorUnitDrop(Color.green);
+
+
+    }
+
+    void OnMouseUp()
+    {
+        if (!isDrag)
+            return;
+
+        gameObject.transform.position = ogPos;
+        isDrag = false;
+
+        UnitManager.instance.AddList(this);
+        CardManager.instance.ColorUnitDrop(Color.white);
     }
 }

@@ -16,6 +16,9 @@ public class CardManager : MonoBehaviour
     private Vector2 ogPos;
     private Vector3 ogScale;
 
+    [SerializeField] private GameObject cardDrop;
+    [SerializeField] private Image unitDrop;
+
     [SerializeField] private SpriteRenderer Background;
     [SerializeField] private SpriteRenderer Road;
     [SerializeField] private GameObject[] BgEffects;
@@ -50,28 +53,29 @@ public class CardManager : MonoBehaviour
     void Start()
     {
         SetActiveConfirm(false);
+        SetActiveCardDrop(false);
+        ColorUnitDrop(Color.white);
     }
 
-    private void WasteUnit(GameObject unit)
+    public void WasteUnit(Unit unit)
     {
-        Destroy(unit);
+        Destroy(unit.gameObject);
         unitGenerator.SetMaxSpawn(-1);
         unitGenerator.SetCurrentSpawn(-1);
 
-        if (unit.GetComponent<Unit>().cardType == CardType.Environment)
+        if (unit.cardType == CardType.Environment)
         {
             environmentCount++;
         }
-        else if (unit.GetComponent<Unit>().cardType == CardType.Road)
+        else if (unit.cardType == CardType.Road)
         {
             roadCount++;
         }
-        else if (unit.GetComponent<Unit>().cardType == CardType.Castle)
+        else if (unit.cardType == CardType.Castle)
         {
             castleCount++;
         }
 
-        Debug.Log("유닛 분해 완료");
 
         if (environmentCount + roadCount + castleCount >= required)
         {
@@ -108,15 +112,12 @@ public class CardManager : MonoBehaviour
         GameObject newCard = Instantiate(cardPrefab, cardParent);
 
         RectTransform rect = newCard.GetComponent<RectTransform>();
-        rect.anchoredPosition = new Vector2(310 + (150 * cardCount), -365);
+        rect.anchoredPosition = new Vector2(310 + (250 * cardCount), -365);
         rect.localScale = new Vector2(1, 1);
     }
 
-    public void AskUse(GameObject card)
+    public void CardCloseUp(GameObject card)
     {
-        if (selectedCard != null)
-            return;
-
         selectedCard = card;
         selectedCardRect = selectedCard.GetComponent<RectTransform>();
 
@@ -125,8 +126,6 @@ public class CardManager : MonoBehaviour
 
         selectedCardRect.anchoredPosition = new Vector2(0f, 0f);
         selectedCardRect.localScale = new Vector3(2f, 2f, 1);
-
-        SetActiveConfirm(true);
     }
 
     public void UseCard()
@@ -172,6 +171,7 @@ public class CardManager : MonoBehaviour
 
         SetActiveConfirm(false);
         Destroy(selectedCard);
+        selectedCard = null;
     }
 
     public void CancelUse()
@@ -182,6 +182,16 @@ public class CardManager : MonoBehaviour
         selectedCardRect.localScale = ogScale;
 
         selectedCard = null;
+    }
+
+    public void SetActiveCardDrop(bool tf)
+    {
+        cardDrop.SetActive(tf);
+    }
+
+    public void ColorUnitDrop(Color color)
+    {
+        unitDrop.color = color;
     }
 
     public void SetEnvironment(int index, float time)

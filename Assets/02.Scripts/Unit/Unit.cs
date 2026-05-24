@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum AttackType
 {
@@ -12,6 +14,9 @@ public class Unit: MonoBehaviour
 
     public TeamCheck teamCheck;
     public StatSO statSO;
+
+    SpriteRenderer spriteRend;
+    Color ogColor;
 
     Vector2 mousePos;
     Vector2 ogPos;
@@ -40,6 +45,7 @@ public class Unit: MonoBehaviour
     {
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        spriteRend = GetComponent<SpriteRenderer>();
     }
 
     void Start()
@@ -52,6 +58,8 @@ public class Unit: MonoBehaviour
         knockBackCount = maxKnockBack;
         maxKnockBack = statSO.KnockBackCount;
         goldDrop = statSO.GoldDrop;
+
+        ogColor = spriteRend.color;
     }
 
     void Update()
@@ -240,9 +248,14 @@ public class Unit: MonoBehaviour
         return isDrag;
     }
 
+    public Color GetOgColor()
+    {
+        return ogColor;
+    }
+
     public void SetMoveSpeed(float percent)
     {
-        moveSpeed -= (moveSpeed - moveSpeed * percent);
+        moveSpeed -= moveSpeed * (1f - percent);
         Debug.Log(gameObject.name + ": " + moveSpeed);
     }
 
@@ -254,6 +267,12 @@ public class Unit: MonoBehaviour
     public void SetHealth(int value)
     {
         GetHit(value);
+        Debug.Log(gameObject.name + ": " + health);
+    }
+
+    public void SetColor(Color color)
+    {
+        spriteRend.color = color;
     }
 
     void OnEnable()
@@ -289,8 +308,6 @@ public class Unit: MonoBehaviour
 
         UnitManager.instance.RemoveList(this);
         CardManager.instance.ColorUnitDrop(Color.green);
-
-
     }
 
     void OnMouseUp()

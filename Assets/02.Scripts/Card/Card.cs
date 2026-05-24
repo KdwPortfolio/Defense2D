@@ -24,7 +24,7 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
     Vector2 ogPos;
     bool isDrag;
 
-    private void Start()
+    void Start()
     {
         rect = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
@@ -61,6 +61,7 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
             return;
 
         isDrag = false;
+        ResetPos();
     }
 
     public void ResetPos()

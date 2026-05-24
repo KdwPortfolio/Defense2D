@@ -5,16 +5,18 @@ public class Castle : MonoBehaviour
     public TeamCheck teamCheck;
     public StatSO statSO;
 
-    SpriteRenderer spriteRenderer;
-    public Sprite[] castleLevel;
+    SpriteRenderer spriteRend;
+    Color ogColor;
 
+    public Sprite[] castleLevel;
     Animator anim;
 
     private int health;
 
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRend = GetComponent<SpriteRenderer>();
+        ogColor = spriteRend.color;
         anim = GetComponent<Animator>();
 
         health = statSO.Health;
@@ -43,8 +45,18 @@ public class Castle : MonoBehaviour
         }
     }
 
+    public Color GetOgColor()
+    {
+        return ogColor;
+    }
+
     void SetSprite(int index)
     {
-        spriteRenderer.sprite = castleLevel[index];
+        spriteRend.sprite = castleLevel[index];
+    }
+
+    public void SetColor(Color color)
+    {
+        spriteRend.color = color;
     }
 }

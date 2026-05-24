@@ -80,7 +80,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_Sprite: {fileID: 1928763979, guid: a29309ff749db784b8ccd6a18722fa87, type: 3}
-  m_Color: {r: 1, g: 0.5330188, b: 0.5330188, a: 1}
+  m_Color: {r: 1, g: 0, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
@@ -103,6 +103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   atkType: 1
+  cardType: 0
   teamCheck: {fileID: -3183172026507065741}
   statSO: {fileID: 11400000, guid: 3e563a7ed8dd99147b9c263c147f95cc, type: 2}
   attackPrefabs:

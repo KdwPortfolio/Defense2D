@@ -10,14 +10,14 @@ public class CardManager : MonoBehaviour
     [SerializeField] private RectTransform cardParent;
     [SerializeField] private GameObject confirm;
 
-    private GameObject selectedCard;
-    private RectTransform selectedCardRect;
+    private RectTransform cardRect;
 
     private Vector2 ogPos;
     private Vector3 ogScale;
 
     [SerializeField] private GameObject cardDrop;
-    [SerializeField] private Image unitDrop;
+    [SerializeField] private Image unitDropImg;
+    [SerializeField] private GameObject[] unitDrops;
 
     [SerializeField] private SpriteRenderer Background;
     [SerializeField] private SpriteRenderer Road;
@@ -36,7 +36,9 @@ public class CardManager : MonoBehaviour
     private int castleCount = 0;
 
     private int required = 3;
-    private int cardCount = 0;
+    private int currentCardCount = 0;
+    private int maxCardCount = 3;
+    private RectTransform rect;
 
     void Awake()
     {
@@ -55,10 +57,17 @@ public class CardManager : MonoBehaviour
         SetActiveConfirm(false);
         SetActiveCardDrop(false);
         ColorUnitDrop(Color.white);
+
+        unitDrops = new GameObject[maxCardCount]; 
     }
 
-    public void WasteUnit(Unit unit)
+    public void WasteUnit(Unit unit, UnitCardDrop unitDrop)
     {
+        if (unit == null)
+            return;
+
+        CardType unitCardType = unit.cardType;
+
         Destroy(unit.gameObject);
         unitGenerator.SetMaxSpawn(-1);
         unitGenerator.SetCurrentSpawn(-1);
@@ -76,11 +85,9 @@ public class CardManager : MonoBehaviour
             castleCount++;
         }
 
-
         if (environmentCount + roadCount + castleCount >= required)
         {
-            MakeCard(environmentCount, roadCount, castleCount);
-            cardCount++;
+            MakeCard(environmentCount, roadCount, castleCount, unitDrop);
 
             environmentCount = 0;
             roadCount = 0;
@@ -88,50 +95,60 @@ public class CardManager : MonoBehaviour
         }
     }
 
-    private void MakeCard(int environement, int road, int castle)
+    private void MakeCard(int environment, int road, int castle, UnitCardDrop unitDrop)
     {
+        if (currentCardCount >= maxCardCount)
+            return;
+
+        if (unitDrop == null)
+            return;
+
         GameObject[] cardList = new GameObject[required];
         int index = 0;
 
-        for (; index < environement; index++)
+        for (; index < environment; index++)
         {
             cardList[index] = EnviornmentCards[Random.Range(0, EnviornmentCards.Length)];
         }
 
-        for (; index < environement + road; index++)
+        for (; index < environment + road; index++)
         {
             cardList[index] = RoadCards[Random.Range(0, RoadCards.Length)];
         }
-        
-        for (; index < road + castle; index++)
+
+        for (; index < environment + road + castle; index++)
         {
             cardList[index] = CastleCards[Random.Range(0, CastleCards.Length)];
         }
 
-        GameObject cardPrefab = cardList[Random.Range(0, index)];
-        GameObject newCard = Instantiate(cardPrefab, cardParent);
+        if (index <= 0)
+            return;
 
-        RectTransform rect = newCard.GetComponent<RectTransform>();
-        rect.anchoredPosition = new Vector2(310 + (250 * cardCount), -365);
-        rect.localScale = new Vector2(1, 1);
+        GameObject cardPrefab = cardList[Random.Range(0, index)];
+        GameObject card = Instantiate(cardPrefab, cardParent);
+
+        RectTransform cardRect = card.GetComponent<RectTransform>();
+        RectTransform dropRect = unitDrop.GetComponent<RectTransform>();
+
+        cardRect.anchoredPosition = dropRect.anchoredPosition;
+        cardRect.localScale = Vector3.one;
+
+        currentCardCount++;
     }
 
     public void CardCloseUp(GameObject card)
     {
-        selectedCard = card;
-        selectedCardRect = selectedCard.GetComponent<RectTransform>();
+        cardRect = card.GetComponent<RectTransform>();
 
-        ogPos = selectedCardRect.anchoredPosition;
-        ogScale = selectedCardRect.localScale;
+        ogPos = cardRect.anchoredPosition;
+        ogScale = cardRect.localScale;
 
-        selectedCardRect.anchoredPosition = new Vector2(0f, 0f);
-        selectedCardRect.localScale = new Vector3(2f, 2f, 1);
+        cardRect.anchoredPosition = new Vector2(0f, 0f);
+        cardRect.localScale = new Vector3(2f, 2f, 1);
     }
 
-    public void UseCard()
+    public void UseCard(GameObject card)
     {
-        Card card = selectedCard.GetComponent<Card>();
-
         CardType cardType = card.GetComponent<Card>().GetCardType();
         CardName cardName = card.GetComponent<Card>().GetCardName();
 
@@ -169,19 +186,19 @@ public class CardManager : MonoBehaviour
             }
         }
 
+        currentCardCount--;
         SetActiveConfirm(false);
-        Destroy(selectedCard);
-        selectedCard = null;
+        Destroy(card);             
     }
 
-    public void CancelUse()
+    public void CancelUse(GameObject card)
     {
         SetActiveConfirm(false);
 
-        selectedCardRect.anchoredPosition = ogPos;
-        selectedCardRect.localScale = ogScale;
+        cardRect.anchoredPosition = ogPos;
+        cardRect.localScale = ogScale;
 
-        selectedCard = null;
+        card = null;
     }
 
     public void SetActiveCardDrop(bool tf)
@@ -191,7 +208,10 @@ public class CardManager : MonoBehaviour
 
     public void ColorUnitDrop(Color color)
     {
-        unitDrop.color = color;
+        for (int i = 0; i < unitDrops.Length; i++)
+        {
+            unitDropImg.color = color;
+        }     
     }
 
     public void SetEnvironment(int index, float time)
@@ -235,7 +255,7 @@ public class CardManager : MonoBehaviour
 
         for (float time = 0f; time < 10f; time += 2f)
         {
-            SetActiveBg(0, 1f);
+            SetActiveBg(0, 2f);
 
             foreach (Unit unit in UnitManager.instance.GetUnitLists())
             {
@@ -264,21 +284,60 @@ public class CardManager : MonoBehaviour
 
     private IEnumerator VolcanoAffect()
     {
-        SetEnvironment(1, 8f);
+        SetEnvironment(2, 8f);
 
+        for (float time = 0f; time < 8f; time += 2f)
+        {
+            BgEffects[1].SetActive(true);
+            DamageAll(5);
+            SetColorAll(Color.red);
+
+            yield return new WaitForSeconds(0.5f);
+
+            BgEffects[1].SetActive(false);
+            SetColorAll(Color.white);
+
+            yield return new WaitForSeconds(1.5f);
+        }
+    }
+
+    private void DamageAll(int value)
+    {
         foreach (Unit unit in UnitManager.instance.GetUnitLists())
         {
             if (unit == null)
                 continue;
 
-            unit.SetHealth(-5);
+            unit.SetHealth(value);
         }
 
-        for (float time = 0f; time < 8f; time += 2f)
+        foreach (GameObject castleObj in Castles)
         {
-            yield return new WaitForSeconds(2f);
+            if (castleObj == null)
+                continue;
 
-            SetActiveBg(1, 1f);
+            Castle castle = castleObj.GetComponent<Castle>();
+            castle.GetHit(value);
+        }
+    }
+
+    private void SetColorAll(Color color)
+    {
+        foreach (Unit unit in UnitManager.instance.GetUnitLists())
+        {
+            if (unit == null)
+                continue;
+
+            unit.SetColor(color);
+        }
+
+        foreach (GameObject castleObj in Castles)
+        {
+            if (castleObj == null)
+                continue;
+
+            Castle castle = castleObj.GetComponent<Castle>();
+            castle.SetColor(color);
         }
     }
 
@@ -300,11 +359,6 @@ public class CardManager : MonoBehaviour
     public void Missile()
     {
 
-    }
-
-    IEnumerator Delay(float time)
-    {
-        yield return new WaitForSeconds(time);
     }
 
     public void SetActiveConfirm(bool tf)

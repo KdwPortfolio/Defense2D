@@ -15,26 +15,29 @@ public class UnitCardDrop : MonoBehaviour
     Card currentCard;
     Unit currentUnit;
 
-    bool isOn;
-
     void Update()
     {
-        if (Input.GetMouseButtonUp(0))
+        if (!Input.GetMouseButtonUp(0))
+            return;
+
+        if (dropType == DropType.Card)
         {
-            if (currentCard != null)
-            {
-                CardManager.instance.CardCloseUp(currentCard.gameObject);
-                isOn = true;
-                currentCard = null;
-                CardManager.instance.SetActiveCardDrop(false);
-            }
-            else if (currentUnit != null)
-            {
-                CardManager.instance.WasteUnit(currentUnit);
-                currentUnit = null;
-                CardManager.instance.ColorUnitDrop(Color.white);
-            }
-        }   
+            if (currentCard == null)
+                return;
+
+            CardManager.instance.UseCard(currentCard.gameObject);
+            CardManager.instance.SetActiveCardDrop(false);
+            currentCard = null;
+        }
+        else if (dropType == DropType.Unit)
+        {
+            if (currentUnit == null)
+                return;
+
+            CardManager.instance.WasteUnit(currentUnit, this);
+            CardManager.instance.ColorUnitDrop(Color.white);
+            currentUnit = null;
+        }
     }
 
     void OnTriggerEnter2D(Collider2D coll)
@@ -45,8 +48,10 @@ public class UnitCardDrop : MonoBehaviour
         }
         else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
         {
-            if (unit.teamCheck.TeamType == TeamType.Team)
-                currentUnit = unit;
+            if (unit.teamCheck.TeamType != TeamType.Team)
+                return;
+
+            currentUnit = unit;
         }
     }
 
@@ -55,7 +60,6 @@ public class UnitCardDrop : MonoBehaviour
         if (coll.TryGetComponent<Card>(out Card card) && dropType == DropType.Card)
         {
             currentCard = null;
-            isOn = false;
         }
         else if(coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
         {
@@ -63,8 +67,13 @@ public class UnitCardDrop : MonoBehaviour
         }
     }
 
-    public bool GetIsOn()
+    public DropType GetDropType()
     {
-        return isOn;
+        return dropType;
+    }
+
+    public UnitCardDrop GetUnitCardDrop()
+    {
+        return this;
     }
 }

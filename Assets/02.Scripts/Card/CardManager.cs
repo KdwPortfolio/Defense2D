@@ -7,25 +7,21 @@ public class CardManager : MonoBehaviour
     public static CardManager instance;
     public UnitGenerator unitGenerator;
 
-    [SerializeField] private RectTransform cardParent;
-    [SerializeField] private GameObject confirm;
-
     private RectTransform cardRect;
 
     private Vector2 ogPos;
     private Vector3 ogScale;
 
     [SerializeField] private GameObject cardDrop;
-    [SerializeField] private Image unitDropImg;
     [SerializeField] private GameObject[] unitDrops;
 
     [SerializeField] private SpriteRenderer Background;
     [SerializeField] private SpriteRenderer Road;
-    [SerializeField] private GameObject[] BgEffects;
-    [SerializeField] private GameObject[] Castles;
-
     [SerializeField] private Sprite[] backgrounds;
     [SerializeField] private Sprite[] roads;
+
+    [SerializeField] private GameObject[] BgEffects;
+    [SerializeField] private GameObject[] Castles;
 
     [SerializeField] private GameObject[] EnviornmentCards;
     [SerializeField] private GameObject[] RoadCards;
@@ -38,7 +34,6 @@ public class CardManager : MonoBehaviour
     private int required = 3;
     private int currentCardCount = 0;
     private int maxCardCount = 3;
-    private RectTransform rect;
 
     void Awake()
     {
@@ -54,14 +49,12 @@ public class CardManager : MonoBehaviour
 
     void Start()
     {
-        SetActiveConfirm(false);
         SetActiveCardDrop(false);
-        ColorUnitDrop(Color.white);
 
         unitDrops = new GameObject[maxCardCount]; 
     }
 
-    public void WasteUnit(Unit unit, UnitCardDrop unitDrop)
+    public void WasteUnit(Unit unit, UnitCardDrop whichDrop)
     {
         if (unit == null)
             return;
@@ -87,7 +80,7 @@ public class CardManager : MonoBehaviour
 
         if (environmentCount + roadCount + castleCount >= required)
         {
-            MakeCard(environmentCount, roadCount, castleCount, unitDrop);
+            MakeCard(environmentCount, roadCount, castleCount, whichDrop);
 
             environmentCount = 0;
             roadCount = 0;
@@ -124,14 +117,10 @@ public class CardManager : MonoBehaviour
         if (index <= 0)
             return;
 
-        GameObject cardPrefab = cardList[Random.Range(0, index)];
-        GameObject card = Instantiate(cardPrefab, cardParent);
-
-        RectTransform cardRect = card.GetComponent<RectTransform>();
         RectTransform dropRect = unitDrop.GetComponent<RectTransform>();
 
-        cardRect.anchoredPosition = dropRect.anchoredPosition;
-        cardRect.localScale = Vector3.one;
+        GameObject cardPrefab = cardList[Random.Range(0, index)];
+        GameObject card = Instantiate(cardPrefab, dropRect);
 
         currentCardCount++;
     }
@@ -143,8 +132,8 @@ public class CardManager : MonoBehaviour
         ogPos = cardRect.anchoredPosition;
         ogScale = cardRect.localScale;
 
-        cardRect.anchoredPosition = new Vector2(0f, 0f);
-        cardRect.localScale = new Vector3(2f, 2f, 1);
+        cardRect.anchoredPosition = new Vector2(0f, 5f);
+        cardRect.localScale = new Vector2(2f, 2f);
     }
 
     public void UseCard(GameObject card)
@@ -187,18 +176,8 @@ public class CardManager : MonoBehaviour
         }
 
         currentCardCount--;
-        SetActiveConfirm(false);
+        unitGenerator.SetMaxSpawn(+1);
         Destroy(card);             
-    }
-
-    public void CancelUse(GameObject card)
-    {
-        SetActiveConfirm(false);
-
-        cardRect.anchoredPosition = ogPos;
-        cardRect.localScale = ogScale;
-
-        card = null;
     }
 
     public void SetActiveCardDrop(bool tf)
@@ -206,12 +185,10 @@ public class CardManager : MonoBehaviour
         cardDrop.SetActive(tf);
     }
 
-    public void ColorUnitDrop(Color color)
+    public void ColorUnitDrop(UnitCardDrop unitDrop, Color color)
     {
-        for (int i = 0; i < unitDrops.Length; i++)
-        {
-            unitDropImg.color = color;
-        }     
+        Image unitDropImg = unitDrop.GetComponent<Image>();
+        unitDropImg.color = color;
     }
 
     public void SetEnvironment(int index, float time)
@@ -359,11 +336,5 @@ public class CardManager : MonoBehaviour
     public void Missile()
     {
 
-    }
-
-    public void SetActiveConfirm(bool tf)
-    {
-        if (confirm != null)
-            confirm.SetActive(tf);
     }
 }

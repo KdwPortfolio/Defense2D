@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: d465a766144ec2340a11cc398cca21f2
+guid: 855d84d7ac208c94cb62908db5895759
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - DNF Bit Bit TTF
+  - DNF Bit Bit v2
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

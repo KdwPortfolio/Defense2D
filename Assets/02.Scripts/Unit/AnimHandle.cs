@@ -46,4 +46,9 @@ public class AnimHandle : MonoBehaviour
     {
         GameManager.instance.GameClear();
     }
+
+    public void SetActiveOut()
+    {
+
+    }
 }

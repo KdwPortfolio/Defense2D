@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public enum DropType
 {
@@ -27,6 +24,7 @@ public class UnitCardDrop : MonoBehaviour
 
             CardManager.instance.UseCard(currentCard.gameObject);
             CardManager.instance.SetActiveCardDrop(false);
+
             currentCard = null;
         }
         else if (dropType == DropType.Unit)
@@ -35,7 +33,8 @@ public class UnitCardDrop : MonoBehaviour
                 return;
 
             CardManager.instance.WasteUnit(currentUnit, this);
-            CardManager.instance.ColorUnitDrop(Color.white);
+            CardManager.instance.ColorUnitDrop(this, Color.white);
+
             currentUnit = null;
         }
     }
@@ -44,6 +43,7 @@ public class UnitCardDrop : MonoBehaviour
     {
         if (coll.TryGetComponent<Card>(out Card card) && dropType == DropType.Card)
         {
+            card.SetIsUsed(true);
             currentCard = card;
         }
         else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
@@ -52,6 +52,8 @@ public class UnitCardDrop : MonoBehaviour
                 return;
 
             currentUnit = unit;
+
+            CardManager.instance.ColorUnitDrop(this, Color.green);
         }
     }
 
@@ -59,21 +61,13 @@ public class UnitCardDrop : MonoBehaviour
     {
         if (coll.TryGetComponent<Card>(out Card card) && dropType == DropType.Card)
         {
+            card.SetIsUsed(false);
             currentCard = null;
         }
-        else if(coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
+        else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
         {
             currentUnit = null;
+            CardManager.instance.ColorUnitDrop(this, Color.white);
         }
-    }
-
-    public DropType GetDropType()
-    {
-        return dropType;
-    }
-
-    public UnitCardDrop GetUnitCardDrop()
-    {
-        return this;
     }
 }

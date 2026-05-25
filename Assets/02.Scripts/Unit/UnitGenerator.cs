@@ -15,7 +15,7 @@ public class UnitGenerator : MonoBehaviour
     private float[] cooltimes;
 
     private int currentSpawn = 0;
-    private int maxSpawn = 10;
+    private int maxSpawn = 15;
 
     void Start()
     {

@@ -155,13 +155,16 @@ public class Unit: MonoBehaviour
 
             if (teamCheck.TeamType == TeamType.Enemy && goldDrop > 0)
             {
-                GameManager.instance.SetGold(10);
+                GameManager.instance.SetGold(goldDrop);
             }
         }
     }
 
     private void DistanceEnemy()
     {
+        if (isDrag)
+            return;
+
         TeamCheck[] targets = FindObjectsOfType<TeamCheck>();
 
         float closeDistance = float.MaxValue;
@@ -307,7 +310,6 @@ public class Unit: MonoBehaviour
         anim.SetBool("isGetHit", false);
 
         UnitManager.instance.RemoveList(this);
-        CardManager.instance.ColorUnitDrop(Color.green);
     }
 
     void OnMouseUp()
@@ -319,6 +321,5 @@ public class Unit: MonoBehaviour
         isDrag = false;
 
         UnitManager.instance.AddList(this);
-        CardManager.instance.ColorUnitDrop(Color.white);
     }
 }

@@ -23,11 +23,14 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     Vector2 ogPos;
     bool isDrag;
+    bool isUsed;
 
     void Start()
     {
         rect = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
+
+        ogPos = rect.anchoredPosition;
     }
 
     public CardName GetCardName()
@@ -42,7 +45,6 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        ogPos = rect.anchoredPosition;
         isDrag = true;
     }
 
@@ -61,12 +63,22 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
             return;
 
         isDrag = false;
-        ResetPos();
+
+        if (isUsed == false)
+        {
+            ResetPos();
+            CardManager.instance.SetActiveCardDrop(false);
+        }
     }
 
     public void ResetPos()
     {
         rect.anchoredPosition = ogPos;
         rect.localScale = new Vector2(1f, 1f);
+    }
+
+    public void SetIsUsed(bool tf)
+    {
+        isUsed = tf;
     }
 }

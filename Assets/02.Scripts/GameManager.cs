@@ -7,14 +7,19 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
-    public TextMeshProUGUI goldText;
+    [SerializeField] private TextMeshProUGUI goldText;
     private int currentGold;
     private const float goldIncreaseRate = 0.5f;
     private int goldAddAmount = 1;
     private float goldTimer = 0;
 
-    public GameObject stageClearScreen;
-    public GameObject gameOverScreen;
+    [SerializeField] GameObject stageClearScreen;
+    [SerializeField] GameObject gameOverScreen;
+
+    [SerializeField] RectTransform rectWarnSlot;
+    [SerializeField] TextMeshProUGUI warnTxt;
+
+    private List<TextMeshProUGUI> warnTxts;
 
     void Awake()
     {
@@ -30,13 +35,13 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        warnTxts = new List<TextMeshProUGUI>();
+
         gameOverScreen.SetActive(false);
         stageClearScreen.SetActive(false);
 
         currentGold = 10;
-
         goldText.text = currentGold.ToString() + "G";
-
     }
 
     void Update()
@@ -82,5 +87,26 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
 
         stageClearScreen.SetActive(true);
+    }
+
+    public void WarnTxtAdd(string text)
+    {
+        StartCoroutine(WarnTxtAddAffect(text));
+    }
+
+    private IEnumerator WarnTxtAddAffect(string text)
+    {
+        if (warnTxts.Count == 0)
+        {
+            warnTxt.text = text;
+            warnTxts.Add(Instantiate(warnTxt, rectWarnSlot));
+        }
+        else if (warnTxts.Count > 0)
+        {
+            warnTxt.text = text;
+            warnTxts.Add(Instantiate(warnTxt, new Vector3(rectWarnSlot.transform.position.x, rectWarnSlot.transform.position.y - (warnTxts.Count * 1f), rectWarnSlot.transform.position.z), Quaternion.identity, rectWarnSlot));
+        }
+
+        yield return new WaitForSeconds(2f);
     }
 }

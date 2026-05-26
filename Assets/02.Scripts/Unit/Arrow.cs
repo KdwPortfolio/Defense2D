@@ -21,7 +21,7 @@ public class Arrow : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D coll)
     {
-        if (coll.GetComponent<Arrow>() || !coll.GetComponent<Unit>()) 
+        if (coll.GetComponent<Arrow>() || (!coll.GetComponent<Unit>() && !coll.GetComponent<Castle>())) 
             return;
 
         TeamCheck target = coll.GetComponent<TeamCheck>();

@@ -49,8 +49,23 @@ public class UnitGenerator : MonoBehaviour
 
     public void TeamSpawn(int index)
     {
-        if (cooltimes[index] > 0 || GameManager.instance.GetGold() < spawnSO[index].Cost || currentSpawn >= maxSpawn)
+        if (cooltimes[index] > 0)
+        {
+            GameManager.instance.WarnTxtAdd("소환 쿨타임입니다.");
             return;
+        }
+
+        if (GameManager.instance.GetGold() < spawnSO[index].Cost)
+        {
+            GameManager.instance.WarnTxtAdd("골드가 부족합니다.");
+            return;
+        }
+        
+        if (currentSpawn >= maxSpawn)
+        {
+            GameManager.instance.WarnTxtAdd("최대 유닛 수에 도달했습니다. [" + maxSpawn + "마리]");
+            return;
+        }
 
         GameManager.instance.SetGold(-spawnSO[index].Cost);
         cooltimes[index] = spawnSO[index].Cooltime;

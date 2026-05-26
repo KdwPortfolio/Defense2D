@@ -9,23 +9,21 @@ public class CardManager : MonoBehaviour
 
     private RectTransform cardRect;
 
-    private Vector2 ogPos;
-    private Vector3 ogScale;
-
     [SerializeField] private GameObject cardDrop;
-    [SerializeField] private GameObject[] unitDrops;
 
-    [SerializeField] private SpriteRenderer Background;
-    [SerializeField] private SpriteRenderer Road;
+    [SerializeField] private GameObject roadArea;
+
+    [SerializeField] private SpriteRenderer background;
+    [SerializeField] private SpriteRenderer road;
     [SerializeField] private Sprite[] backgrounds;
     [SerializeField] private Sprite[] roads;
 
-    [SerializeField] private GameObject[] BgEffects;
-    [SerializeField] private GameObject[] Castles;
+    [SerializeField] private GameObject[] bgEffects;
+    [SerializeField] private GameObject[] castles;
 
-    [SerializeField] private GameObject[] EnviornmentCards;
-    [SerializeField] private GameObject[] RoadCards;
-    [SerializeField] private GameObject[] CastleCards;
+    [SerializeField] private GameObject[] enviornmentCards;
+    [SerializeField] private GameObject[] roadCards;
+    [SerializeField] private GameObject[] castleCards;
 
     private int environmentCount = 0;
     private int roadCount = 0;
@@ -50,14 +48,18 @@ public class CardManager : MonoBehaviour
     void Start()
     {
         SetActiveCardDrop(false);
-
-        unitDrops = new GameObject[maxCardCount]; 
     }
 
     public void WasteUnit(Unit unit, UnitCardDrop whichDrop)
     {
         if (unit == null)
             return;
+
+        if (whichDrop.transform.childCount > 0)
+        {
+            GameManager.instance.WarnTxtAdd("이 슬롯 위에 카드가 있습니다.");
+            return;
+        }
 
         CardType unitCardType = unit.cardType;
 
@@ -101,17 +103,17 @@ public class CardManager : MonoBehaviour
 
         for (; index < environment; index++)
         {
-            cardList[index] = EnviornmentCards[Random.Range(0, EnviornmentCards.Length)];
+            cardList[index] = enviornmentCards[Random.Range(0, enviornmentCards.Length)];
         }
 
         for (; index < environment + road; index++)
         {
-            cardList[index] = RoadCards[Random.Range(0, RoadCards.Length)];
+            cardList[index] = roadCards[Random.Range(0, roadCards.Length)];
         }
 
         for (; index < environment + road + castle; index++)
         {
-            cardList[index] = CastleCards[Random.Range(0, CastleCards.Length)];
+            cardList[index] = castleCards[Random.Range(0, castleCards.Length)];
         }
 
         if (index <= 0)
@@ -129,9 +131,6 @@ public class CardManager : MonoBehaviour
     {
         cardRect = card.GetComponent<RectTransform>();
 
-        ogPos = cardRect.anchoredPosition;
-        ogScale = cardRect.localScale;
-
         cardRect.anchoredPosition = new Vector2(0f, 5f);
         cardRect.localScale = new Vector2(2f, 2f);
     }
@@ -145,33 +144,33 @@ public class CardManager : MonoBehaviour
         {
             if (cardName == CardName.Desert)
             {
-                CardManager.instance.Desert();
+                Desert();
             }
             else if (cardName == CardName.Volcano)
             {
-                CardManager.instance.Volcano();
+                Volcano();
             }
         }
         else if (cardType == CardType.Road)
         {
             if (cardName == CardName.Walkway)
             {
-                CardManager.instance.Walkway();
+                Walkway();
             }
             else if (cardName == CardName.Wormhole)
             {
-                CardManager.instance.Wormhole();
+                Wormhole();
             }
         }
         else if (cardType == CardType.Castle)
         {
             if (cardName == CardName.Tax)
             {
-                CardManager.instance.Tax();
+                Tax();
             }
             else if (cardName == CardName.Missile)
             {
-                CardManager.instance.Missile();
+                Missile();
             }
         }
 
@@ -183,6 +182,11 @@ public class CardManager : MonoBehaviour
     public void SetActiveCardDrop(bool tf)
     {
         cardDrop.SetActive(tf);
+    }
+
+    public void SetActiveRoadArea(bool tf)
+    {
+        roadArea.SetActive(tf);
     }
 
     public void ColorUnitDrop(UnitCardDrop unitDrop, Color color)
@@ -198,13 +202,13 @@ public class CardManager : MonoBehaviour
 
     private IEnumerator SetEnvironmentAffect(int index, float time)
     {
-        Background.sprite = backgrounds[index];
-        Road.sprite = roads[index];
+        background.sprite = backgrounds[index];
+        road.sprite = roads[index];
 
         yield return new WaitForSeconds(time);
 
-        Background.sprite = backgrounds[0];
-        Road.sprite = roads[0];
+        background.sprite = backgrounds[0];
+        road.sprite = roads[0];
     }
 
     public void SetActiveBg(int index, float time)
@@ -214,11 +218,11 @@ public class CardManager : MonoBehaviour
 
     private IEnumerator SetActiveBgAffect(int index, float time)
     {
-        BgEffects[index].SetActive(true);
+        bgEffects[index].SetActive(true);
 
         yield return new WaitForSeconds(time);
 
-        BgEffects[index].SetActive(false);
+        bgEffects[index].SetActive(false);
     }
 
     public void Desert()
@@ -265,13 +269,13 @@ public class CardManager : MonoBehaviour
 
         for (float time = 0f; time < 8f; time += 2f)
         {
-            BgEffects[1].SetActive(true);
+            bgEffects[1].SetActive(true);
             DamageAll(5);
             SetColorAll(Color.red);
 
             yield return new WaitForSeconds(0.5f);
 
-            BgEffects[1].SetActive(false);
+            bgEffects[1].SetActive(false);
             SetColorAll(Color.white);
 
             yield return new WaitForSeconds(1.5f);
@@ -288,7 +292,7 @@ public class CardManager : MonoBehaviour
             unit.SetHealth(value);
         }
 
-        foreach (GameObject castleObj in Castles)
+        foreach (GameObject castleObj in castles)
         {
             if (castleObj == null)
                 continue;
@@ -308,7 +312,7 @@ public class CardManager : MonoBehaviour
             unit.SetColor(color);
         }
 
-        foreach (GameObject castleObj in Castles)
+        foreach (GameObject castleObj in castles)
         {
             if (castleObj == null)
                 continue;

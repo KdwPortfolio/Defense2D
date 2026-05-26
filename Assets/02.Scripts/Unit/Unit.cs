@@ -41,6 +41,8 @@ public class Unit: MonoBehaviour
     private int maxKnockBack;
     private int goldDrop;
 
+    private bool isStop;
+
     void Awake()
     {
         anim = GetComponent<Animator>();
@@ -84,9 +86,12 @@ public class Unit: MonoBehaviour
         anim.SetBool("isGetHit", false);
         anim.SetBool("isMove", true);
 
-        gameObject.transform.Translate(
+        if (!isStop)
+        {
+            gameObject.transform.Translate(
             teamCheck.TeamType == TeamType.Team ?
             moveSpeed * Time.deltaTime : -moveSpeed * Time.deltaTime, 0, 0);
+        }  
     }
 
     private void Attack()
@@ -134,7 +139,7 @@ public class Unit: MonoBehaviour
             {
                 rb.AddForce(
                         teamCheck.TeamType == TeamType.Team ?
-                        Vector2.left * Time.deltaTime * 300f : Vector2.right * Time.deltaTime * 300f, ForceMode2D.Impulse);
+                        Vector2.left * Time.deltaTime * 500f : Vector2.right * Time.deltaTime * 500f, ForceMode2D.Impulse);
 
                 anim.SetBool("isGetHit", true);
                 knockBackCount--;
@@ -146,8 +151,8 @@ public class Unit: MonoBehaviour
     {
         if (teamCheck.TeamType == TeamType.Team || teamCheck.TeamType == TeamType.Enemy)
         {
-            moveSpeed = 0;
             gameObject.tag = "Untagged";
+            isStop = true;
 
             anim.SetBool("isMove", false);
             anim.SetBool("isAttack", false);
@@ -202,7 +207,7 @@ public class Unit: MonoBehaviour
         if (closeDistance <= range)
         {
             anim.SetBool("isMove", false);
-            moveSpeed = 0f;
+            isStop = true;
 
             coolTimer += Time.deltaTime;
 
@@ -220,6 +225,7 @@ public class Unit: MonoBehaviour
         }
         else
         {
+            isStop = false;
             Move();
             return;
         }
@@ -258,8 +264,11 @@ public class Unit: MonoBehaviour
 
     public void SetMoveSpeed(float percent)
     {
-        moveSpeed -= moveSpeed * (1f - percent);
-        Debug.Log(gameObject.name + ": " + moveSpeed);
+        if (!isStop)
+        {
+            moveSpeed -= moveSpeed * (1f - percent);
+            Debug.Log(gameObject.name + ": " + moveSpeed);
+        }
     }
 
     public void OgMoveSpeed()

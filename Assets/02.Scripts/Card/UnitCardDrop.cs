@@ -8,6 +8,7 @@ public enum DropType
 public class UnitCardDrop : MonoBehaviour
 {
     [SerializeField] private DropType dropType;
+    [SerializeField] private int unitDropIndex;
 
     Card currentCard;
     Unit currentUnit;
@@ -69,5 +70,10 @@ public class UnitCardDrop : MonoBehaviour
             currentUnit = null;
             CardManager.instance.ColorUnitDrop(this, Color.white);
         }
+    }
+
+    public int GetUnitDropIndex()
+    {
+        return unitDropIndex;
     }
 }

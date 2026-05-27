@@ -894,6 +894,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dropType: 2
+  unitDropIndex: 2
 --- !u!114 &406754267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1549,6 +1550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dropType: 2
+  unitDropIndex: 1
 --- !u!114 &481382997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2654,6 +2656,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dropType: 1
+  unitDropIndex: 0
 --- !u!1 &707912468
 GameObject:
   m_ObjectHideFlags: 0
@@ -2848,7 +2851,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 5
   m_Sprite: {fileID: 21300000, guid: 730f9a4f9a0c12646afda5193f9634dc, type: 3}
   m_Color: {r: 0, g: 1, b: 0, a: 0.5882353}
   m_FlipX: 0
@@ -3354,6 +3357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dropType: 2
+  unitDropIndex: 0
 --- !u!114 &1020295515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5643,9 +5647,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitGenerator: {fileID: 678466954}
   cardDrop: {fileID: 706063191}
-  roadArea: {fileID: 0}
-  background: {fileID: 0}
-  road: {fileID: 0}
+  background: {fileID: 479678216}
+  road: {fileID: 587700327}
   backgrounds:
   - {fileID: 21300000, guid: ad149790f87b514478292d557e2b74b8, type: 3}
   - {fileID: 21300000, guid: 3b2d75793c4acd34d8e467ecf6d77ad1, type: 3}
@@ -5654,11 +5657,25 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 62726584e167c7f409351df835254cea, type: 3}
   - {fileID: 21300000, guid: dba2064c967f59a4a83e9a7933d81876, type: 3}
   - {fileID: 21300000, guid: 8aac2801967c95246be8adbb05c1fd56, type: 3}
-  bgEffects: []
-  castles: []
-  enviornmentCards: []
-  roadCards: []
-  castleCards: []
+  bgEffects:
+  - {fileID: 737411861}
+  - {fileID: 707912468}
+  castles:
+  - {fileID: 1535157378}
+  - {fileID: 673889854}
+  typeIcons:
+  - {fileID: 1850181016338221933, guid: ef9fc46e63c66a54cb9f42c671ca8a9c, type: 3}
+  - {fileID: 8480901395019673780, guid: 0d2e22a72eb60304d9c53cb60b6c37f0, type: 3}
+  - {fileID: 5713890758733229360, guid: 35630ba6a5428be408758ccebbc9ccff, type: 3}
+  enviornmentCards:
+  - {fileID: 5988317299237609822, guid: bcbf4b9110d042843abad5beb6418985, type: 3}
+  - {fileID: 4632274267919536845, guid: bd89e350ea3a6ec4d92533837e4379cf, type: 3}
+  roadCards:
+  - {fileID: 2156111809998988711, guid: e2daec8635e9e804da8d692bce6702f4, type: 3}
+  - {fileID: 4717082138589480348, guid: 56d86895605b8b84b981842674ba902c, type: 3}
+  castleCards:
+  - {fileID: 133254752040940082, guid: 52ac0144db6e6b9488c395a84fdc6368, type: 3}
+  - {fileID: 6217144098279859698, guid: a501b11f445277242af98d93098d59bc, type: 3}
 --- !u!4 &2074791872
 Transform:
   m_ObjectHideFlags: 0

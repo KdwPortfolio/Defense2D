@@ -21,8 +21,6 @@ public class Wormhole : MonoBehaviour
     {
         if (holeType == HoleType.First)
         {
-            CardManager.instance.SetActiveRoadArea(true);
-
             gameObject.transform.position = Input.mousePosition;
         }
     }

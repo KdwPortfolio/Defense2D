@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,11 +8,8 @@ public class CardManager : MonoBehaviour
     public static CardManager instance;
     public UnitGenerator unitGenerator;
 
-    private RectTransform cardRect;
-
     [SerializeField] private GameObject cardDrop;
-
-    [SerializeField] private GameObject roadArea;
+    private RectTransform cardRect;
 
     [SerializeField] private SpriteRenderer background;
     [SerializeField] private SpriteRenderer road;
@@ -21,13 +19,15 @@ public class CardManager : MonoBehaviour
     [SerializeField] private GameObject[] bgEffects;
     [SerializeField] private GameObject[] castles;
 
+    [SerializeField] private GameObject[] typeIcons;
+
     [SerializeField] private GameObject[] enviornmentCards;
     [SerializeField] private GameObject[] roadCards;
     [SerializeField] private GameObject[] castleCards;
 
-    private int environmentCount = 0;
-    private int roadCount = 0;
-    private int castleCount = 0;
+    private int[] environmentCount;
+    private int[] roadCount;
+    private int[] castleCount;
 
     private int required = 3;
     private int currentCardCount = 0;
@@ -48,6 +48,10 @@ public class CardManager : MonoBehaviour
     void Start()
     {
         SetActiveCardDrop(false);
+
+        environmentCount = new int[3];
+        roadCount = new int[maxCardCount];
+        castleCount = new int[maxCardCount];
     }
 
     public void WasteUnit(Unit unit, UnitCardDrop whichDrop)
@@ -55,13 +59,15 @@ public class CardManager : MonoBehaviour
         if (unit == null)
             return;
 
-        if (whichDrop.transform.childCount > 0)
+        if (whichDrop.transform.childCount > 0 && whichDrop.transform.GetChild(0).TryGetComponent<Card>(out Card card))
         {
-            GameManager.instance.WarnTxtAdd("이 슬롯 위에 카드가 있습니다.");
+            GameManager.instance.WarnTxtAdd("이 자리에 이미 카드가 있습니다.");
             return;
         }
 
         CardType unitCardType = unit.cardType;
+        int index = whichDrop.GetUnitDropIndex();
+        int wastedCount = environmentCount[index] + roadCount[index] + castleCount[index];
 
         Destroy(unit.gameObject);
         unitGenerator.SetMaxSpawn(-1);
@@ -69,24 +75,29 @@ public class CardManager : MonoBehaviour
 
         if (unit.cardType == CardType.Environment)
         {
-            environmentCount++;
+            GameObject icon = Instantiate(typeIcons[0], new Vector3(whichDrop.transform.position.x -0.5f + (wastedCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
+            environmentCount[index]++;
         }
         else if (unit.cardType == CardType.Road)
         {
-            roadCount++;
+            GameObject icon = Instantiate(typeIcons[1], new Vector3(whichDrop.transform.position.x - 0.5f + (wastedCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
+            roadCount[index]++;
         }
         else if (unit.cardType == CardType.Castle)
         {
-            castleCount++;
+            GameObject icon = Instantiate(typeIcons[2], new Vector3(whichDrop.transform.position.x - 0.5f + (wastedCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
+            castleCount[index]++;
         }
 
-        if (environmentCount + roadCount + castleCount >= required)
+        if (whichDrop.transform.childCount >= required)
         {
-            MakeCard(environmentCount, roadCount, castleCount, whichDrop);
+            MakeCard(environmentCount[index], roadCount[index], castleCount[index], whichDrop);
 
-            environmentCount = 0;
-            roadCount = 0;
-            castleCount = 0;
+            environmentCount[index] = 0;
+            roadCount[index] = 0;
+            castleCount[index] = 0;
+
+            wastedCount = 0;
         }
     }
 
@@ -182,11 +193,6 @@ public class CardManager : MonoBehaviour
     public void SetActiveCardDrop(bool tf)
     {
         cardDrop.SetActive(tf);
-    }
-
-    public void SetActiveRoadArea(bool tf)
-    {
-        roadArea.SetActive(tf);
     }
 
     public void ColorUnitDrop(UnitCardDrop unitDrop, Color color)

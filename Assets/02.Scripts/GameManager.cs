@@ -19,7 +19,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] RectTransform rectWarnSlot;
     [SerializeField] TextMeshProUGUI warnTxt;
 
-    private List<TextMeshProUGUI> warnTxts;
+    private Queue<TextMeshProUGUI> warnTxts;
 
     void Awake()
     {
@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        warnTxts = new List<TextMeshProUGUI>();
+        warnTxts = new Queue<TextMeshProUGUI>();
 
         gameOverScreen.SetActive(false);
         stageClearScreen.SetActive(false);
@@ -99,14 +99,15 @@ public class GameManager : MonoBehaviour
         if (warnTxts.Count == 0)
         {
             warnTxt.text = text;
-            warnTxts.Add(Instantiate(warnTxt, rectWarnSlot));
+            warnTxts.Enqueue(Instantiate(warnTxt, rectWarnSlot));
         }
         else if (warnTxts.Count > 0)
         {
             warnTxt.text = text;
-            warnTxts.Add(Instantiate(warnTxt, new Vector3(rectWarnSlot.transform.position.x, rectWarnSlot.transform.position.y - (warnTxts.Count * 1f), rectWarnSlot.transform.position.z), Quaternion.identity, rectWarnSlot));
+            warnTxts.Enqueue(Instantiate(warnTxt, new Vector3(rectWarnSlot.transform.position.x, rectWarnSlot.transform.position.y - (warnTxts.Count * 1f), rectWarnSlot.transform.position.z), Quaternion.identity, rectWarnSlot));
         }
 
         yield return new WaitForSeconds(2f);
+        Destroy(warnTxts.Dequeue());
     }
 }

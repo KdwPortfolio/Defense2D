@@ -347,7 +347,7 @@ public class CardManager : MonoBehaviour
 
     public void Wormhole()
     {
-        
+        GameObject firstHole = Instantiate(firstWormhole, roadPanel);
     }
 
     public void Tax()

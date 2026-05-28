@@ -100,10 +100,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   holeType: 1
-  roadAreas:
-  - {fileID: 724940894150966923, guid: fdad2b27936396746be2e123e65e630d, type: 3}
-  - {fileID: 5889444024065522729, guid: 39687e2456906b44e85afaf528511343, type: 3}
-  secondHole: {fileID: 8526340111517289846, guid: c9a17256a7da0d74fad5ae6df9709783, type: 3}
+  noRoadPrefab: {fileID: 5889444024065522729, guid: 39687e2456906b44e85afaf528511343, type: 3}
+  secondHolePrefab: {fileID: 8526340111517289846, guid: c9a17256a7da0d74fad5ae6df9709783, type: 3}
 --- !u!70 &2420919124587382578
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -137,7 +135,7 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 6, y: 3}
+  m_Size: {x: 6, y: 4}
   m_Direction: 1
 --- !u!50 &5786980314234970397
 Rigidbody2D:

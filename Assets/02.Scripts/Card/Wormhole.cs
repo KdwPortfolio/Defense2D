@@ -10,23 +10,27 @@ public class Wormhole : MonoBehaviour
 {
     [SerializeField] private HoleType holeType;
 
-    [SerializeField] private GameObject[] roadAreas;
-    [SerializeField] private GameObject secondHole;
-
-    private Vector3 mousePos;
-
-    private GameObject nextHole;
-
     private GameObject roadArea;
     private GameObject noRoadArea;
+    [SerializeField] private GameObject noRoadPrefab;
+
+    private GameObject firstHole;
+    private GameObject secondHole;
+    [SerializeField] private GameObject secondHolePrefab;
+
 
     bool isOnArea;
     bool isCanPlace;
     bool isPlaced;
 
+    bool isDonePlace;
+
     void Start()
     {
-        roadArea = Instantiate(roadAreas[0], transform.parent);     
+        roadArea = gameObject.transform.parent.gameObject;
+
+        roadArea.GetComponent<BoxCollider2D>().enabled = true;
+        roadArea.GetComponent<SpriteRenderer>().enabled = true;
     }
 
     void Update()
@@ -34,7 +38,10 @@ public class Wormhole : MonoBehaviour
         if (isPlaced)
             return;
 
-        gameObject.transform.position = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 camPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        camPos.y = roadArea.transform.position.y;
+        camPos.z = 0;
+        gameObject.transform.position = camPos;
 
         if (holeType == HoleType.First)
         {
@@ -47,11 +54,11 @@ public class Wormhole : MonoBehaviour
                 return;
             }
 
+            firstHole = gameObject;
             isPlaced = true;
-            float firstXPos = gameObject.transform.position.x;
 
-            nextHole = Instantiate(secondHole, transform.parent);
-            noRoadArea = Instantiate(roadAreas[1], new Vector3(firstXPos, transform.position.y, transform.position.z), Quaternion.identity, transform.parent);
+            secondHole = Instantiate(secondHolePrefab, transform.parent);
+            noRoadArea = Instantiate(noRoadPrefab, new Vector3(firstHole.transform.position.x, roadArea.transform.position.y, transform.position.z), Quaternion.identity, transform.parent);
         }
         else if (holeType == HoleType.Second)
         {
@@ -70,9 +77,13 @@ public class Wormhole : MonoBehaviour
                 return;
             }
 
+            Destroy(noRoadArea);
+
+            roadArea.GetComponent<BoxCollider2D>().enabled = false;
+            roadArea.GetComponent<SpriteRenderer>().enabled = false;
+
+            isDonePlace = true;
             isPlaced = true;
-            roadArea.SetActive(false);
-            noRoadArea.SetActive(false);
         }
     }
 
@@ -80,49 +91,57 @@ public class Wormhole : MonoBehaviour
     {
         if (holeType == HoleType.First)
         {
-            if (coll.gameObject == roadArea)
+            if (coll.gameObject.CompareTag("RoadArea"))
             {
                 isOnArea = true;
+            }
+
+            if (isDonePlace && coll.gameObject.TryGetComponent<Unit>(out Unit unit))
+            {
+                Debug.Log("SecondHole과 충돌!" + secondHole.transform.position + "으로 이동");
+                unit.gameObject.transform.position = secondHole.transform.position;
             }
         }
         else if (holeType == HoleType.Second)
         {
-            if (coll.gameObject == noRoadArea)
+            if (coll.gameObject.CompareTag("NoRoadArea"))
             {
                 isCanPlace = false;
             }
 
-            if (coll.gameObject == roadArea)
+            if (coll.gameObject.CompareTag("RoadArea"))
             {
                 isOnArea = true;
             }
-        }
 
-        Debug.Log("길 위: " + isOnArea + " / " + "설치 가능: " + isCanPlace);
+            if (isDonePlace && coll.gameObject.TryGetComponent<Unit>(out Unit unit))
+            {
+                Debug.Log("FirstHole과 충돌!" + firstHole.transform.position + "으로 이동");
+                unit.gameObject.transform.position = firstHole.transform.position;
+            }
+        }
     }
 
     void OnTriggerExit2D(Collider2D coll)
     {
         if (holeType == HoleType.First)
         {
-            if (coll.gameObject == roadArea)
+            if (coll.gameObject.CompareTag("RoadArea"))
             {
                 isOnArea = false;
             }
         }
         else if (holeType == HoleType.Second)
         {
-            if (coll.gameObject == noRoadArea)
+            if (coll.gameObject.CompareTag("NoRoadArea"))
             {
                 isCanPlace = true;
             }
 
-            if (coll.gameObject == roadArea)
+            if (coll.gameObject.CompareTag("RoadArea"))
             {
                 isOnArea = false;
             }
-
-            Debug.Log("길 위: " + isOnArea + " / " + "설치 가능: " + isCanPlace);
-        }
+        }        
     }
 }

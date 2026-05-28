@@ -74,7 +74,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 5
   m_Sprite: {fileID: -1270412755, guid: 03555240b360d854c993e00cf230415f, type: 3}
   m_Color: {r: 1, g: 0.4764151, b: 0.4764151, a: 1}
   m_FlipX: 1
@@ -98,7 +98,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  teamType: 2
 --- !u!95 &7855297803889048675
 Animator:
   serializedVersion: 5

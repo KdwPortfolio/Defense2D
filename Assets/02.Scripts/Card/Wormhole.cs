@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
 public enum HoleType
@@ -11,59 +10,119 @@ public class Wormhole : MonoBehaviour
 {
     [SerializeField] private HoleType holeType;
 
+    [SerializeField] private GameObject[] roadAreas;
+    [SerializeField] private GameObject secondHole;
+
+    private Vector3 mousePos;
+
+    private GameObject nextHole;
+
+    private GameObject roadArea;
+    private GameObject noRoadArea;
+
     bool isOnArea;
-    bool isFirstPlaced;
+    bool isCanPlace;
+    bool isPlaced;
 
-    Vector2 firstPos;
-    Vector2 secondPos;
-
-    void OnMouseDrag()
+    void Start()
     {
-        if (holeType == HoleType.First)
-        {
-            gameObject.transform.position = Input.mousePosition;
-        }
+        roadArea = Instantiate(roadAreas[0], transform.parent);     
     }
 
-    void OnMouseUp()
+    void Update()
     {
-        if (!isOnArea)
-        {
-            GameManager.instance.WarnTxtAdd("길 위에만 설치 가능합니다.");
+        if (isPlaced)
             return;
-        }
+
+        gameObject.transform.position = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
         if (holeType == HoleType.First)
         {
-            firstPos = gameObject.transform.position;
+            if (!Input.GetMouseButtonDown(0))
+                return; 
+
+            if (!isOnArea)
+            {
+                GameManager.instance.WarnTxtAdd("길 위에만 설치 가능합니다.");
+                return;
+            }
+
+            isPlaced = true;
+            float firstXPos = gameObject.transform.position.x;
+
+            nextHole = Instantiate(secondHole, transform.parent);
+            noRoadArea = Instantiate(roadAreas[1], new Vector3(firstXPos, transform.position.y, transform.position.z), Quaternion.identity, transform.parent);
         }
         else if (holeType == HoleType.Second)
         {
-            if (Vector2.Distance(firstPos,secondPos) > 5f)
+            if (!Input.GetMouseButtonDown(0))
+                return;
+
+            if (!isOnArea)
             {
-                secondPos = gameObject.transform.position;
+                GameManager.instance.WarnTxtAdd("길 위에만 설치 가능합니다.");
+                return;
             }
-            else
+
+            if (!isCanPlace)
             {
                 GameManager.instance.WarnTxtAdd("웜홀끼리 너무 가깝습니다.");
                 return;
             }
+
+            isPlaced = true;
+            roadArea.SetActive(false);
+            noRoadArea.SetActive(false);
         }
     }
 
     void OnTriggerEnter2D(Collider2D coll)
     {
-        if (!coll.gameObject.CompareTag("RoadArea"))
-            return;
+        if (holeType == HoleType.First)
+        {
+            if (coll.gameObject == roadArea)
+            {
+                isOnArea = true;
+            }
+        }
+        else if (holeType == HoleType.Second)
+        {
+            if (coll.gameObject == noRoadArea)
+            {
+                isCanPlace = false;
+            }
 
-        isOnArea = true;
+            if (coll.gameObject == roadArea)
+            {
+                isOnArea = true;
+            }
+        }
+
+        Debug.Log("길 위: " + isOnArea + " / " + "설치 가능: " + isCanPlace);
     }
 
     void OnTriggerExit2D(Collider2D coll)
     {
-        if (!coll.gameObject.CompareTag("RoadArea"))
-            return;
+        if (holeType == HoleType.First)
+        {
+            if (coll.gameObject == roadArea)
+            {
+                isOnArea = false;
+            }
+        }
+        else if (holeType == HoleType.Second)
+        {
+            if (coll.gameObject == noRoadArea)
+            {
+                isCanPlace = true;
+            }
 
-        isOnArea = false;
+            if (coll.gameObject == roadArea)
+            {
+                isOnArea = false;
+            }
+
+            Debug.Log("길 위: " + isOnArea + " / " + "설치 가능: " + isCanPlace);
+        }
     }
 }

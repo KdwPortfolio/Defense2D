@@ -9,12 +9,15 @@ public class CardManager : MonoBehaviour
     public UnitGenerator unitGenerator;
 
     [SerializeField] private GameObject cardDrop;
-    private RectTransform cardRect;
 
     [SerializeField] private SpriteRenderer background;
     [SerializeField] private SpriteRenderer road;
     [SerializeField] private Sprite[] backgrounds;
     [SerializeField] private Sprite[] roads;
+    
+    [SerializeField] private Transform enviornmentPanel;
+    [SerializeField] private Transform roadPanel;
+    [SerializeField] private Transform castlePanel;
 
     [SerializeField] private GameObject[] bgEffects;
     [SerializeField] private GameObject[] castles;
@@ -24,6 +27,10 @@ public class CardManager : MonoBehaviour
     [SerializeField] private GameObject[] enviornmentCards;
     [SerializeField] private GameObject[] roadCards;
     [SerializeField] private GameObject[] castleCards;
+
+    //[SerializeField] private GameObject walkway;
+    [SerializeField] private GameObject firstWormhole;
+
 
     private int[] environmentCount;
     private int[] roadCount;
@@ -52,6 +59,9 @@ public class CardManager : MonoBehaviour
         environmentCount = new int[3];
         roadCount = new int[maxCardCount];
         castleCount = new int[maxCardCount];
+
+        bgEffects[0].SetActive(false);
+        bgEffects[1].SetActive(false);
     }
 
     public void WasteUnit(Unit unit, UnitCardDrop whichDrop)
@@ -59,7 +69,7 @@ public class CardManager : MonoBehaviour
         if (unit == null)
             return;
 
-        if (whichDrop.transform.childCount > 0 && whichDrop.transform.GetChild(0).TryGetComponent<Card>(out Card card))
+        if (whichDrop.transform.childCount == 1 && whichDrop.transform.GetChild(0).TryGetComponent<Card>(out Card card))
         {
             GameManager.instance.WarnTxtAdd("이 자리에 이미 카드가 있습니다.");
             return;
@@ -91,13 +101,17 @@ public class CardManager : MonoBehaviour
 
         if (whichDrop.transform.childCount >= required)
         {
-            MakeCard(environmentCount[index], roadCount[index], castleCount[index], whichDrop);
+            foreach (Transform childs in whichDrop.transform)
+            {
+                Destroy(childs.gameObject);
+            }
+
+            MakeCard(environmentCount[index], roadCount[index], castleCount[index], whichDrop);  
 
             environmentCount[index] = 0;
             roadCount[index] = 0;
             castleCount[index] = 0;
-
-            wastedCount = 0;
+            wastedCount = 0; 
         }
     }
 
@@ -130,19 +144,17 @@ public class CardManager : MonoBehaviour
         if (index <= 0)
             return;
 
-        RectTransform dropRect = unitDrop.GetComponent<RectTransform>();
-
         GameObject cardPrefab = cardList[Random.Range(0, index)];
-        GameObject card = Instantiate(cardPrefab, dropRect);
+        GameObject card = Instantiate(cardPrefab, unitDrop.transform);
 
         currentCardCount++;
     }
 
     public void CardCloseUp(GameObject card)
     {
-        cardRect = card.GetComponent<RectTransform>();
+        RectTransform cardRect = card.GetComponent<RectTransform>();
 
-        cardRect.anchoredPosition = new Vector2(0f, 5f);
+        cardRect.position = new Vector2(0f, 5f);
         cardRect.localScale = new Vector2(2f, 2f);
     }
 
@@ -335,7 +347,7 @@ public class CardManager : MonoBehaviour
 
     public void Wormhole()
     {
-
+        
     }
 
     public void Tax()

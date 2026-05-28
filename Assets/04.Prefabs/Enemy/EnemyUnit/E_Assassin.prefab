@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 4
   m_Sprite: {fileID: 1484712437, guid: 121f87b9bf53bd441b5530151b3f12a9, type: 3}
   m_Color: {r: 1, g: 0, b: 1, a: 1}
   m_FlipX: 1

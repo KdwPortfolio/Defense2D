@@ -14,16 +14,15 @@ public class Wormhole : MonoBehaviour
     private GameObject noRoadArea;
     [SerializeField] private GameObject noRoadPrefab;
 
-    private GameObject firstHole;
-    private GameObject secondHole;
+    private Wormhole firstHole;
+    private Wormhole secondHole;
     [SerializeField] private GameObject secondHolePrefab;
 
+    private int hitCount;
 
     bool isOnArea;
     bool isCanPlace;
     bool isPlaced;
-
-    bool isDonePlace;
 
     void Start()
     {
@@ -54,11 +53,13 @@ public class Wormhole : MonoBehaviour
                 return;
             }
 
-            firstHole = gameObject;
-            isPlaced = true;
+            firstHole = this;
+            GameObject obj = Instantiate(secondHolePrefab, transform.parent);
+            secondHole = obj.GetComponent<Wormhole>();
 
-            secondHole = Instantiate(secondHolePrefab, transform.parent);
-            noRoadArea = Instantiate(noRoadPrefab, new Vector3(firstHole.transform.position.x, roadArea.transform.position.y, transform.position.z), Quaternion.identity, transform.parent);
+            noRoadArea = Instantiate(noRoadPrefab, new Vector3(transform.position.x, roadArea.transform.position.y, transform.position.z), Quaternion.identity, transform.parent);
+
+            isPlaced = true;
         }
         else if (holeType == HoleType.Second)
         {
@@ -77,12 +78,16 @@ public class Wormhole : MonoBehaviour
                 return;
             }
 
+            if (secondHole == null)
+            {
+                SetHoleType(this, HoleType.Second);
+            }
+
             Destroy(noRoadArea);
 
             roadArea.GetComponent<BoxCollider2D>().enabled = false;
             roadArea.GetComponent<SpriteRenderer>().enabled = false;
-
-            isDonePlace = true;
+            
             isPlaced = true;
         }
     }
@@ -96,10 +101,13 @@ public class Wormhole : MonoBehaviour
                 isOnArea = true;
             }
 
-            if (isDonePlace && coll.gameObject.TryGetComponent<Unit>(out Unit unit))
+            if (coll.gameObject.TryGetComponent<Unit>(out Unit unit) && isPlaced)
             {
-                Debug.Log("SecondHole과 충돌!" + secondHole.transform.position + "으로 이동");
-                unit.gameObject.transform.position = secondHole.transform.position;
+                if (secondHole == null)
+                    return;
+
+                if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Team)
+                    unit.gameObject.transform.position = secondHole.transform.position;
             }
         }
         else if (holeType == HoleType.Second)
@@ -108,17 +116,27 @@ public class Wormhole : MonoBehaviour
             {
                 isCanPlace = false;
             }
-
-            if (coll.gameObject.CompareTag("RoadArea"))
+            else if (coll.gameObject.CompareTag("RoadArea"))
             {
                 isOnArea = true;
             }
 
-            if (isDonePlace && coll.gameObject.TryGetComponent<Unit>(out Unit unit))
+            if (coll.gameObject.TryGetComponent<Unit>(out Unit unit) && isPlaced)
             {
-                Debug.Log("FirstHole과 충돌!" + firstHole.transform.position + "으로 이동");
-                unit.gameObject.transform.position = firstHole.transform.position;
+                if (secondHole == null)
+                    return;
+
+                if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Enemy)
+                    unit.gameObject.transform.position = firstHole.transform.position;
             }
+        }
+
+        if (coll.TryGetComponent<Hit>(out Hit hit))
+        {
+            if (secondHole == null)
+                return;
+
+            DecreaseHitCount();
         }
     }
 
@@ -143,5 +161,30 @@ public class Wormhole : MonoBehaviour
                 isOnArea = false;
             }
         }        
+    }
+
+    public HoleType GetHoleType()
+    {
+        return holeType;
+    }
+
+    public void SetHoleType(Wormhole hole, HoleType type)
+    {
+        hole.holeType = type;
+    }
+
+    private void DecreaseHitCount()
+    {
+        hitCount--;
+
+        if (hitCount <= 0)
+        {
+            if (holeType == HoleType.First)
+                Destroy(secondHole.gameObject);
+            else if (holeType == HoleType.Second)
+                Destroy(firstHole.gameObject);
+
+            Destroy(this.gameObject);
+        }
     }
 }

@@ -54,10 +54,19 @@ public class Wormhole : MonoBehaviour
             }
 
             firstHole = this;
+            noRoadArea = Instantiate(noRoadPrefab, new Vector3(transform.position.x, roadArea.transform.position.y, transform.position.z), Quaternion.identity, transform.parent);
+
             GameObject obj = Instantiate(secondHolePrefab, transform.parent);
             secondHole = obj.GetComponent<Wormhole>();
 
-            noRoadArea = Instantiate(noRoadPrefab, new Vector3(transform.position.x, roadArea.transform.position.y, transform.position.z), Quaternion.identity, transform.parent);
+            if (secondHole != null)
+            {
+                secondHole.SetHoleType(HoleType.Second);
+
+                SetPair(this, secondHole);
+                secondHole.SetPair(this, secondHole);
+                secondHole.SetNoRoadArea(noRoadArea);
+            }
 
             isPlaced = true;
         }
@@ -78,11 +87,9 @@ public class Wormhole : MonoBehaviour
                 return;
             }
 
-            if (secondHole == null)
-            {
-                SetHoleType(this, HoleType.Second);
-            }
+            CompareXPos();
 
+            noRoadArea = firstHole.GetNoRoadArea();
             Destroy(noRoadArea);
 
             roadArea.GetComponent<BoxCollider2D>().enabled = false;
@@ -96,46 +103,43 @@ public class Wormhole : MonoBehaviour
     {
         if (holeType == HoleType.First)
         {
-            if (coll.gameObject.CompareTag("RoadArea"))
+            if (coll.CompareTag("RoadArea"))
             {
                 isOnArea = true;
             }
 
-            if (coll.gameObject.TryGetComponent<Unit>(out Unit unit) && isPlaced)
+            if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
             {
                 if (secondHole == null)
                     return;
 
                 if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Team)
-                    unit.gameObject.transform.position = secondHole.transform.position;
+                    unit.gameObject.transform.position = new Vector3(secondHole.transform.position.x + 0.5f, -1.5f, transform.position.z);
             }
         }
         else if (holeType == HoleType.Second)
         {
-            if (coll.gameObject.CompareTag("NoRoadArea"))
+            if (coll.CompareTag("NoRoadArea"))
             {
                 isCanPlace = false;
             }
-            else if (coll.gameObject.CompareTag("RoadArea"))
+            else if (coll.CompareTag("RoadArea"))
             {
                 isOnArea = true;
             }
 
-            if (coll.gameObject.TryGetComponent<Unit>(out Unit unit) && isPlaced)
+            if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
             {
-                if (secondHole == null)
+                if (firstHole == null)
                     return;
 
                 if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Enemy)
-                    unit.gameObject.transform.position = firstHole.transform.position;
+                    unit.gameObject.transform.position = new Vector3(firstHole.transform.position.x - 0.5f, unit.gameObject.transform.position.y, transform.position.z);
             }
         }
 
         if (coll.TryGetComponent<Hit>(out Hit hit))
         {
-            if (secondHole == null)
-                return;
-
             DecreaseHitCount();
         }
     }
@@ -163,28 +167,86 @@ public class Wormhole : MonoBehaviour
         }        
     }
 
+    public GameObject GetNoRoadArea()
+    {
+        return noRoadArea;
+    }
+
     public HoleType GetHoleType()
     {
         return holeType;
     }
 
-    public void SetHoleType(Wormhole hole, HoleType type)
+    public void SetHoleType(HoleType type)
     {
-        hole.holeType = type;
+        holeType = type;
     }
 
+    public void SetNoRoadArea(GameObject obj)
+    {
+        noRoadArea = obj;
+    }
+
+    public void SetPair(Wormhole first, Wormhole second)
+    {
+        firstHole = first;
+        secondHole = second;
+    }
+
+    private void CompareXPos()
+    {
+        if (firstHole == null || secondHole == null)
+            return;
+
+        Wormhole left;
+        Wormhole right;
+
+        if (firstHole.transform.position.x <= secondHole.transform.position.x)
+        {
+            left = firstHole;
+            right = secondHole;
+        }
+        else
+        {
+            left = secondHole;
+            right = firstHole;
+        }
+
+        left.SetHoleType(HoleType.First);
+        right.SetHoleType(HoleType.Second);
+
+        left.SetPair(left, right);
+        right.SetPair(left, right);
+    }
+    
     private void DecreaseHitCount()
     {
+        if (firstHole == null || secondHole == null)
+            return;
+
+        if (this != firstHole)
+        {
+            firstHole.DecreaseHitCount();
+            return;
+        }
+
         hitCount--;
+        Debug.Log(hitCount + " / 5");
 
         if (hitCount <= 0)
         {
             if (holeType == HoleType.First)
-                Destroy(secondHole.gameObject);
+            {
+                if (secondHole != null)
+                    Destroy(secondHole.gameObject);
+            }
             else if (holeType == HoleType.Second)
-                Destroy(firstHole.gameObject);
+            {
+                if (firstHole != null)
+                    Destroy(firstHole.gameObject);
+            }
 
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
     }
 }

@@ -28,7 +28,7 @@ public class CardManager : MonoBehaviour
     [SerializeField] private GameObject[] roadCards;
     [SerializeField] private GameObject[] castleCards;
 
-    //[SerializeField] private GameObject walkway;
+    [SerializeField] private GameObject walkway;
     [SerializeField] private GameObject firstWormhole;
 
 
@@ -342,7 +342,15 @@ public class CardManager : MonoBehaviour
 
     public void Walkway()
     {
+        StartCoroutine(WalkwayStay());
+    }
 
+    private IEnumerator WalkwayStay()
+    {
+        GameObject walkwayObj = Instantiate(walkway, roadPanel);
+        yield return new WaitForSeconds(10f);
+
+        Destroy(walkwayObj);
     }
 
     public void Wormhole()

@@ -4,15 +4,88 @@ using UnityEngine;
 
 public class Walkway : MonoBehaviour
 {
-    // Start is called before the first frame update
+    private GameObject roadArea;
+    private Animator anim;
+
+    private float forceMoveAmount = 0.25f;
+
+    private bool isPlaced;
+    private bool isOnArea;
+
     void Start()
     {
-        
+        anim = GetComponent<Animator>();
+        anim.SetBool("isUnitOn", false);
+
+        roadArea = gameObject.transform.parent.gameObject;
+        roadArea.GetComponent<BoxCollider2D>().enabled = true;
+        roadArea.GetComponent<SpriteRenderer>().enabled = true;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (isPlaced)
+            return;
+
+        Vector3 camPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        camPos.y = roadArea.transform.position.y;
+        camPos.z = 0;
+        gameObject.transform.position = camPos;
+
+        if (!Input.GetMouseButtonDown(0))
+            return;
+
+        if (!isOnArea)
+            return;
+
+        roadArea.GetComponent<BoxCollider2D>().enabled = false;
+        roadArea.GetComponent<SpriteRenderer>().enabled = false;
+
+        isPlaced = true;
+    }
+
+    void OnTriggerEnter2D(Collider2D coll)
+    {
+        if (coll.CompareTag("RoadArea"))
+        {
+            isOnArea = true;
+        }
+
+        if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
+        {
+            if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Team)
+            {
+                unit.SetMoveSpeed(1.5f);
+            }
+            else if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Enemy)
+            {
+                unit.SetMoveSpeed(0.66f);
+            }
+
+            anim.SetBool("isUnitOn", true);
+        }
+    }
+
+    void OnTriggerStay2D(Collider2D coll)
+    {
+        if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
+        {
+            unit.transform.Translate(forceMoveAmount * Time.deltaTime, 0, 0);
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D coll)
+    {
+        if (coll.CompareTag("RoadArea"))
+        {
+            isOnArea = false;
+        }
+
+        if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
+        {
+            unit.OgMoveSpeed();
+
+            anim.SetBool("isUnitOn", false);
+        }
     }
 }

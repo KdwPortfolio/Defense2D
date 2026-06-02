@@ -8,18 +8,19 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
 
     [SerializeField] private TextMeshProUGUI goldText;
+    [SerializeField] private GameObject taxDebuff;
+    [SerializeField] private TextMeshProUGUI warnTxt;
+    private Queue<TextMeshProUGUI> warnTxts;
+
+    [SerializeField] private GameObject stageClearScreen;
+    [SerializeField] private GameObject gameOverScreen;
+
+    [SerializeField] private RectTransform rectWarnSlot;
+
     private int currentGold;
-    private const float goldIncreaseRate = 0.5f;
+    private float goldIncreaseRate = 0.5f;
     private int goldAddAmount = 1;
     private float goldTimer = 0;
-
-    [SerializeField] GameObject stageClearScreen;
-    [SerializeField] GameObject gameOverScreen;
-
-    [SerializeField] RectTransform rectWarnSlot;
-    [SerializeField] TextMeshProUGUI warnTxt;
-
-    private Queue<TextMeshProUGUI> warnTxts;
 
     void Awake()
     {
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
 
         gameOverScreen.SetActive(false);
         stageClearScreen.SetActive(false);
+        SetActiveDebuffText(false);
 
         currentGold = 10;
         goldText.text = currentGold.ToString() + "G";
@@ -67,10 +69,20 @@ public class GameManager : MonoBehaviour
         return currentGold;
     }
 
+    public float GetGoldIncreaseRate()
+    {
+        return goldIncreaseRate;
+    }
+
     public void SetGold(int value)
     {
         currentGold += value;
         goldText.text = currentGold.ToString() + "G";
+    }
+
+    public void SetGoldIncreaseRate(float value)
+    {
+        goldIncreaseRate += value;
     }
 
     public void GameOver()
@@ -87,6 +99,11 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
 
         stageClearScreen.SetActive(true);
+    }
+
+    public void SetActiveDebuffText(bool tf)
+    {
+        taxDebuff.SetActive(tf);
     }
 
     public void WarnTxtAdd(string text)

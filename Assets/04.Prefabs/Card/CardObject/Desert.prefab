@@ -65,12 +65,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "10\uCD08\uAC04 \uB9F5\uC774 \uC0AC\uB9C9 \uC0C1\uD0DC\uAC00 \uB41C\uB2E4.\n\uC0AC\uB9C9
-    \uC0C1\uD0DC\uC5D0\uC11C\uB294 \uBAA8\uB4E0 \uC720\uB2DB\uC758 \uC774\uB3D9\uC18D\uB3C4\uAC00\n1\uCD08\uB9C8\uB2E4
-    \uC11C\uC11C\uD788 \uAC10\uC18C\uD55C\uB2E4."
+  m_text: "\uB9F5\uC744 10\uCD08\uAC04 \uC0AC\uB9C9\uD654\uD55C\uB2E4.\n\uC0AC\uB9C9\uD654
+    \uC0C1\uD0DC\uC5D0\uC11C\uB294 \uBAA8\uB4E0 \uC720\uB2DB\uC758 \n\uC774\uB3D9\uC18D\uB3C4\uAC00
+    \uB9E4\uCD08 \uC11C\uC11C\uD788 \uAC10\uC18C\uD55C\uB2E4.\n\uC0AC\uB9C9\uD654
+    \uC0C1\uD0DC\uAC00 \uB05D\uB0A0\uC2DC \uC6D0\uB798\uB300\uB85C \uB3CC\uC544\uC628\uB2E4."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: db0ab9614be17f04282ae1750e41d7dd, type: 2}
-  m_sharedMaterial: {fileID: 6908354090711807478, guid: db0ab9614be17f04282ae1750e41d7dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f216c26a4d60c0b4d92dd149e9e4595e, type: 2}
+  m_sharedMaterial: {fileID: -1672026734672953099, guid: f216c26a4d60c0b4d92dd149e9e4595e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -94,8 +95,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 11
-  m_fontSizeBase: 11
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

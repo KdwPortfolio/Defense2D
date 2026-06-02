@@ -8,6 +8,8 @@ public class CardManager : MonoBehaviour
     public static CardManager instance;
     public UnitGenerator unitGenerator;
 
+    private Animator anim;
+
     [SerializeField] private GameObject cardDrop;
 
     [SerializeField] private SpriteRenderer background;
@@ -30,6 +32,12 @@ public class CardManager : MonoBehaviour
 
     [SerializeField] private GameObject walkway;
     [SerializeField] private GameObject firstWormhole;
+    [SerializeField] private GameObject goldDropEffect;
+    [SerializeField] private Image goldIcon;
+    [SerializeField] private Sprite[] goldIconPrefabs;
+
+    [SerializeField] private GameObject drumMan;
+    [SerializeField] private GameObject wavePrefab;
 
 
     private int[] environmentCount;
@@ -59,6 +67,7 @@ public class CardManager : MonoBehaviour
         environmentCount = new int[3];
         roadCount = new int[maxCardCount];
         castleCount = new int[maxCardCount];
+        goldIcon.sprite = goldIconPrefabs[0];
 
         bgEffects[0].SetActive(false);
         bgEffects[1].SetActive(false);
@@ -191,9 +200,9 @@ public class CardManager : MonoBehaviour
             {
                 Tax();
             }
-            else if (cardName == CardName.Missile)
+            else if (cardName == CardName.Drum)
             {
-                Missile();
+                Drum();
             }
         }
 
@@ -288,7 +297,7 @@ public class CardManager : MonoBehaviour
         for (float time = 0f; time < 8f; time += 2f)
         {
             bgEffects[1].SetActive(true);
-            DamageAll(5);
+            DamageAll(10);
             SetColorAll(Color.red);
 
             yield return new WaitForSeconds(0.5f);
@@ -360,11 +369,41 @@ public class CardManager : MonoBehaviour
 
     public void Tax()
     {
-
+        GameObject obj = Instantiate(goldDropEffect, castles[0].transform);
+        StartCoroutine(TaxAffect());
     }
 
-    public void Missile()
+    private IEnumerator TaxAffect()
     {
+        float goldIncreaseRate = GameManager.instance.GetGoldIncreaseRate();
 
+        GameManager.instance.SetGold(25);
+        GameManager.instance.SetGoldIncreaseRate(goldIncreaseRate);
+        GameManager.instance.SetActiveDebuffText(true);
+        goldIcon.sprite = goldIconPrefabs[1];
+
+        yield return new WaitForSeconds(15f);
+        GameManager.instance.SetGoldIncreaseRate(-goldIncreaseRate);
+        GameManager.instance.SetActiveDebuffText(false);
+        goldIcon.sprite = goldIconPrefabs[0];
+    }
+    public void Drum()
+    {
+        StartCoroutine(DrumDelay());
+    }
+
+    private IEnumerator DrumDelay()
+    {
+        GameObject obj = Instantiate(drumMan, castles[0].transform);
+        anim = obj.GetComponent<Animator>();
+
+        for (float t = 0; t < 0.8f; t += 0.1f)
+        {
+            gameObject.transform.Translate(0.1f, 0.1f, 0);
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        GameObject obj2 = Instantiate(wavePrefab, castles[0].transform);
+        anim.SetBool("isReadyDrum", true);
     }
 }

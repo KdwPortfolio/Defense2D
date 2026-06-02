@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 public enum CardName
 {
-    Desert, Volcano, Walkway, Wormhole, Tax, Missile
+    Desert, Volcano, Walkway, Wormhole, Tax, Drum
 }
 
 public enum CardType

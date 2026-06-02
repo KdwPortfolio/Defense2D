@@ -66,12 +66,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "\uBAA8\uB450\uAC00 \uC0AC\uC6A9 \uAC00\uB2A5\uD55C \uC6DC\uD640\uC744
-    \uC124\uCE58\uD55C\uB2E4.\n\uC6DC\uD640\uC744 \uC9C0\uB098\uAC08\uC2DC \uC0C1\uB300\uCABD
-    \uC6DC\uD640\uB85C \uC774\uB3D9\uD55C\uB2E4.\n\uC6DC\uD640\uC740 5\uBC88 \uD53C\uACA9\uC2DC
-    \uC0AD\uC81C\uB41C\uB2E4."
+    \uC124\uCE58\uD55C\uB2E4.\n\uC6DC\uD640\uC744 \uC9C0\uB098\uAC08\uC2DC \uC0C1\uB300
+    \uBC29\uD5A5 \uC6DC\uD640\uB85C \uC774\uB3D9\uD55C\uB2E4.\n\uC6DC\uD640\uC740
+    \uACF5\uACA9\uC5D0 5\uBC88 \uD53C\uACA9\uC2DC \uC0AD\uC81C\uB41C\uB2E4."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: db0ab9614be17f04282ae1750e41d7dd, type: 2}
-  m_sharedMaterial: {fileID: 6908354090711807478, guid: db0ab9614be17f04282ae1750e41d7dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f216c26a4d60c0b4d92dd149e9e4595e, type: 2}
+  m_sharedMaterial: {fileID: -1672026734672953099, guid: f216c26a4d60c0b4d92dd149e9e4595e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -95,8 +95,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 11
-  m_fontSizeBase: 11
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System.Collections;
 
 public enum AttackType
 {
@@ -41,6 +42,7 @@ public class Unit: MonoBehaviour
     private int goldDrop;
 
     private bool isStop;
+    private bool isForceKnocked;
 
     void Awake()
     {
@@ -246,6 +248,11 @@ public class Unit: MonoBehaviour
         return closeTarget;
     }
 
+    public TeamType GetTeamType()
+    {
+        return teamCheck.TeamType;
+    }
+
     public int GetDamage()
     {
         return damage;
@@ -284,6 +291,23 @@ public class Unit: MonoBehaviour
     public void SetColor(Color color)
     {
         spriteRend.color = color;
+    }
+
+    public void ForceKnockBack()
+    {
+        StartCoroutine(ForceKnockBackDelay());
+    }
+
+    public IEnumerator ForceKnockBackDelay()
+    {
+        if (!isForceKnocked)
+        {
+            rb.AddForce(Vector2.right * Time.deltaTime * 1000f, ForceMode2D.Impulse);
+            isForceKnocked = true;
+        }
+
+        yield return new WaitForSeconds(2f);
+        isForceKnocked = false;
     }
 
     void OnEnable()

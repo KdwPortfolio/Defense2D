@@ -399,7 +399,7 @@ public class CardManager : MonoBehaviour
 
         for (float t = 0; t < 0.8f; t += 0.1f)
         {
-            gameObject.transform.Translate(0.1f, 0.1f, 0);
+            obj.transform.Translate(0.12f, 0.12f, 0);
             yield return new WaitForSeconds(0.1f);
         }
 

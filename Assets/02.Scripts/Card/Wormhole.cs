@@ -113,7 +113,7 @@ public class Wormhole : MonoBehaviour
                 if (secondHole == null)
                     return;
 
-                if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Team)
+                if (unit.GetTeamType() == TeamType.Team)
                     unit.gameObject.transform.position = new Vector3(secondHole.transform.position.x + 0.5f, -1.5f, transform.position.z);
             }
         }
@@ -133,7 +133,7 @@ public class Wormhole : MonoBehaviour
                 if (firstHole == null)
                     return;
 
-                if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Enemy)
+                if (unit.GetTeamType() == TeamType.Enemy)
                     unit.gameObject.transform.position = new Vector3(firstHole.transform.position.x - 0.5f, unit.gameObject.transform.position.y, transform.position.z);
             }
         }

@@ -1,7 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public enum CardName
 {
@@ -13,24 +13,33 @@ public enum CardType
     None, Environment, Road, Castle
 }
 
-public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
 {
     [SerializeField] private CardName cardName;
     [SerializeField] private CardType cardType;
+    [SerializeField] private Slider sliderPrefab;
 
+    BoxCollider2D boxColl;
+    Transform ogParent;
+    Slider pressSlider;
     RectTransform rect;
     Canvas canvas;
-
     Vector2 ogPos;
-    bool isDrag;
-    bool isUsed;
+
+    private bool isDrag;
+    private bool isUsed;
+
+    private bool isPressed;
+    private bool isWatching;
 
     void Start()
     {
         rect = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
+        boxColl = GetComponent<BoxCollider2D>();
 
         ogPos = rect.anchoredPosition;
+        ogParent = transform.parent;
     }
 
     public CardName GetCardName()
@@ -45,13 +54,22 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (isWatching)
+            return;
+
         isDrag = true;
+        boxColl.enabled = true;
     }
 
     public void OnDrag(PointerEventData eventData)
     {
         if (!isDrag)
             return;
+
+        isWatching = false;
+        StopCoroutine(PressDurationCheck());
+        if (pressSlider != null)
+            Destroy(pressSlider.gameObject);
 
         rect.anchoredPosition += eventData.delta / canvas.scaleFactor;
         CardManager.instance.SetActiveCardDrop(true);
@@ -71,10 +89,88 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
         }
     }
 
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (!isWatching)
+        {
+            isPressed = true;
+            pressSlider = Instantiate(sliderPrefab, transform.parent);
+
+            StartCoroutine(PressDurationCheck());
+        }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        isWatching = false;
+    }
+
+    private IEnumerator PressDurationCheck()
+    {
+        if (isPressed)
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                yield return new WaitForSeconds(0.2f);
+                pressSlider.value += 0.2f;
+
+                if (i >= 9)
+                {
+                    boxColl.enabled = false;
+                    StartCoroutine(ScaleAtMiddle());
+                    isWatching = true;
+
+                }
+            }
+        }
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        isPressed = false;
+
+        if (pressSlider != null)
+            Destroy(pressSlider.gameObject);
+
+        StopCoroutine(PressDurationCheck());
+    }
+
+    public IEnumerator ScaleAtMiddle()
+    {
+        transform.SetParent(ogParent.parent);
+
+        if (pressSlider != null)
+            Destroy(pressSlider.gameObject);
+
+        rect.anchoredPosition = new Vector2(0, 0);
+        rect.localScale = new Vector2(2f, 2f);
+
+        for (int j = 0; j < 10; j++)
+        {
+            yield return new WaitForSeconds(0.5f);
+
+            if (j >= 9)
+            {
+                ResetPos();
+                StopCoroutine(PressDurationCheck());
+            }
+
+            if (isWatching)
+                continue;
+            else
+                ResetPos();
+        }
+    }
+
     public void ResetPos()
     {
+        if (pressSlider != null)
+            Destroy(pressSlider.gameObject);
+
+        transform.SetParent(ogParent);
+
         rect.anchoredPosition = ogPos;
-        rect.localScale = new Vector2(1f, 1f);
+        rect.localScale = Vector2.one;
     }
 
     public void SetIsUsed(bool tf)

@@ -53,11 +53,11 @@ public class Walkway : MonoBehaviour
 
         if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
         {
-            if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Team)
+            if (unit.GetTeamType() == TeamType.Team)
             {
                 unit.SetMoveSpeed(1.5f);
             }
-            else if (unit.GetComponent<TeamCheck>().TeamType == TeamType.Enemy)
+            else if (unit.GetTeamType() == TeamType.Enemy)
             {
                 unit.SetMoveSpeed(0.66f);
             }

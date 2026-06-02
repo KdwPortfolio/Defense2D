@@ -225,10 +225,10 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 7
   m_TargetDisplay: 0
---- !u!224 &129210835 stripped
+--- !u!224 &102599428 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1776131894125722003, guid: 40bb983b879d6b74ba53e48fce9099c9, type: 3}
-  m_PrefabInstance: {fileID: 7079391422406797132}
+  m_PrefabInstance: {fileID: 2069591831}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &185896716
 GameObject:
@@ -3210,7 +3210,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 129210835}
+  - {fileID: 102599428}
   m_Father: {fileID: 883575014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -5143,7 +5143,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: Stage Clear
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: db0ab9614be17f04282ae1750e41d7dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f216c26a4d60c0b4d92dd149e9e4595e, type: 2}
   m_sharedMaterial: {fileID: -4805288447069118817, guid: 0ffc113ca97fc4c4987f945c8a3e4834, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -5411,7 +5411,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: Game Over
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: db0ab9614be17f04282ae1750e41d7dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f216c26a4d60c0b4d92dd149e9e4595e, type: 2}
   m_sharedMaterial: {fileID: -4805288447069118817, guid: 0ffc113ca97fc4c4987f945c8a3e4834, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -5735,94 +5735,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2055105037}
   m_CullTransparentMesh: 1
---- !u!1 &2074791870
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2074791872}
-  - component: {fileID: 2074791871}
-  m_Layer: 0
-  m_Name: CardManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2074791871
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2074791870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5f926bc04bfcbe47bb49985643ee930, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  unitGenerator: {fileID: 678466954}
-  cardDrop: {fileID: 706063191}
-  background: {fileID: 479678216}
-  road: {fileID: 587700327}
-  backgrounds:
-  - {fileID: 21300000, guid: ad149790f87b514478292d557e2b74b8, type: 3}
-  - {fileID: 21300000, guid: 3b2d75793c4acd34d8e467ecf6d77ad1, type: 3}
-  - {fileID: 21300000, guid: 61923a26db1ead04084fa3286ec05904, type: 3}
-  roads:
-  - {fileID: 21300000, guid: 62726584e167c7f409351df835254cea, type: 3}
-  - {fileID: 21300000, guid: dba2064c967f59a4a83e9a7933d81876, type: 3}
-  - {fileID: 21300000, guid: 8aac2801967c95246be8adbb05c1fd56, type: 3}
-  enviornmentPanel: {fileID: 707912469}
-  roadPanel: {fileID: 229468291}
-  castlePanel: {fileID: 913509882}
-  bgEffects:
-  - {fileID: 1087086701}
-  - {fileID: 1720518571}
-  castles:
-  - {fileID: 1535157378}
-  - {fileID: 673889854}
-  typeIcons:
-  - {fileID: 1850181016338221933, guid: ef9fc46e63c66a54cb9f42c671ca8a9c, type: 3}
-  - {fileID: 8480901395019673780, guid: 0d2e22a72eb60304d9c53cb60b6c37f0, type: 3}
-  - {fileID: 5713890758733229360, guid: 35630ba6a5428be408758ccebbc9ccff, type: 3}
-  enviornmentCards:
-  - {fileID: 5988317299237609822, guid: bcbf4b9110d042843abad5beb6418985, type: 3}
-  - {fileID: 4632274267919536845, guid: bd89e350ea3a6ec4d92533837e4379cf, type: 3}
-  roadCards:
-  - {fileID: 2156111809998988711, guid: e2daec8635e9e804da8d692bce6702f4, type: 3}
-  - {fileID: 4717082138589480348, guid: 56d86895605b8b84b981842674ba902c, type: 3}
-  castleCards:
-  - {fileID: 133254752040940082, guid: 52ac0144db6e6b9488c395a84fdc6368, type: 3}
-  - {fileID: 6217144098279859698, guid: a501b11f445277242af98d93098d59bc, type: 3}
-  walkway: {fileID: 3341290659452227503, guid: 3d9519080edc986408239335059a433a, type: 3}
-  firstWormhole: {fileID: 3911637928285162050, guid: 1031a44e3b9c40640a00956535d89240, type: 3}
-  goldDropEffect: {fileID: 8162489830449047653, guid: f0d67a6ca7142444493fa483398cc929, type: 3}
-  goldIcon: {fileID: 296068392}
-  goldIconPrefabs:
-  - {fileID: 21300000, guid: 44dbc638728a2ad43b934eff67281dd6, type: 3}
-  - {fileID: 21300000, guid: 415b5319b3edf8b448d7cf913e873f8c, type: 3}
-  drumMan: {fileID: 3175068599583916515, guid: 8da2e766e1a5eb64e801aa56522654a9, type: 3}
-  wavePrefab: {fileID: 6723005022952038127, guid: 686d491444cc7de41b60b01c2c43334a, type: 3}
---- !u!4 &2074791872
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2074791870}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1388508526}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &7079391422406797132
+--- !u!1001 &2069591831
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -5919,6 +5832,93 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40bb983b879d6b74ba53e48fce9099c9, type: 3}
+--- !u!1 &2074791870
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2074791872}
+  - component: {fileID: 2074791871}
+  m_Layer: 0
+  m_Name: CardManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2074791871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074791870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5f926bc04bfcbe47bb49985643ee930, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unitGenerator: {fileID: 678466954}
+  cardDrop: {fileID: 706063191}
+  background: {fileID: 479678216}
+  road: {fileID: 587700327}
+  backgrounds:
+  - {fileID: 21300000, guid: ad149790f87b514478292d557e2b74b8, type: 3}
+  - {fileID: 21300000, guid: 3b2d75793c4acd34d8e467ecf6d77ad1, type: 3}
+  - {fileID: 21300000, guid: 61923a26db1ead04084fa3286ec05904, type: 3}
+  roads:
+  - {fileID: 21300000, guid: 62726584e167c7f409351df835254cea, type: 3}
+  - {fileID: 21300000, guid: dba2064c967f59a4a83e9a7933d81876, type: 3}
+  - {fileID: 21300000, guid: 8aac2801967c95246be8adbb05c1fd56, type: 3}
+  enviornmentPanel: {fileID: 707912469}
+  roadPanel: {fileID: 229468291}
+  castlePanel: {fileID: 913509882}
+  bgEffects:
+  - {fileID: 1087086701}
+  - {fileID: 1720518571}
+  castles:
+  - {fileID: 1535157378}
+  - {fileID: 673889854}
+  typeIcons:
+  - {fileID: 1850181016338221933, guid: ef9fc46e63c66a54cb9f42c671ca8a9c, type: 3}
+  - {fileID: 8480901395019673780, guid: 0d2e22a72eb60304d9c53cb60b6c37f0, type: 3}
+  - {fileID: 5713890758733229360, guid: 35630ba6a5428be408758ccebbc9ccff, type: 3}
+  enviornmentCards:
+  - {fileID: 5988317299237609822, guid: bcbf4b9110d042843abad5beb6418985, type: 3}
+  - {fileID: 4632274267919536845, guid: bd89e350ea3a6ec4d92533837e4379cf, type: 3}
+  roadCards:
+  - {fileID: 2156111809998988711, guid: e2daec8635e9e804da8d692bce6702f4, type: 3}
+  - {fileID: 4717082138589480348, guid: 56d86895605b8b84b981842674ba902c, type: 3}
+  castleCards:
+  - {fileID: 133254752040940082, guid: 52ac0144db6e6b9488c395a84fdc6368, type: 3}
+  - {fileID: 6217144098279859698, guid: a501b11f445277242af98d93098d59bc, type: 3}
+  walkway: {fileID: 3341290659452227503, guid: 3d9519080edc986408239335059a433a, type: 3}
+  firstWormhole: {fileID: 3911637928285162050, guid: 1031a44e3b9c40640a00956535d89240, type: 3}
+  goldDropEffect: {fileID: 8162489830449047653, guid: f0d67a6ca7142444493fa483398cc929, type: 3}
+  goldIcon: {fileID: 296068392}
+  goldIconPrefabs:
+  - {fileID: 21300000, guid: 44dbc638728a2ad43b934eff67281dd6, type: 3}
+  - {fileID: 21300000, guid: 415b5319b3edf8b448d7cf913e873f8c, type: 3}
+  drumMan: {fileID: 3175068599583916515, guid: 8da2e766e1a5eb64e801aa56522654a9, type: 3}
+  wavePrefab: {fileID: 6723005022952038127, guid: 686d491444cc7de41b60b01c2c43334a, type: 3}
+--- !u!4 &2074791872
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074791870}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1388508526}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

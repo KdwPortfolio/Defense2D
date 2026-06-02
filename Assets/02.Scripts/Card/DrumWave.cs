@@ -4,15 +4,14 @@ using UnityEngine;
 
 public class DrumWave : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    void OnTriggerEnter2D(Collider2D coll)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (coll.gameObject.TryGetComponent<Unit>(out Unit unit))
+        {
+            if (unit.GetTeamType() == TeamType.Enemy)
+            {
+                unit.ForceKnockBack();
+            }
+        }
     }
 }

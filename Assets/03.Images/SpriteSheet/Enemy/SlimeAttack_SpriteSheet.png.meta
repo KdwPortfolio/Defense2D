@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -95,7 +95,133 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: SlimeAttack_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 120
+        width: 193.83333
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f26401d6aa580d54daa19f7cc983e82e
+      internalID: 25972004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeAttack_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 120
+        width: 148
+        height: 294
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a804d69624d825499a5d2a21dde1f16
+      internalID: 379548273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeAttack_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 120
+        width: 299
+        height: 278
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59c2ed33e402a874ca3a1eb09e76694f
+      internalID: 970176410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeAttack_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 120
+        width: 368
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 203fc315fe214fa478ae9332eb5ba54a
+      internalID: 1693277760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeAttack_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 119
+        width: 285
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c6b751af88c30e4997c7d66af0c6e6f
+      internalID: 1323678376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeAttack_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 119
+        width: 258
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d831f0feb32efad4fa058a9a12a3ffab
+      internalID: 149683360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +232,13 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SlimeAttack_SpriteSheet_0: 25972004
+      SlimeAttack_SpriteSheet_1: 379548273
+      SlimeAttack_SpriteSheet_2: 970176410
+      SlimeAttack_SpriteSheet_3: 1693277760
+      SlimeAttack_SpriteSheet_4: 1323678376
+      SlimeAttack_SpriteSheet_5: 149683360
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

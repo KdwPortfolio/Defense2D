@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -95,7 +95,469 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 906
+        width: 228
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a6f03489371a71448448d58b501bf5e
+      internalID: -1775408100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 906
+        width: 211
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d42defe59c1fd0045ae75938519cd6a4
+      internalID: 83002708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 906
+        width: 216
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d83e21966046561478f8c49d20e6f6d0
+      internalID: -47293802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 906
+        width: 202
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e63f68dc440e5a4468737f12c77763b4
+      internalID: 843772480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 906
+        width: 219
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 940e1ec863a6b3844bde74ed8801b56e
+      internalID: -1899224065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 722
+        width: 222
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fd43abe665567a4f9f0af6c49057438
+      internalID: 74290389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_6
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 722
+        width: 213
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e57ba695ca5ab004783323dc9940d320
+      internalID: -1109576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_7
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 722
+        width: 202
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fe8a42764db93c4caa5296b7f65dd12
+      internalID: 630674709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 722
+        width: 204
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 959dfc6ee9d335947a0f6d4cc94769c5
+      internalID: 1826420228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 722
+        width: 211
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd410482b5e63f04e97abe702daf8ef3
+      internalID: -1356179924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_10
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 555
+        width: 205
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7d41bdb036382f4abc178e3c3b73885
+      internalID: -1218708670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 558
+        width: 235
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 308830fcbb72c02498c97b11cad0a584
+      internalID: 1230085261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 554
+        width: 248
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8de64e5f9a8332e4f956d4e76bf6e779
+      internalID: 1847996588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 555
+        width: 307
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38681265e8b55f4489db5b0f65bbecf9
+      internalID: -1744852737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_14
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 553
+        width: 209
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e4a5e558718914faf8a7fd5aba5d4b
+      internalID: 1518341314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 553
+        width: 192
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b70fe2d8bf854ab44a63da8a50ac79af
+      internalID: 609015189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_16-3
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 220
+        width: 151
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74e2cd7a7cb673244ac69ca9e22d30d4
+      internalID: -1548663610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 205
+        width: 199
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdfb91af9cc29044abf4dd9009cdf676
+      internalID: 768046340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 207
+        width: 254
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 185a224b0b6b253408ea6a8648f52148
+      internalID: 892261569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 209
+        width: 188
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9f53b190d15697458dab1f6cd9321d4
+      internalID: 933601219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_16-1
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 376
+        width: 154
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4318cf1cbda0a4747ab56ef86f5de5c3
+      internalID: -11507459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnight_SpriteSheet_16-2
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 379
+        width: 148
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac2a847004c6d704bbe1b1d888cbacdc
+      internalID: 2049563941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +568,62 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      DarkKnight_SpriteSheet_0: -1775408100
+      DarkKnight_SpriteSheet_1: 83002708
+      DarkKnight_SpriteSheet_10: -1218708670
+      DarkKnight_SpriteSheet_11: 1230085261
+      DarkKnight_SpriteSheet_12: 1847996588
+      DarkKnight_SpriteSheet_13: -1744852737
+      DarkKnight_SpriteSheet_14: 1518341314
+      DarkKnight_SpriteSheet_15: 609015189
+      DarkKnight_SpriteSheet_16-1: -11507459
+      DarkKnight_SpriteSheet_16-2: 2049563941
+      DarkKnight_SpriteSheet_16-3: -1548663610
+      DarkKnight_SpriteSheet_17: 933601219
+      DarkKnight_SpriteSheet_18: 768046340
+      DarkKnight_SpriteSheet_19: 892261569
+      DarkKnight_SpriteSheet_2: -47293802
+      DarkKnight_SpriteSheet_22: 1753755555
+      DarkKnight_SpriteSheet_23: 1402029319
+      DarkKnight_SpriteSheet_24: 394096005
+      DarkKnight_SpriteSheet_25: 819220818
+      DarkKnight_SpriteSheet_26: -1880164278
+      DarkKnight_SpriteSheet_27: -531045683
+      DarkKnight_SpriteSheet_28: -853447262
+      DarkKnight_SpriteSheet_29: 372284913
+      DarkKnight_SpriteSheet_3: 843772480
+      DarkKnight_SpriteSheet_30: -144370348
+      DarkKnight_SpriteSheet_31: 550124071
+      DarkKnight_SpriteSheet_32: 2114413115
+      DarkKnight_SpriteSheet_33: 1829436352
+      DarkKnight_SpriteSheet_34: -1424584858
+      DarkKnight_SpriteSheet_35: 1768749925
+      DarkKnight_SpriteSheet_36: 946887201
+      DarkKnight_SpriteSheet_37: -1249267999
+      DarkKnight_SpriteSheet_38: -1031500785
+      DarkKnight_SpriteSheet_39: -777407721
+      DarkKnight_SpriteSheet_4: -1899224065
+      DarkKnight_SpriteSheet_40: 1395796444
+      DarkKnight_SpriteSheet_41: 657481277
+      DarkKnight_SpriteSheet_42: -210671118
+      DarkKnight_SpriteSheet_44: 512864970
+      DarkKnight_SpriteSheet_49: -532852780
+      DarkKnight_SpriteSheet_5: 74290389
+      DarkKnight_SpriteSheet_50: 1192290816
+      DarkKnight_SpriteSheet_51: 266070376
+      DarkKnight_SpriteSheet_52: -1154943818
+      DarkKnight_SpriteSheet_53: 1269484560
+      DarkKnight_SpriteSheet_54: -1765935031
+      DarkKnight_SpriteSheet_55: -1384350481
+      DarkKnight_SpriteSheet_56: 444155301
+      DarkKnight_SpriteSheet_57: 92764352
+      DarkKnight_SpriteSheet_58: -1004383211
+      DarkKnight_SpriteSheet_59: 354577837
+      DarkKnight_SpriteSheet_6: -1109576
+      DarkKnight_SpriteSheet_7: 630674709
+      DarkKnight_SpriteSheet_8: 1826420228
+      DarkKnight_SpriteSheet_9: -1356179924
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

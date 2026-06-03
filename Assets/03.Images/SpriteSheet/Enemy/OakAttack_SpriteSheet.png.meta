@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -95,7 +95,133 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: OakAttack_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 227
+        width: 312
+        height: 272
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48985c9bb0aad24b82257207b799dd4
+      internalID: 1749936333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OakAttack_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 241
+        width: 266
+        height: 222
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eac9c2eea1f76a84e80ea8f8b2c5c2b9
+      internalID: 1253014401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OakAttack_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 231
+        width: 238
+        height: 205
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d53cab70524b2d74abb14414ba63936a
+      internalID: -768313739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OakAttack_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 252
+        width: 186
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba41f7d23f872d643929eba80ac554cf
+      internalID: -1747373933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OakAttack_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 218
+        width: 275
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f56658b576ab5745a1a54729fc68e9f
+      internalID: -1106001500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OakAttack_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 219
+        width: 267
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2253546d67d18de44a14d1c9b50e226f
+      internalID: -1674579517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +232,24 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      OakAttack_SpriteSheet_0: -1747373933
+      OakAttack_SpriteSheet_1: 1253014401
+      OakAttack_SpriteSheet_10: -1283405535
+      OakAttack_SpriteSheet_11: 1786598425
+      OakAttack_SpriteSheet_12: -1446764650
+      OakAttack_SpriteSheet_13: 1200013863
+      OakAttack_SpriteSheet_14: -2001709250
+      OakAttack_SpriteSheet_15: 133555348
+      OakAttack_SpriteSheet_16: -807605479
+      OakAttack_SpriteSheet_17: 2055681451
+      OakAttack_SpriteSheet_18: -736560472
+      OakAttack_SpriteSheet_2: -768313739
+      OakAttack_SpriteSheet_3: 1749936333
+      OakAttack_SpriteSheet_4: -1106001500
+      OakAttack_SpriteSheet_5: -1674579517
+      OakAttack_SpriteSheet_6: -225796757
+      OakAttack_SpriteSheet_8: -1110683374
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

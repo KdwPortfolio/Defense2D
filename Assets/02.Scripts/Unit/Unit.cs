@@ -317,12 +317,14 @@ public class Unit: MonoBehaviour
 
     void OnEnable()
     {
-        UnitManager.instance.AddList(this);
+        if (GetTeamType() == TeamType.Team)
+            UnitManager.instance.AddList(this);
     }
 
     void OnDisable()
     {
-        UnitManager.instance.RemoveList(this);
+        if (GetTeamType() == TeamType.Team)
+            UnitManager.instance.RemoveList(this);
     }
 
     void OnMouseDown()

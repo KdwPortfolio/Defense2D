@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -95,7 +95,133 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: DarkKnightAttack__SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 263
+        width: 247
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d93cc65ecf8590498838db75c653ef5
+      internalID: -1112837818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnightAttack__SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 263
+        width: 267
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66b6ba4a74746b84ca8d07b738b8815c
+      internalID: -464171994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnightAttack__SpriteSheet_
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 255
+        width: 282
+        height: 166
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58325c669a094ab44b81f14476816f26
+      internalID: 2115217451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnightAttack__SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 254
+        width: 317
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f09035a76f977984ea6d4b0defd3ac8f
+      internalID: -1759658259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnightAttack__SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 257
+        width: 276
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94cb5284c236d944aad47b1ed8725d20
+      internalID: -99270994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DarkKnightAttack__SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 1784
+        y: 255
+        width: 145
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4c30d8bce8ece84ba9d70e96b63fe12
+      internalID: -384624950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +232,27 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      DarkKnightAttack__SpriteSheet_: 2115217451
+      DarkKnightAttack__SpriteSheet_0: -1112837818
+      DarkKnightAttack__SpriteSheet_1: -464171994
+      DarkKnightAttack__SpriteSheet_10: 866606367
+      DarkKnightAttack__SpriteSheet_11: -816759529
+      DarkKnightAttack__SpriteSheet_12: 594989988
+      DarkKnightAttack__SpriteSheet_13: 1136396666
+      DarkKnightAttack__SpriteSheet_14: -124334090
+      DarkKnightAttack__SpriteSheet_15: 1619812158
+      DarkKnightAttack__SpriteSheet_16: -810399328
+      DarkKnightAttack__SpriteSheet_17: 1210701332
+      DarkKnightAttack__SpriteSheet_18: 176687945
+      DarkKnightAttack__SpriteSheet_19: 1489514252
+      DarkKnightAttack__SpriteSheet_3: -1759658259
+      DarkKnightAttack__SpriteSheet_4: -99270994
+      DarkKnightAttack__SpriteSheet_5: -384624950
+      DarkKnightAttack__SpriteSheet_6: -28268441
+      DarkKnightAttack__SpriteSheet_7: 2067665837
+      DarkKnightAttack__SpriteSheet_8: -1869260113
+      DarkKnightAttack__SpriteSheet_9: -558680123
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,2 +1,1 @@
-E_Archer, 2
-E_Assassin, 5
+.

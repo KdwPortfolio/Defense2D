@@ -298,6 +298,11 @@ public class Unit: MonoBehaviour
         StartCoroutine(ForceKnockBackDelay());
     }
 
+    public void ForceGetHit()
+    {
+        anim.SetBool("isGetHit", true);
+    }
+
     public IEnumerator ForceKnockBackDelay()
     {
         if (!isForceKnocked)

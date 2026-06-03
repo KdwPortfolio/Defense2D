@@ -11,6 +11,7 @@ public class DrumWave : MonoBehaviour
             if (unit.GetTeamType() == TeamType.Enemy)
             {
                 unit.ForceKnockBack();
+                unit.ForceGetHit();
             }
         }
     }

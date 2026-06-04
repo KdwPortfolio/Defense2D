@@ -253,6 +253,11 @@ public class Unit: MonoBehaviour
         return teamCheck.TeamType;
     }
 
+    public CardType GetCardType()
+    {
+        return cardType;
+    }
+
     public int GetDamage()
     {
         return damage;

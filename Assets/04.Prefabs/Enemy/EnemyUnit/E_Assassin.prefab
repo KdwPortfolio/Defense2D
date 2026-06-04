@@ -105,7 +105,7 @@ MonoBehaviour:
   atkType: 1
   cardType: 0
   teamCheck: {fileID: -6408537472973413925}
-  statSO: {fileID: 11400000, guid: 2600a778685c1f3479ce437105567d54, type: 2}
+  statSO: {fileID: 11400000, guid: 9dd7fc5a1d2671b488ffedffb150c57a, type: 2}
   attackPrefabs:
   - {fileID: 3920194281893835019, guid: e3f3eae39d8dc4449bee85d57cc58dcf, type: 3}
 --- !u!114 &-6408537472973413925

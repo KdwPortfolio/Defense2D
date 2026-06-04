@@ -46,12 +46,12 @@ public class Walkway : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D coll)
     {
-        if (coll.CompareTag("RoadArea"))
+        if (coll.gameObject.CompareTag("RoadArea"))
         {
             isOnArea = true;
         }
 
-        if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
+        if (coll.gameObject.TryGetComponent<Unit>(out Unit unit) && isPlaced)
         {
             if (unit.GetTeamType() == TeamType.Team)
             {
@@ -68,7 +68,7 @@ public class Walkway : MonoBehaviour
 
     void OnTriggerStay2D(Collider2D coll)
     {
-        if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
+        if (coll.gameObject.TryGetComponent<Unit>(out Unit unit) && isPlaced)
         {
             unit.transform.Translate(forceMoveAmount * Time.deltaTime, 0, 0);
         }
@@ -76,12 +76,12 @@ public class Walkway : MonoBehaviour
 
     void OnTriggerExit2D(Collider2D coll)
     {
-        if (coll.CompareTag("RoadArea"))
+        if (coll.gameObject.CompareTag("RoadArea"))
         {
             isOnArea = false;
         }
 
-        if (coll.TryGetComponent<Unit>(out Unit unit) && isPlaced)
+        if (coll.gameObject.TryGetComponent<Unit>(out Unit unit) && isPlaced)
         {
             unit.OgMoveSpeed();
 

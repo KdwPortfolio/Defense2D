@@ -235,6 +235,8 @@ public class Wormhole : MonoBehaviour
 
         if (hitCount <= 0)
         {
+            CardAffect.instance.SetIsCardActive(CardAffect.instance.GetIsRoadCardActive(), false);
+
             if (holeType == HoleType.First)
             {
                 if (secondHole != null)

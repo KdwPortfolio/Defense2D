@@ -16,6 +16,6 @@ MonoBehaviour:
   damage: 9
   range: 0.8
   attackSpeed: 2
-  moveSpeed: 9
+  moveSpeed: 1
   knockBackCount: 0
   goldDrop: 9

@@ -1,1 +1,4 @@
-.
+Goblin, 1
+Oak, 3
+Slime, 2
+Slime, 5

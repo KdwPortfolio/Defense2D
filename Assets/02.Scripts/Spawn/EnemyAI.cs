@@ -1,11 +1,22 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Splines;
+
+public enum UseType
+{
+    None, First, Later, Clash
+}
 
 public class EnemyAI : MonoBehaviour
 {
-    private List<Unit> enemylist;
-    [SerializeField] private UnitGenerator enemyGen;
+    [SerializeField] private CardManager cardManager;
+
+    private UnitCardDrop unitDrop;
+    private UnitCardDrop[] unitDropTransforms;
+
+    private Dictionary<CardType, Unit> enemylist;
+
+    private UseType useType;
 
     private GameObject[] currentCards;
 
@@ -27,9 +38,15 @@ public class EnemyAI : MonoBehaviour
     int middle = 0;
     int min = 0;
 
+    void Start()
+    {
+        useType = UseType.None;
+        enemylist = GetComponent<Dictionary<CardType, Unit>>();
+    }
+
     void Update()
     {
-        
+
     }
 
     private void CheckEnemyUnits()
@@ -42,23 +59,26 @@ public class EnemyAI : MonoBehaviour
             {
                 if (unit.GetCardType() == CardType.Environment)
                 {
+                    enemylist.Add(CardType.Environment, unit);
                     environmentCount++;
                 }
                 else if (unit.GetCardType() == CardType.Road)
                 {
+                    enemylist.Add(CardType.Road, unit);
                     roadCount++;
                 }
                 else if (unit.GetCardType() == CardType.Castle)
                 {
+                    enemylist.Add(CardType.Castle, unit);
                     castleCount++;
                 }
-
-                enemylist.Add(unit);
             }
         }
+
+        CheckTheTypes();
     }
 
-    private void ChooseEnemyCardType()
+    private void CheckTheTypes()
     {
         if (environmentCount >= roadCount && environmentCount >= castleCount)
         {
@@ -79,78 +99,61 @@ public class EnemyAI : MonoBehaviour
             min = Mathf.Min(environmentCount, roadCount);
         }
 
-        int rand = Random.Range(1, enemylist.Count);
+        PickTheWaste();
+    }
 
+    private void FindEmptySlot()
+    {
+        for (int i = 0; i < unitDropTransforms.Length; i++)
+        {
+            if (unitDropTransforms[i].gameObject.transform.childCount == 0 || !unitDropTransforms[i].gameObject.transform.GetChild(0).GetComponent<Card>())
+            {
+                unitDrop = unitDropTransforms[i];
+            }
+        }
+    }
+
+    private void PickTheWaste()
+    {
+        FindEmptySlot();
+
+        int rand = Random.Range(1, enemylist.Count);
         if (rand <= max)
         {
-            if (max == environmentCount)
+            if (enemylist.TryGetValue(CardType.Environment, out Unit unit))
             {
-                int num = Random.Range(0, enviornmentCards.Length);
-                MakeEnemyCard(enviornmentCards[num]);
+                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.1f);
             }
-            else if (max == roadCount)
+            else
             {
-                int num = Random.Range(0, roadCards.Length);
-                MakeEnemyCard(roadCards[num]);
-            }
-            else if (max == castleCount)
-            {
-                int num = Random.Range(0, castleCards.Length);
-                MakeEnemyCard(castleCards[num]);
+                PickTheWaste();
             }
         }
         else if (rand < middle)
         {
-            if (middle == environmentCount)
+            if (enemylist.TryGetValue(CardType.Environment, out Unit unit))
             {
-                int num = Random.Range(0, enviornmentCards.Length);
-                MakeEnemyCard(enviornmentCards[num]);
+                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.1f);
             }
-            else if (middle == roadCount)
+            else
             {
-                int num = Random.Range(0, roadCards.Length);
-                MakeEnemyCard(roadCards[num]);
-            }
-            else if (middle == castleCount)
-            {
-                int num = Random.Range(0, castleCards.Length);
-                MakeEnemyCard(castleCards[num]);
+                PickTheWaste();
             }
         }
         else if (rand < min)
         {
-            if (min == environmentCount)
+            if (enemylist.TryGetValue(CardType.Environment, out Unit unit))
             {
-                int num = Random.Range(0, enviornmentCards.Length);
-                MakeEnemyCard(enviornmentCards[num]);
+                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.1f);
             }
-            else if (min == roadCount)
+            else
             {
-                int num = Random.Range(0, roadCards.Length);
-                MakeEnemyCard(roadCards[num]);
-            }
-            else if (min == castleCount)
-            {
-                int num = Random.Range(0, castleCards.Length);
-                MakeEnemyCard(castleCards[num]);
+                PickTheWaste();
             }
         }
     }
 
-    private void MakeEnemyCard(GameObject obj)
-    {
-        currentCards[currentCards.Length] = Instantiate(obj, transform);
-        currentCards[currentCards.Length].GetComponent<SpriteRenderer>().sprite = cardBack;
-        enemyGen.SetMaxSpawn(-3);
-    }
-
-    public void UseCard(GameObject card)
-    {
-        // 먼저 쓰는건 가지고 있는 카드들 중 랜덤
-        // 동시에 쓰는건 낮은 확률
-        // 늦게 쓰는건 팀 유닛 타입별로 유리한거 판단
-
-        Destroy(currentCards[0]);
-        enemyGen.SetMaxSpawn(+3);
-    }
+    // 먼저 쓰는건 가지고 있는 카드들 중 랜덤
+    // 동시에 쓰는건 낮은 확률
+    // 늦게 쓰는건 팀 유닛 타입별로 유리한거 판단
 }

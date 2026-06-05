@@ -13,10 +13,18 @@ public enum CardType
     None, Environment, Road, Castle
 }
 
+public enum CardTeam
+{
+    None, Team, Enemy
+}
+
 public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
 {
     [SerializeField] private CardName cardName;
     [SerializeField] private CardType cardType;
+    private CardTeam cardTeam;
+
+    private CardManager cardManager;
     [SerializeField] private Slider sliderPrefab;
 
     BoxCollider2D boxColl;
@@ -34,6 +42,17 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     void Start()
     {
+        cardManager = FindAnyObjectByType<CardManager>();
+
+        if (cardManager.GetManageType() == ManageType.Team)
+        {
+            cardTeam = CardTeam.Team;
+        }
+        else if (cardManager.GetManageType() == ManageType.Enemy)
+        {
+            cardTeam = CardTeam.Enemy;
+        }
+
         rect = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
         boxColl = GetComponent<BoxCollider2D>();
@@ -52,8 +71,21 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
         return cardType;
     }
 
+    public void SetIsUsed(bool tf)
+    {
+        isUsed = tf;
+    }
+
+    public void SetCardTeam(CardTeam team)
+    {
+        cardTeam = team;
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (cardTeam != CardTeam.Team)
+            return;
+
         if (isWatching)
             return;
 
@@ -72,7 +104,7 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
             Destroy(pressSlider.gameObject);
 
         rect.anchoredPosition += eventData.delta / canvas.scaleFactor;
-        CardManager.instance.SetActiveCardDrop(true);
+        cardManager.SetActiveCardDrop(true);
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -85,12 +117,15 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
         if (isUsed == false)
         {
             ResetPos();
-            CardManager.instance.SetActiveCardDrop(false);
+            cardManager.SetActiveCardDrop(false);
         }
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (cardTeam != CardTeam.Team)
+            return;
+
         if (!isWatching)
         {
             isPressed = true;
@@ -102,6 +137,9 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (cardTeam != CardTeam.Team)
+            return;
+
         isWatching = false;
     }
 
@@ -171,10 +209,5 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
         rect.anchoredPosition = ogPos;
         rect.localScale = Vector2.one;
-    }
-
-    public void SetIsUsed(bool tf)
-    {
-        isUsed = tf;
     }
 }

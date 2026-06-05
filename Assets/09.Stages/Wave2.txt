@@ -1,1 +1,3 @@
-.
+Goblin, 3
+Slime, 5
+Goblin, 3

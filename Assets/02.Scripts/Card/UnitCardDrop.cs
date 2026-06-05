@@ -7,6 +7,7 @@ public enum DropType
 
 public class UnitCardDrop : MonoBehaviour
 {
+    [SerializeField] private CardManager cardManager;
     [SerializeField] private DropType dropType;
     [SerializeField] private int unitDropIndex;
 
@@ -15,28 +16,31 @@ public class UnitCardDrop : MonoBehaviour
 
     void Update()
     {
-        if (!Input.GetMouseButtonUp(0))
-            return;
-
-        if (dropType == DropType.Card)
+        if (cardManager.GetManageType() == ManageType.Team)
         {
-            if (currentCard == null)
+            if (!Input.GetMouseButtonUp(0))
                 return;
 
-            CardManager.instance.UseCard(currentCard.gameObject);
-            CardManager.instance.SetActiveCardDrop(false);
+            if (dropType == DropType.Card)
+            {
+                if (currentCard == null)
+                    return;
 
-            currentCard = null;
-        }
-        else if (dropType == DropType.Unit)
-        {
-            if (currentUnit == null)
-                return;
+                cardManager.UseCard(currentCard.gameObject);
+                cardManager.SetActiveCardDrop(false);
 
-            CardManager.instance.WasteUnit(currentUnit, this);
-            CardManager.instance.ColorUnitDrop(this, Color.white);
+                currentCard = null;
+            }
+            else if (dropType == DropType.Unit)
+            {
+                if (currentUnit == null)
+                    return;
 
-            currentUnit = null;
+                cardManager.WasteUnit(currentUnit, this);
+                cardManager.ColorUnitDrop(this, Color.white);
+
+                currentUnit = null;
+            }
         }
     }
 
@@ -49,12 +53,15 @@ public class UnitCardDrop : MonoBehaviour
         }
         else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
         {
-            if (unit.teamCheck.TeamType != TeamType.Team)
-                return;
-
-            currentUnit = unit;
-
-            CardManager.instance.ColorUnitDrop(this, Color.green);
+            if (unit.GetTeamType() == TeamType.Team)
+            {
+                currentUnit = unit;
+                cardManager.ColorUnitDrop(this, Color.green);
+            }
+            else if (unit.GetTeamType() == TeamType.Enemy)
+            {
+                cardManager.WasteUnit(currentUnit, this);
+            }
         }
     }
 
@@ -67,8 +74,11 @@ public class UnitCardDrop : MonoBehaviour
         }
         else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
         {
-            currentUnit = null;
-            CardManager.instance.ColorUnitDrop(this, Color.white);
+            if (unit.GetTeamType() == TeamType.Team)
+            {
+                currentUnit = null;
+                cardManager.ColorUnitDrop(this, Color.white);
+            }
         }
     }
 

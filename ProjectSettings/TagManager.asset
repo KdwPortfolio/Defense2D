@@ -11,6 +11,7 @@ TagManager:
   - Enemy
   - RoadArea
   - NoRoadArea
+  - CardManager
   layers:
   - Default
   - TransparentFX

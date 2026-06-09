@@ -12,9 +12,9 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private CardManager cardManager;
 
     private UnitCardDrop unitDrop;
-    private UnitCardDrop[] unitDropTransforms;
+    [SerializeField] private UnitCardDrop[] unitDropTransforms;
 
-    private Dictionary<CardType, Unit> enemylist;
+    private Dictionary<CardType, Unit> enemylist = new Dictionary<CardType, Unit>();
 
     private UseType useType;
 
@@ -38,15 +38,23 @@ public class EnemyAI : MonoBehaviour
     int middle = 0;
     int min = 0;
 
+    float timer = 0;
+
     void Start()
     {
         useType = UseType.None;
-        enemylist = GetComponent<Dictionary<CardType, Unit>>();
     }
 
     void Update()
     {
+        timer += Time.deltaTime;
 
+        if (timer >= 5.0f)
+        {
+            timer = 0f;
+
+            CheckEnemyUnits();
+        }
     }
 
     private void CheckEnemyUnits()
@@ -115,9 +123,13 @@ public class EnemyAI : MonoBehaviour
 
     private void PickTheWaste()
     {
+        if (enemylist.Count == 0)
+            return;
+
         FindEmptySlot();
 
         int rand = Random.Range(1, enemylist.Count);
+
         if (rand <= max)
         {
             if (enemylist.TryGetValue(CardType.Environment, out Unit unit))

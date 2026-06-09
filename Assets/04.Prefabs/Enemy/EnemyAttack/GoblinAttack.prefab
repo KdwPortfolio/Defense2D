@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8933284918929647865}
   - component: {fileID: 3269162525273323202}
   - component: {fileID: -5550943263900928663}
+  - component: {fileID: 7985462326986587819}
   - component: {fileID: 5124151334544473159}
   - component: {fileID: 4103365264599886925}
   - component: {fileID: 1601673947513659580}
@@ -18,7 +19,7 @@ GameObject:
   - component: {fileID: 6251067681991580180}
   m_Layer: 0
   m_Name: GoblinAttack
-  m_TagString: Untagged
+  m_TagString: EnemyAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -103,6 +104,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hitType: 1
+--- !u!114 &7985462326986587819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6929469824229719418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c86b794802f8c1946b03ee68ee4cbc65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sideType: 2
+  arrowExplode: {fileID: 6853363241887059285, guid: eed307f57db97e748902374f4cd891b8, type: 3}
 --- !u!114 &5124151334544473159
 MonoBehaviour:
   m_ObjectHideFlags: 0

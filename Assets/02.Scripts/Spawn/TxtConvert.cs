@@ -8,6 +8,8 @@ public class TxtConvert : MonoBehaviour
 {
     public static TxtConvert instance;
 
+    [SerializeField] private EnemyGenerator enemyGenerator;
+
     private string[] fileName = new string[4];
 
     private Queue<SpawnData> spawnQueue = new Queue<SpawnData>();
@@ -49,31 +51,31 @@ public class TxtConvert : MonoBehaviour
         {
             delay = 30f;
             minRand = 2;
-            maxRand = 5;
+            maxRand = 4;
         }
         else if (wave == 4)
         {
             delay = 20f;
             minRand = 3;
-            maxRand = 5;
+            maxRand = 4;
         }
         else if (wave == 3)
         {
             delay = 20f;
             minRand = 2;
-            maxRand = 4;
+            maxRand = 3;
         }
         else if (wave == 2)
         {
             delay = 15f;
             minRand = 1;
-            maxRand = 3;
+            maxRand = 2;
         }
         if (wave == 1)
         {
             delay = 5f;
             minRand = 1;
-            maxRand = 2;
+            maxRand = 1;
         }
 
         yield return new WaitForSeconds(delay);
@@ -83,7 +85,7 @@ public class TxtConvert : MonoBehaviour
 
     private void LoadTxt()
     {
-        int rand = Random.Range(minRand, maxRand);
+        int rand = Random.Range(minRand, maxRand + 1);
 
         string path = Application.dataPath + "/09.Stages/" + fileName[rand];
         Debug.Log(rand);
@@ -137,6 +139,8 @@ public class TxtConvert : MonoBehaviour
         }
 
         Debug.Log(spawnQueue.Count + "개 로드 완료");
+
+        enemyGenerator.StartSpawn(GetSpawnQueue());
     }
 
     public Queue<SpawnData> GetSpawnQueue()

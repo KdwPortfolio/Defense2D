@@ -43,6 +43,8 @@ public class Unit: MonoBehaviour
 
     private bool isStop;
     private bool isForceKnocked;
+    private bool isDead;
+
 
     void Awake()
     {
@@ -127,9 +129,8 @@ public class Unit: MonoBehaviour
 
         health -= enemyDamage;
 
-        if (health <= 0 && anim.GetBool("isDie").Equals(false))
-        {
-            anim.SetBool("isGetHit", true);
+        if (health <= 0)
+        {          
             Die();
             return;
         }
@@ -152,17 +153,23 @@ public class Unit: MonoBehaviour
     {
         if (teamCheck.TeamType == TeamType.Team || teamCheck.TeamType == TeamType.Enemy)
         {
+            if (isDead)
+                return;
+
             gameObject.tag = "Untagged";
             isStop = true;
 
             anim.SetBool("isMove", false);
             anim.SetBool("isAttack", false);
+            anim.SetBool("isGetHit", true);
             anim.SetBool("isDie", true);
 
             if (teamCheck.TeamType == TeamType.Enemy && goldDrop > 0)
             {
                 GameManager.instance.SetGold(goldDrop);
             }
+
+            isDead = true;
         }
     }
 

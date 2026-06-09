@@ -3,38 +3,28 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public enum Direction
+public class CameraController : MonoBehaviour
 {
-    None, Left, Right
-}
-
-public class CameraController : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
-{
-    public Direction direction = Direction.None;
-
     public Camera mainCamera;
     private float cameraMoveAmount;
 
-    private bool isPressed;
-
-    public void OnPointerDown(PointerEventData eventData)
-    {
-        cameraMoveAmount = 3f;
-        isPressed = true;
-    }
-
-    public void OnPointerUp(PointerEventData eventData)
-    {
-        isPressed = false;
-    }
-
     void Update()
     {
-        if (isPressed == true)
+        if (Input.GetKeyDown(KeyCode.A))
         { 
-            mainCamera.transform.Translate(direction == Direction.Left ? -cameraMoveAmount * Time.deltaTime : cameraMoveAmount * Time.deltaTime, 0, 0);
+            mainCamera.transform.Translate(-cameraMoveAmount * Time.deltaTime, 0, 0);
 
-            if (mainCamera.transform.position.x <= 0f || mainCamera.transform.position.x >= 14f)
+            if (mainCamera.transform.position.x <= 0f)
+            {
+                cameraMoveAmount = 0f;
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.D))
+        {
+            mainCamera.transform.Translate(cameraMoveAmount * Time.deltaTime, 0, 0);
+
+            if (mainCamera.transform.position.x >= 14f)
             {
                 cameraMoveAmount = 0f;
             }

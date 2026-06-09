@@ -2,7 +2,7 @@ using UnityEngine;
 
 public enum DropType
 {
-    None, Card, Unit
+    None, Card, TeamUnit, EnemyUnit
 }
 
 public class UnitCardDrop : MonoBehaviour
@@ -16,31 +16,28 @@ public class UnitCardDrop : MonoBehaviour
 
     void Update()
     {
-        if (cardManager.GetManageType() == ManageType.Team)
+        if (!Input.GetMouseButtonUp(0))
+            return;
+
+        if (dropType == DropType.Card)
         {
-            if (!Input.GetMouseButtonUp(0))
+            if (currentCard == null)
                 return;
 
-            if (dropType == DropType.Card)
-            {
-                if (currentCard == null)
-                    return;
+            cardManager.UseCard(currentCard.gameObject);
+            cardManager.SetActiveCardDrop(false);
 
-                cardManager.UseCard(currentCard.gameObject);
-                cardManager.SetActiveCardDrop(false);
+            currentCard = null;
+        }
+        else if (dropType == DropType.TeamUnit)
+        {
+            if (currentUnit == null)
+                return;
 
-                currentCard = null;
-            }
-            else if (dropType == DropType.Unit)
-            {
-                if (currentUnit == null)
-                    return;
+            cardManager.WasteUnit(currentUnit, this);
+            cardManager.ColorUnitDrop(this, Color.white);
 
-                cardManager.WasteUnit(currentUnit, this);
-                cardManager.ColorUnitDrop(this, Color.white);
-
-                currentUnit = null;
-            }
+            currentUnit = null;
         }
     }
 
@@ -51,7 +48,7 @@ public class UnitCardDrop : MonoBehaviour
             card.SetIsUsed(true);
             currentCard = card;
         }
-        else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
+        else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.TeamUnit)
         {
             if (unit.GetTeamType() == TeamType.Team)
             {
@@ -72,7 +69,7 @@ public class UnitCardDrop : MonoBehaviour
             card.SetIsUsed(false);
             currentCard = null;
         }
-        else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.Unit)
+        else if (coll.TryGetComponent<Unit>(out Unit unit) && dropType == DropType.TeamUnit)
         {
             if (unit.GetTeamType() == TeamType.Team)
             {

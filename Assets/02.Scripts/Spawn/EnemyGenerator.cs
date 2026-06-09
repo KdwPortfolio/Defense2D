@@ -7,21 +7,26 @@ public class EnemyGenerator : MonoBehaviour
     [SerializeField] private GameObject[] enemyPrefabs;
     [SerializeField] private Transform spawnPoint;
 
-    private Queue<SpawnData> spawnData;
+    Vector3 spawnPos;
 
     void Start()
     {
-        spawnData = TxtConvert.instance.GetSpawnQueue();
-
-        StartCoroutine(SpawnRoutine());
+        spawnPos = new Vector3(spawnPoint.position.x - 0.5f, -1f, 0f);
     }
 
-    private IEnumerator SpawnRoutine()
+    public void StartSpawn(Queue<SpawnData> spawnData)
+    {
+        if (spawnData == null || spawnData.Count == 0)
+            return;
+
+        StartCoroutine(SpawnRoutine(spawnData));
+    }
+
+    private IEnumerator SpawnRoutine(Queue<SpawnData> spawnData)
     {
         while (spawnData.Count > 0)
         {
             SpawnData spawn = spawnData.Dequeue();
-
             GameObject prefab = FindEnemyPrefab(spawn.unitName);
 
             if (prefab == null)
@@ -31,8 +36,7 @@ public class EnemyGenerator : MonoBehaviour
                 continue;
             }
 
-            Instantiate(prefab, spawnPoint.position, Quaternion.identity);
-
+            Instantiate(prefab, spawnPos, Quaternion.identity);
             Debug.Log(spawn.unitName + " 소환 / " + spawn.spawnDelay + "초 대기");
 
             yield return new WaitForSeconds(spawn.spawnDelay);

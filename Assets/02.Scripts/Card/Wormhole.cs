@@ -10,6 +10,8 @@ public class Wormhole : MonoBehaviour
 {
     [SerializeField] private HoleType holeType;
 
+    private CardAffect cardAffect;
+
     private GameObject roadArea;
     private GameObject noRoadArea;
     [SerializeField] private GameObject noRoadPrefab;
@@ -24,9 +26,17 @@ public class Wormhole : MonoBehaviour
     bool isCanPlace;
     bool isPlaced;
 
-    void Start()
+    void Awake()
     {
         roadArea = gameObject.transform.parent.gameObject;
+
+        roadArea.GetComponent<BoxCollider2D>().enabled = false;
+        roadArea.GetComponent<SpriteRenderer>().enabled = false;
+    }
+
+    void Start()
+    {
+        cardAffect = FindAnyObjectByType<CardAffect>();
 
         roadArea.GetComponent<BoxCollider2D>().enabled = true;
         roadArea.GetComponent<SpriteRenderer>().enabled = true;
@@ -235,7 +245,7 @@ public class Wormhole : MonoBehaviour
 
         if (hitCount <= 0)
         {
-            CardAffect.instance.SetIsCardActive(CardAffect.instance.GetIsRoadCardActive(), false);
+            cardAffect.SetIsCardActive(cardAffect.GetIsRoadCardActive(), false);
 
             if (holeType == HoleType.First)
             {

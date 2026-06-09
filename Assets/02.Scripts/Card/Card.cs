@@ -13,16 +13,10 @@ public enum CardType
     None, Environment, Road, Castle
 }
 
-public enum CardTeam
-{
-    None, Team, Enemy
-}
-
 public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
 {
     [SerializeField] private CardName cardName;
     [SerializeField] private CardType cardType;
-    private CardTeam cardTeam;
 
     private CardManager cardManager;
     [SerializeField] private Slider sliderPrefab;
@@ -42,16 +36,8 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     void Start()
     {
-        cardManager = FindAnyObjectByType<CardManager>();
-
-        if (cardManager.GetManageType() == ManageType.Team)
-        {
-            cardTeam = CardTeam.Team;
-        }
-        else if (cardManager.GetManageType() == ManageType.Enemy)
-        {
-            cardTeam = CardTeam.Enemy;
-        }
+        GameObject cm = GameObject.FindGameObjectWithTag("CardManager");
+        cardManager = cm.GetComponent<CardManager>();
 
         rect = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
@@ -76,16 +62,8 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
         isUsed = tf;
     }
 
-    public void SetCardTeam(CardTeam team)
-    {
-        cardTeam = team;
-    }
-
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (cardTeam != CardTeam.Team)
-            return;
-
         if (isWatching)
             return;
 
@@ -123,9 +101,6 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (cardTeam != CardTeam.Team)
-            return;
-
         if (!isWatching)
         {
             isPressed = true;
@@ -137,9 +112,6 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (cardTeam != CardTeam.Team)
-            return;
-
         isWatching = false;
     }
 

@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 public class CardAffect : MonoBehaviour
 {
-    public static CardAffect instance;
     Animator anim;
 
     private bool isEnviornmentCardActive;

@@ -12,6 +12,7 @@ public class CardManager : MonoBehaviour
 {
     [SerializeField] private ManageType manageType;
 
+    [SerializeField] private CardAffect cardAffect;
     private UnitGenerator unitGenerator;
     private EnemyGenerator enemyGenerator;
 
@@ -146,15 +147,6 @@ public class CardManager : MonoBehaviour
         GameObject cardPrefab = cardList[Random.Range(0, index)];
         GameObject card = Instantiate(cardPrefab, unitDrop.transform);
 
-        if (manageType == ManageType.Team)
-        {
-            card.GetComponent<Card>().SetCardTeam(CardTeam.Team);
-        }
-        else if (manageType == ManageType.Enemy)
-        {
-            card.GetComponent<Card>().SetCardTeam(CardTeam.Enemy);
-        }    
-
         currentCardCount++;
     }
 
@@ -175,44 +167,39 @@ public class CardManager : MonoBehaviour
         {
             if (cardName == CardName.Desert)
             {
-                CardAffect.instance.Desert();
+                cardAffect.Desert();
             }
             else if (cardName == CardName.Volcano)
             {
-                CardAffect.instance.Volcano();
+                cardAffect.Volcano();
             }
         }
         else if (cardType == CardType.Road)
         {
             if (cardName == CardName.Walkway)
             {
-                CardAffect.instance.Walkway();
+                cardAffect.Walkway();
             }
             else if (cardName == CardName.Wormhole)
             {
-                CardAffect.instance.Wormhole();
+                cardAffect.Wormhole();
             }
         }
         else if (cardType == CardType.Castle)
         {
             if (cardName == CardName.Tax)
             {
-                CardAffect.instance.Tax();
+                cardAffect.Tax();
             }
             else if (cardName == CardName.Drum)
             {
-                CardAffect.instance.Drum();
+                cardAffect.Drum();
             }
         }
 
         currentCardCount--;
         unitGenerator.SetMaxSpawn(+1);
         Destroy(card);             
-    }
-
-    public ManageType GetManageType()
-    {
-        return manageType;
     }
 
     public void SetActiveCardDrop(bool tf)

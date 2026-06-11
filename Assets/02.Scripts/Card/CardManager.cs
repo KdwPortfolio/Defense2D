@@ -14,9 +14,6 @@ public class CardManager : MonoBehaviour
 
     [SerializeField] private CardAffect cardAffect;
     private UnitGenerator unitGenerator;
-    private EnemyGenerator enemyGenerator;
-
-    private Animator anim;
 
     [SerializeField] private GameObject cardDrop;
 
@@ -25,6 +22,8 @@ public class CardManager : MonoBehaviour
     [SerializeField] private GameObject[] enviornmentCards;
     [SerializeField] private GameObject[] roadCards;
     [SerializeField] private GameObject[] castleCards;
+
+    [SerializeField] private Sprite cardBack;
 
     private int[] environmentCount;
     private int[] roadCount;
@@ -47,10 +46,6 @@ public class CardManager : MonoBehaviour
         if (manageType == ManageType.Team)
         {
             unitGenerator = FindAnyObjectByType<UnitGenerator>();
-        }
-        else if (manageType == ManageType.Enemy)
-        {
-            enemyGenerator = FindAnyObjectByType<EnemyGenerator>();
         }
     }
 
@@ -115,7 +110,7 @@ public class CardManager : MonoBehaviour
         }
     }
 
-    private void MakeCard(int environment, int road, int castle, UnitCardDrop unitDrop)
+    public void MakeCard(int environment, int road, int castle, UnitCardDrop unitDrop)
     {
         if (currentCardCount >= maxCardCount)
             return;
@@ -146,6 +141,12 @@ public class CardManager : MonoBehaviour
 
         GameObject cardPrefab = cardList[Random.Range(0, index)];
         GameObject card = Instantiate(cardPrefab, unitDrop.transform);
+
+        if (manageType == ManageType.Enemy)
+        {
+            Image img = card.GetComponent<Image>();
+            img.sprite = cardBack;
+        }
 
         currentCardCount++;
     }

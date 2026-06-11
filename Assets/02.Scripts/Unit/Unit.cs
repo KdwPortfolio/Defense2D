@@ -4,11 +4,13 @@ using System.Collections;
 
 public enum AttackType
 {
-    None, Single, Mage, Tank
+    None, Single, Multiple, Mage 
 }
 
 public class Unit: MonoBehaviour
 {
+    private UnitManager teamUnitManager;
+
     [SerializeField] private AttackType atkType;
     public CardType cardType;
 
@@ -48,6 +50,8 @@ public class Unit: MonoBehaviour
 
     void Awake()
     {
+        teamUnitManager = GameObject.FindGameObjectWithTag("UnitManager").GetComponent<UnitManager>();
+
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         spriteRend = GetComponent<SpriteRenderer>();
@@ -105,7 +109,7 @@ public class Unit: MonoBehaviour
         if (isDrag)
             return;
 
-        if (atkType == AttackType.Single || atkType == AttackType.Tank)
+        if (atkType == AttackType.Single || atkType == AttackType.Multiple)
         {
             Vector3 attackPos = new Vector3(teamCheck.TeamType == TeamType.Team ? transform.position.x + 0.5f : transform.position.x - 0.5f, transform.position.y + 0.5f, transform.position.z);
             GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity, gameObject.transform);
@@ -330,13 +334,13 @@ public class Unit: MonoBehaviour
     void OnEnable()
     {
         if (GetTeamType() == TeamType.Team)
-            UnitManager.instance.AddList(this);
+            teamUnitManager.AddList(this);
     }
 
     void OnDisable()
     {
         if (GetTeamType() == TeamType.Team)
-            UnitManager.instance.RemoveList(this);
+            teamUnitManager.RemoveList(this);
     }
 
     void OnMouseDown()
@@ -360,7 +364,7 @@ public class Unit: MonoBehaviour
         anim.SetBool("isAttack", false);
         anim.SetBool("isGetHit", false);
 
-        UnitManager.instance.RemoveList(this);
+        teamUnitManager.RemoveList(this);
     }
 
     void OnMouseUp()
@@ -371,6 +375,6 @@ public class Unit: MonoBehaviour
         gameObject.transform.position = ogPos;
         isDrag = false;
 
-        UnitManager.instance.AddList(this);
+        teamUnitManager.AddList(this);
     }
 }

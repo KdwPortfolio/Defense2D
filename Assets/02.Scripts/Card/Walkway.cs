@@ -4,10 +4,15 @@ using UnityEngine;
 
 public class Walkway : MonoBehaviour
 {
+    [SerializeField] CardAffect cardAffect;
+
     private GameObject roadArea;
     private Animator anim;
 
     private float forceMoveAmount = 0.25f;
+
+    private float stayTimer = 0;
+    private float maxTime = 10f;
 
     private bool isPlaced;
     private bool isOnArea;
@@ -37,11 +42,26 @@ public class Walkway : MonoBehaviour
 
         if (!isOnArea)
             return;
+        
+        isPlaced = true;
 
         roadArea.GetComponent<BoxCollider2D>().enabled = false;
         roadArea.GetComponent<SpriteRenderer>().enabled = false;
 
-        isPlaced = true;
+        WaitDespawn();
+    }
+
+    public void WaitDespawn()
+    {
+        StartCoroutine(WaitDespawnDelay(maxTime));
+    }
+
+    private IEnumerator WaitDespawnDelay(float time)
+    {
+        yield return new WaitForSeconds(time);
+
+        cardAffect.SetIsCardActive()
+        Destroy(gameObject);
     }
 
     void OnTriggerEnter2D(Collider2D coll)
@@ -53,6 +73,8 @@ public class Walkway : MonoBehaviour
 
         if (coll.gameObject.TryGetComponent<Unit>(out Unit unit) && isPlaced)
         {
+            anim.SetBool("isUnitOn", true);
+
             if (unit.GetTeamType() == TeamType.Team)
             {
                 unit.SetMoveSpeed(1.5f);
@@ -61,8 +83,6 @@ public class Walkway : MonoBehaviour
             {
                 unit.SetMoveSpeed(0.66f);
             }
-
-            anim.SetBool("isUnitOn", true);
         }
     }
 

@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  atkType: 3
+  atkType: 2
   cardType: 3
   teamCheck: {fileID: 3504009168483936269}
   statSO: {fileID: 11400000, guid: 3c3073826a697954bb806c32fdb52429, type: 2}

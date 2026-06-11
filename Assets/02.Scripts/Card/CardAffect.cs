@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class CardAffect : MonoBehaviour
 {
+    [SerializeField] private UnitManager teamUnitManager;
+
     Animator anim;
 
     private bool isEnviornmentCardActive;
@@ -88,7 +90,7 @@ public class CardAffect : MonoBehaviour
         {
             SetActiveBg(0, 2f);
 
-            foreach (Unit unit in UnitManager.instance.GetUnitLists())
+            foreach (Unit unit in teamUnitManager.GetUnitLists())
             {
                 if (unit == null)
                     continue;
@@ -99,7 +101,7 @@ public class CardAffect : MonoBehaviour
             yield return new WaitForSeconds(2f);
         }
 
-        foreach (Unit unit in UnitManager.instance.GetUnitLists())
+        foreach (Unit unit in teamUnitManager.GetUnitLists())
         {
             if (unit == null)
                 continue;
@@ -142,7 +144,7 @@ public class CardAffect : MonoBehaviour
 
     private void DamageAll(int value)
     {
-        foreach (Unit unit in UnitManager.instance.GetUnitLists())
+        foreach (Unit unit in teamUnitManager.GetUnitLists())
         {
             if (unit == null)
                 continue;
@@ -162,7 +164,7 @@ public class CardAffect : MonoBehaviour
 
     private void SetColorAll(Color color)
     {
-        foreach (Unit unit in UnitManager.instance.GetUnitLists())
+        foreach (Unit unit in teamUnitManager.GetUnitLists())
         {
             if (unit == null)
                 continue;
@@ -195,9 +197,9 @@ public class CardAffect : MonoBehaviour
         return isCastleCardActive;
     }
 
-    public void SetIsCardActive(bool type, bool tf)
+    public void SetIsEnvironmentCardActive(bool tf)
     {
-        type = tf;
+       isEnviornmentCardActive = tf;
     }
 
     public void Walkway()
@@ -208,17 +210,8 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        SetIsCardActive(isRoadCardActive, true);
-        StartCoroutine(WalkwayStay());
-    }
-
-    private IEnumerator WalkwayStay()
-    {
+        SetIsCardActive(true);
         GameObject walkwayObj = Instantiate(walkway, roadPanel);
-        yield return new WaitForSeconds(10f);
-
-        SetIsCardActive(isRoadCardActive, false);
-        Destroy(walkwayObj);
     }
 
     public void Wormhole()
@@ -229,7 +222,7 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        SetIsCardActive(isRoadCardActive, true);
+        //SetIsCardActive(isRoadCardActive, true);
         GameObject firstHole = Instantiate(firstWormhole, roadPanel);
     }
 
@@ -241,7 +234,7 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        SetIsCardActive(isCastleCardActive, true);
+        //SetIsCardActive(isCastleCardActive, true);
         GameObject obj = Instantiate(goldDropEffect, castles[0].transform);
         StartCoroutine(TaxAffect());
     }

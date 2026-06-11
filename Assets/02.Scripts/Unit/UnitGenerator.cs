@@ -4,6 +4,8 @@ using TMPro;
 
 public class UnitGenerator : MonoBehaviour
 {
+    [SerializeField] UnitManager teamUnitManager;
+
     public SpawnSO[] spawnSO;
     public GameObject castle;
 
@@ -71,7 +73,8 @@ public class UnitGenerator : MonoBehaviour
         cooltimes[index] = spawnSO[index].Cooltime;
 
         GameObject obj = Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
-        obj.GetComponent<Unit>().SetGenerator(this);
+        Unit unit = obj.GetComponent<Unit>();
+        teamUnitManager.AddList(unit);
         currentSpawn++;
     }
 

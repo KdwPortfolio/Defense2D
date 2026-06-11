@@ -9,16 +9,14 @@ public enum UseType
 
 public class EnemyAI : MonoBehaviour
 {
+    [SerializeField] private UnitManager enemyUnitManager;
     [SerializeField] private CardManager cardManager;
 
-    private UnitCardDrop unitDrop;
-    [SerializeField] private UnitCardDrop[] unitDropTransforms;
+    [SerializeField] private UnitCardDrop unitDrop;
 
     private Dictionary<CardType, Unit> enemylist = new Dictionary<CardType, Unit>();
 
     private UseType useType;
-
-    private GameObject[] currentCards;
 
     [SerializeField] private Transform enviornmentPanel;
     [SerializeField] private Transform roadPanel;
@@ -29,6 +27,8 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private GameObject[] castleCards;
 
     [SerializeField] private Sprite cardBack;
+
+    int wasteCount = 0;
 
     int environmentCount = 0;
     int roadCount = 0;
@@ -59,7 +59,7 @@ public class EnemyAI : MonoBehaviour
 
     private void CheckEnemyUnits()
     {
-        List<Unit> units = UnitManager.instance.GetUnitLists();
+        List<Unit> units = enemyUnitManager.GetUnitLists();
 
         foreach (Unit unit in units)
         {
@@ -69,16 +69,19 @@ public class EnemyAI : MonoBehaviour
                 {
                     enemylist.Add(CardType.Environment, unit);
                     environmentCount++;
+                    Debug.Log("환경 타입 추가");
                 }
                 else if (unit.GetCardType() == CardType.Road)
                 {
                     enemylist.Add(CardType.Road, unit);
                     roadCount++;
+                    Debug.Log("길 타입 추가");
                 }
                 else if (unit.GetCardType() == CardType.Castle)
                 {
                     enemylist.Add(CardType.Castle, unit);
                     castleCount++;
+                    Debug.Log("성 타입 추가");
                 }
             }
         }
@@ -93,77 +96,83 @@ public class EnemyAI : MonoBehaviour
             max = environmentCount;
             middle = Mathf.Max(roadCount, castleCount);
             min = Mathf.Min(roadCount, castleCount);
+            Debug.Log("환경 타입이 가장 많음");
         }
         else if (roadCount >= environmentCount && roadCount >= castleCount)
         {
             max = roadCount;
             middle = Mathf.Max(environmentCount, castleCount);
             min = Mathf.Min(environmentCount, castleCount);
+            Debug.Log("길 타입이 가장 많음");
         }
         else
         {
             max = castleCount;
             middle = Mathf.Max(environmentCount, roadCount);
             min = Mathf.Min(environmentCount, roadCount);
+            Debug.Log("성 타입이 가장 많음");
         }
 
         PickTheWaste();
     }
 
-    private void FindEmptySlot()
-    {
-        for (int i = 0; i < unitDropTransforms.Length; i++)
-        {
-            if (unitDropTransforms[i].gameObject.transform.childCount == 0 || !unitDropTransforms[i].gameObject.transform.GetChild(0).GetComponent<Card>())
-            {
-                unitDrop = unitDropTransforms[i];
-            }
-        }
-    }
 
     private void PickTheWaste()
     {
         if (enemylist.Count == 0)
             return;
 
-        FindEmptySlot();
-
-        int rand = Random.Range(1, enemylist.Count);
+        int rand = Random.Range(1, enemylist.Count + 1);
 
         if (rand <= max)
         {
             if (enemylist.TryGetValue(CardType.Environment, out Unit unit))
             {
-                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.1f);
+                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.2f);
+                Debug.Log("환경 타입 이동");
+                wasteCount++;
             }
             else
             {
+                Debug.Log("다시 찾기");
                 PickTheWaste();
             }
         }
-        else if (rand < middle)
+        else if (rand < max + middle && rand > max)
         {
-            if (enemylist.TryGetValue(CardType.Environment, out Unit unit))
+            if (enemylist.TryGetValue(CardType.Road, out Unit unit))
             {
-                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.1f);
+                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.2f);
+                Debug.Log("길 타입 이동");
+                wasteCount++;
             }
             else
             {
+                Debug.Log("다시 찾기");
                 PickTheWaste();
             }
         }
-        else if (rand < min)
+        else if (rand < max + middle + min && rand > max + middle)
         {
-            if (enemylist.TryGetValue(CardType.Environment, out Unit unit))
+            if (enemylist.TryGetValue(CardType.Castle, out Unit unit))
             {
-                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.1f);
+                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.2f);
+                Debug.Log("성 타입 이동");
+                wasteCount++;
             }
             else
             {
+                Debug.Log("다시 찾기");
                 PickTheWaste();
             }
+        }
+
+        if (wasteCount >= 3)
+        {
+            cardManager.MakeCard(environmentCount, roadCount, castleCount, unitDrop);
         }
     }
+
 
     // 먼저 쓰는건 가지고 있는 카드들 중 랜덤
     // 동시에 쓰는건 낮은 확률

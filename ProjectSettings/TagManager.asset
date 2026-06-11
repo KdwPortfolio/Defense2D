@@ -12,6 +12,7 @@ TagManager:
   - RoadArea
   - NoRoadArea
   - CardManager
+  - UnitManager
   layers:
   - Default
   - TransparentFX

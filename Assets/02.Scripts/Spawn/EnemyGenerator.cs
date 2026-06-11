@@ -36,13 +36,13 @@ public class EnemyGenerator : MonoBehaviour
                 continue;
             }
 
-            Instantiate(prefab, spawnPos, Quaternion.identity);
+            GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity);
             Debug.Log(spawn.unitName + " 소환 / " + spawn.spawnDelay + "초 대기");
 
             yield return new WaitForSeconds(spawn.spawnDelay);
         }
 
-        Debug.Log("적 스폰 종료");
+        Debug.Log("웨이브 종료");
     }
 
     private GameObject FindEnemyPrefab(string unitName)

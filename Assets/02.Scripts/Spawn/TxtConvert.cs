@@ -88,7 +88,6 @@ public class TxtConvert : MonoBehaviour
         int rand = Random.Range(minRand, maxRand + 1);
 
         string path = Application.dataPath + "/09.Stages/" + fileName[rand];
-        Debug.Log(rand);
 
         if (!File.Exists(path))
         {

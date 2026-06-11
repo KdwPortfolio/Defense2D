@@ -1,24 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum ManagerType
+{
+    None, Team, Enemy
+}
 
 public class UnitManager : MonoBehaviour
 {
-    public static UnitManager instance;
+    [SerializeField] private ManagerType managerType;
 
     private List<Unit> unitLists = new List<Unit>();
-
-    private void Awake()
-    {
-        if (instance != null)
-        {
-            Destroy(this);
-        }
-        else
-        {
-            instance = this;
-        }
-    }
 
     public void AddList(Unit unit)
     {

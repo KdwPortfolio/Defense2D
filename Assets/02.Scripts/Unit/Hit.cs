@@ -1,81 +1,69 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
-
-public enum HitType
-{
-    None, Single, Multiple
-}
 
 public class Hit : MonoBehaviour
 {
-    [SerializeField] private HitType hitType;
-    private TeamType teamType;
+    [SerializeField] TeamType teamType;
 
-    private HashSet<GameObject> targets;
+    List<GameObject> targetList;
 
-    private int damage;
+    int damage;
 
     void Start()
     {
-        targets = new HashSet<GameObject>();
+        targetList = new List<GameObject>();
+        damage = gameObject.transform.parent.GetComponent<Unit>().GetDamage();
     }
 
-    public void SetDamage(TeamType team, int dmg)
+    void OnTriggerEnter2D(Collider2D coll)
     {
-        teamType = team;
-        damage = dmg;
-    }
-
-    private void OnTriggerEnter2D(Collider2D coll)
-    {
-        if (!coll.GetComponent<TeamCheck>())
+        if (!coll.GetComponent<Unit>() && !coll.GetComponent<Castle>())
             return;
 
-        if (teamType == TeamType.Team)
-        {
-            if (coll.GetComponent<TeamCheck>().TeamType != TeamType.Enemy)
-                return;
-        }
-        else if (teamType == TeamType.Enemy)
-        {
-            if (coll.GetComponent<TeamCheck>().TeamType != TeamType.Team)
-                return;
-        }
-
-        Unit targetUnit = coll.GetComponent<Unit>();
-        Castle targetCastle = coll.GetComponent<Castle>();
-
-        if (targetUnit == null && targetCastle == null)
+        if (coll.GetComponent<Unit>().GetTeamType() == teamType || coll.GetComponent<Castle>().GetTeamType() == teamType)
             return;
 
-        if (hitType == HitType.Single)
+        Unit parentUnit = transform.parent.GetComponent<Unit>();
+
+        if (parentUnit.GetAttackType() == AttackType.Single)
         {
-            GameObject closeTarget = GetComponentInParent<Unit>().GetCloseTarget();
-            targets.Add(closeTarget);
+            if (targetList.Count > 1)
+                return;
+
+            if (coll.gameObject.TryGetComponent<Unit>(out Unit u))
+            {
+                targetList.Add(u.gameObject);
+            }
+            else if (coll.gameObject.TryGetComponent<Castle>(out Castle c) && !coll.gameObject.TryGetComponent<Unit>(out Unit u2))
+            {
+                targetList.Add(c.gameObject);
+            }
         }
-        else if (hitType == HitType.Multiple)
+        else if (parentUnit.GetAttackType() == AttackType.Multiple || parentUnit.GetAttackType() == AttackType.ChargeMultiple)
         {
-            if (targetUnit != null)
-                targets.Add(targetUnit.gameObject);
-            else if (targetCastle != null)
-                targets.Add(targetCastle.gameObject);
+            targetList.Add(coll.gameObject);
         }
 
-        Damage(targetUnit, targetCastle);
+        Damage(targetList);
     }
 
-    private void Damage(Unit targetUnit, Castle targetCastle)
+    private void Damage(List<GameObject> targetList)
     {
-        if (targetUnit != null)
+        if (targetList.Count == 0)
+            return;
+
+        foreach (GameObject target in targetList)
         {
-            targetUnit.GetComponent<Unit>().GetHit(damage);
-            Debug.Log(targetUnit.name + "에게 공격으로 " + damage + " 데미지");
+            if (target.TryGetComponent<Unit>(out Unit u))
+            {
+                u.GetHit(damage);
+            }
+            else if (target.TryGetComponent<Castle>(out Castle c))
+            {
+                c.DecreaseHp(damage);
+            }
         }
-        else if (targetCastle != null)
-        {
-            targetCastle.GetComponent<Castle>().GetHit(damage);
-            Debug.Log(targetCastle.name + "에게 공격으로 " + damage + " 데미지");
-        }
+
+        targetList.Clear();
     }
 }

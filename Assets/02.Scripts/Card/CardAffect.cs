@@ -1,40 +1,40 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CardAffect : MonoBehaviour
 {
-    [SerializeField] private UnitManager teamUnitManager;
+    UnitManager unitManager;
 
-    Animator anim;
+    GameObject[] bothCastle;
 
-    private bool isEnviornmentCardActive;
-    private bool isRoadCardActive;
-    private bool isCastleCardActive;
+    [SerializeField] Image goldIcon;
+    [SerializeField] GameObject[] bgEffects;
+    [SerializeField] SpriteRenderer background;
+    [SerializeField] SpriteRenderer road;
 
-    [SerializeField] private Transform enviornmentPanel;
-    [SerializeField] private Transform roadPanel;
-    [SerializeField] private Transform castlePanel;
+    bool isEnviornmentCardActive;
+    bool isRoadCardActive;
+    bool isCastleCardActive;
 
-    [SerializeField] private SpriteRenderer background;
-    [SerializeField] private SpriteRenderer road;
-    [SerializeField] private Sprite[] backgrounds;
-    [SerializeField] private Sprite[] roads;
+    [SerializeField] Transform roadPanel;
+    [SerializeField] Transform castleTransform;
 
-    [SerializeField] private GameObject[] bgEffects;
-    [SerializeField] private GameObject[] castles;
+    [SerializeField] Sprite[] goldIcons;
+    [SerializeField] Sprite[] backgrounds;
+    [SerializeField] Sprite[] roads;
 
-    [SerializeField] private GameObject walkway;
-    [SerializeField] private GameObject firstWormhole;
-    [SerializeField] private GameObject goldDropEffect;
-    [SerializeField] private Image goldIcon;
-    [SerializeField] private Sprite[] goldIconPrefabs;
-    [SerializeField] private GameObject drumMan;
-    [SerializeField] private GameObject wavePrefab;
+    [SerializeField] GameObject goldDropEffectPrefab;
+    [SerializeField] GameObject walkwayPrefab;
+    [SerializeField] GameObject firstholePrefab;  
+    [SerializeField] GameObject drumManPrefab;
+    [SerializeField] GameObject wavePrefab;
 
     void Start()
     {
+        unitManager = UnitManager.instance;
+        bothCastle = GameObject.FindGameObjectsWithTag("Castle");
+
         bgEffects[0].SetActive(false);
         bgEffects[1].SetActive(false);
     }
@@ -77,9 +77,8 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        SetIsCardActive(isEnviornmentCardActive, true);
+        
         StartCoroutine(DesertAffect());
-        SetIsCardActive(isEnviornmentCardActive, false);
     }
 
     private IEnumerator DesertAffect()
@@ -90,7 +89,7 @@ public class CardAffect : MonoBehaviour
         {
             SetActiveBg(0, 2f);
 
-            foreach (Unit unit in teamUnitManager.GetUnitLists())
+            foreach (Unit unit in unitManager.GetUnitLists())
             {
                 if (unit == null)
                     continue;
@@ -101,13 +100,15 @@ public class CardAffect : MonoBehaviour
             yield return new WaitForSeconds(2f);
         }
 
-        foreach (Unit unit in teamUnitManager.GetUnitLists())
+        foreach (Unit unit in unitManager.GetUnitLists())
         {
             if (unit == null)
                 continue;
 
             unit.OgMoveSpeed();
         }
+
+        SetIsEnvironmentCardActive(false);
     }
 
     public void Volcano()
@@ -118,9 +119,8 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        SetIsCardActive(isEnviornmentCardActive, true);
+        SetIsEnvironmentCardActive(true);
         StartCoroutine(VolcanoAffect());
-        SetIsCardActive(isEnviornmentCardActive, false);
     }
 
     private IEnumerator VolcanoAffect()
@@ -140,31 +140,33 @@ public class CardAffect : MonoBehaviour
 
             yield return new WaitForSeconds(1.5f);
         }
+
+        SetIsEnvironmentCardActive(false);
     }
 
     private void DamageAll(int value)
     {
-        foreach (Unit unit in teamUnitManager.GetUnitLists())
+        foreach (Unit unit in unitManager.GetUnitLists())
         {
             if (unit == null)
                 continue;
 
-            unit.SetHealth(value);
+            unit.DecreaseHp(value);
         }
 
-        foreach (GameObject castleObj in castles)
+        foreach (GameObject castleObj in bothCastle)
         {
             if (castleObj == null)
                 continue;
 
             Castle castle = castleObj.GetComponent<Castle>();
-            castle.GetHit(value);
+            castle.DecreaseHp(value);
         }
     }
 
     private void SetColorAll(Color color)
     {
-        foreach (Unit unit in teamUnitManager.GetUnitLists())
+        foreach (Unit unit in unitManager.GetUnitLists())
         {
             if (unit == null)
                 continue;
@@ -172,7 +174,7 @@ public class CardAffect : MonoBehaviour
             unit.SetColor(color);
         }
 
-        foreach (GameObject castleObj in castles)
+        foreach (GameObject castleObj in bothCastle)
         {
             if (castleObj == null)
                 continue;
@@ -202,6 +204,16 @@ public class CardAffect : MonoBehaviour
        isEnviornmentCardActive = tf;
     }
 
+    public void SetIsRoadCardActive(bool tf)
+    {
+        isEnviornmentCardActive = tf;
+    }
+
+    public void SetIsCastleCardActive(bool tf)
+    {
+        isEnviornmentCardActive = tf;
+    }
+
     public void Walkway()
     {
         if (isRoadCardActive)
@@ -210,8 +222,8 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        SetIsCardActive(true);
-        GameObject walkwayObj = Instantiate(walkway, roadPanel);
+        SetIsRoadCardActive(true);
+        GameObject walkway = Instantiate(walkwayPrefab, roadPanel);
     }
 
     public void Wormhole()
@@ -222,8 +234,8 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        //SetIsCardActive(isRoadCardActive, true);
-        GameObject firstHole = Instantiate(firstWormhole, roadPanel);
+        SetIsRoadCardActive(true);
+        GameObject firstHole = Instantiate(firstholePrefab, roadPanel);
     }
 
     public void Tax()
@@ -234,8 +246,8 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        //SetIsCardActive(isCastleCardActive, true);
-        GameObject obj = Instantiate(goldDropEffect, castles[0].transform);
+        SetIsCastleCardActive(true);
+        GameObject goldDropEffect = Instantiate(goldDropEffectPrefab, castleTransform);
         StartCoroutine(TaxAffect());
     }
 
@@ -246,15 +258,13 @@ public class CardAffect : MonoBehaviour
         GameManager.instance.SetGold(25);
         GameManager.instance.SetGoldIncreaseRate(goldIncreaseRate);
         GameManager.instance.SetActiveDebuffText(true);
-        goldIcon.sprite = goldIconPrefabs[1];
-
-        yield return new WaitForSeconds(5f);
-        SetIsCardActive(isCastleCardActive, false);
+        goldIcon.sprite = goldIconPrefab[1];
+        SetIsCastleCardActive(false);
 
         yield return new WaitForSeconds(10f);
         GameManager.instance.SetGoldIncreaseRate(-goldIncreaseRate);
         GameManager.instance.SetActiveDebuffText(false);
-        goldIcon.sprite = goldIconPrefabs[0];
+        goldIcon.sprite = goldIconPrefab[0];
     }
     public void Drum()
     {
@@ -264,25 +274,25 @@ public class CardAffect : MonoBehaviour
             return;
         }
 
-        SetIsCardActive(isCastleCardActive, true);
+        SetIsCastleCardActive(true);
         StartCoroutine(DrumDelay());
     }
 
     private IEnumerator DrumDelay()
     {
-        GameObject obj = Instantiate(drumMan, castles[0].transform);
-        anim = obj.GetComponent<Animator>();
+        GameObject drumMan = Instantiate(drumManPrefab, castleTransform);
+        Animator anim = drumMan.GetComponent<Animator>();
 
         for (float t = 0; t < 0.8f; t += 0.1f)
         {
-            obj.transform.Translate(0.12f, 0.12f, 0);
+            drumMan.transform.Translate(0.12f, 0.12f, 0);
             yield return new WaitForSeconds(0.1f);
         }
 
-        GameObject obj2 = Instantiate(wavePrefab, castles[0].transform);
+        GameObject wave = Instantiate(wavePrefab, castleTransform);
         anim.SetBool("isReadyDrum", true);
 
         yield return new WaitForSeconds(5f);
-        SetIsCardActive(isCastleCardActive, false);
+        SetIsCastleCardActive(false);
     }
 }

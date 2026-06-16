@@ -8,15 +8,9 @@ public enum CardName
     Desert, Volcano, Walkway, Wormhole, Tax, Drum
 }
 
-public enum CardType
-{
-    None, Environment, Road, Castle
-}
-
 public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
 {
     [SerializeField] private CardName cardName;
-    [SerializeField] private CardType cardType;
 
     private CardManager cardManager;
     [SerializeField] private Slider sliderPrefab;
@@ -50,11 +44,6 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
     public CardName GetCardName()
     {
         return cardName;
-    }
-
-    public CardType GetCardType()
-    {
-        return cardType;
     }
 
     public void SetIsUsed(bool tf)

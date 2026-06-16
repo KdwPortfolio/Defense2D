@@ -1,21 +1,19 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Walkway : MonoBehaviour
 {
     [SerializeField] CardAffect cardAffect;
 
-    private GameObject roadArea;
-    private Animator anim;
+    GameObject roadArea;
+    Animator anim;
 
-    private float forceMoveAmount = 0.25f;
+    float forceMoveAmount = 0.25f;
 
-    private float stayTimer = 0;
-    private float maxTime = 10f;
+    float maxTime = 10f;
 
-    private bool isPlaced;
-    private bool isOnArea;
+    bool isPlaced;
+    bool isOnArea;
 
     void Start()
     {
@@ -60,7 +58,7 @@ public class Walkway : MonoBehaviour
     {
         yield return new WaitForSeconds(time);
 
-        cardAffect.SetIsCardActive()
+        cardAffect.SetIsRoadCardActive(false);
         Destroy(gameObject);
     }
 

@@ -9,22 +9,22 @@ public enum UseType
 
 public class EnemyAI : MonoBehaviour
 {
-    [SerializeField] private UnitManager enemyUnitManager;
-    [SerializeField] private CardManager cardManager;
+    UnitManager unitManager;
 
-    [SerializeField] private UnitCardDrop unitDrop;
+    [SerializeField] CardManager enemyCardManager;
+    [SerializeField] UnitCardDrop unitDrop;
 
     private Dictionary<CardType, Unit> enemylist = new Dictionary<CardType, Unit>();
 
-    private UseType useType;
+    UseType useType;
 
-    [SerializeField] private Transform enviornmentPanel;
-    [SerializeField] private Transform roadPanel;
-    [SerializeField] private Transform castlePanel;
+    [SerializeField] Transform enviornmentPanel;
+    [SerializeField] Transform roadPanel;
+    [SerializeField] Transform castlePanel;
 
-    [SerializeField] private GameObject[] enviornmentCards;
-    [SerializeField] private GameObject[] roadCards;
-    [SerializeField] private GameObject[] castleCards;
+    [SerializeField] GameObject[] enviornmentCardPrefab;
+    [SerializeField] GameObject[] roadCardPrefab;
+    [SerializeField] GameObject[] castleCardPrefab;
 
     [SerializeField] private Sprite cardBack;
 
@@ -42,6 +42,7 @@ public class EnemyAI : MonoBehaviour
 
     void Start()
     {
+        unitManager = UnitManager.instance;
         useType = UseType.None;
     }
 
@@ -59,7 +60,7 @@ public class EnemyAI : MonoBehaviour
 
     private void CheckEnemyUnits()
     {
-        List<Unit> units = enemyUnitManager.GetUnitLists();
+        List<Unit> units = unitManager.GetUnitLists();
 
         foreach (Unit unit in units)
         {
@@ -169,7 +170,7 @@ public class EnemyAI : MonoBehaviour
 
         if (wasteCount >= 3)
         {
-            cardManager.MakeCard(environmentCount, roadCount, castleCount, unitDrop);
+            enemyCardManager.MakeCard(environmentCount, roadCount, castleCount, unitDrop);
         }
     }
 

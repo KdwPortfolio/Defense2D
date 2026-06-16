@@ -2,31 +2,32 @@ using UnityEngine;
 
 public class Castle : MonoBehaviour
 {
-    public TeamCheck teamCheck;
-    public StatSO statSO;
+    [SerializeField] TeamType teamType;
+    StatSO statSO;
 
     SpriteRenderer spriteRend;
     Color ogColor;
-
-    public Sprite[] castleLevel;
     Animator anim;
 
-    private int health;
+    [SerializeField] Sprite[] castleDestroyLevel; 
+    int health;
 
-    void Start()
+    void Awake()
     {
         spriteRend = GetComponent<SpriteRenderer>();
         ogColor = spriteRend.color;
         anim = GetComponent<Animator>();
+    }
 
+    void Start()
+    {      
         health = statSO.Health;
         SetSprite(0);
     }
 
-    public void GetHit(int enemyDamage)
+    public void DecreaseHp(int enemyDamage)
     {
         health -= enemyDamage;
-        Debug.Log("[" + gameObject.name + "] 남은 체력: " + health);
 
         if (health <= 0)
         {
@@ -45,18 +46,23 @@ public class Castle : MonoBehaviour
         }
     }
 
+    public TeamType GetTeamType()
+    {
+        return teamType;
+    }
+
     public Color GetOgColor()
     {
         return ogColor;
-    }
-
-    void SetSprite(int index)
-    {
-        spriteRend.sprite = castleLevel[index];
     }
 
     public void SetColor(Color color)
     {
         spriteRend.color = color;
     }
+
+    public void SetSprite(int index)
+    {
+        spriteRend.sprite = castleDestroyLevel[index];
+    }   
 }

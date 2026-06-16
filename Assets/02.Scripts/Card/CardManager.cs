@@ -3,25 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public enum ManageType
-{
-    None, Team, Enemy
-}
-
 public class CardManager : MonoBehaviour
 {
-    [SerializeField] private ManageType manageType;
+    [SerializeField] TeamType teamType;
 
-    [SerializeField] private CardAffect cardAffect;
-    private UnitGenerator unitGenerator;
+    [SerializeField] CardAffect cardAffect;
+    [SerializeField] UnitGenerator unitGenerator;
 
-    [SerializeField] private GameObject cardDrop;
+    [SerializeField] Transform cardDrop;
 
-    [SerializeField] private GameObject[] typeIcons;
-
-    [SerializeField] private GameObject[] enviornmentCards;
-    [SerializeField] private GameObject[] roadCards;
-    [SerializeField] private GameObject[] castleCards;
+    [SerializeField] GameObject[] typeIconPrefab;
+    [SerializeField] GameObject[] enviornmentCardPrefab;
+    [SerializeField] GameObject[] roadCardPrefab;
+    [SerializeField] GameObject[] castleCardPrefab;
 
     [SerializeField] private Sprite cardBack;
 
@@ -42,18 +36,13 @@ public class CardManager : MonoBehaviour
         environmentCount = new int[3];
         roadCount = new int[maxCardCount];
         castleCount = new int[maxCardCount];
-
-        if (manageType == ManageType.Team)
-        {
-            unitGenerator = FindAnyObjectByType<UnitGenerator>();
-        }
     }
 
     public void WasteUnit(Unit unit, UnitCardDrop whichDrop)
     {
         index = whichDrop.GetUnitDropIndex();
 
-        if (manageType == ManageType.Team)
+        if (teamType == TeamType.Team)
         {
             if (unit == null)
                 return;
@@ -68,7 +57,7 @@ public class CardManager : MonoBehaviour
             unitGenerator.SetMaxSpawn(-1);
             unitGenerator.SetCurrentSpawn(-1);
         }
-        else if (manageType == ManageType.Enemy)
+        else if (teamType == TeamType.Enemy)
         {
             if (unit == null)
                 return;
@@ -76,19 +65,19 @@ public class CardManager : MonoBehaviour
             wasteCount++;
         }     
 
-        if (unit.cardType == CardType.Environment)
+        if (unit.GetCardType() == CardType.Environment)
         {
-            GameObject icon = Instantiate(typeIcons[0], new Vector3(whichDrop.transform.position.x -0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
+            GameObject icon = Instantiate(typeIconPrefab[0], new Vector3(whichDrop.transform.position.x -0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
             environmentCount[index]++;
         }
-        else if (unit.cardType == CardType.Road)
+        else if (unit.GetCardType() == CardType.Road)
         {
-            GameObject icon = Instantiate(typeIcons[1], new Vector3(whichDrop.transform.position.x - 0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
+            GameObject icon = Instantiate(typeIconPrefab[1], new Vector3(whichDrop.transform.position.x - 0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
             roadCount[index]++;
         }
-        else if (unit.cardType == CardType.Castle)
+        else if (unit.GetCardType() == CardType.Castle)
         {
-            GameObject icon = Instantiate(typeIcons[2], new Vector3(whichDrop.transform.position.x - 0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
+            GameObject icon = Instantiate(typeIconPrefab[2], new Vector3(whichDrop.transform.position.x - 0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
             castleCount[index]++;
         }
 
@@ -123,17 +112,17 @@ public class CardManager : MonoBehaviour
 
         for (; index < environment; index++)
         {
-            cardList[index] = enviornmentCards[Random.Range(0, enviornmentCards.Length)];
+            cardList[index] = enviornmentCardPrefab[Random.Range(0, enviornmentCardPrefab.Length)];
         }
 
         for (; index < environment + road; index++)
         {
-            cardList[index] = roadCards[Random.Range(0, roadCards.Length)];
+            cardList[index] = roadCardPrefab[Random.Range(0, roadCardPrefab.Length)];
         }
 
         for (; index < environment + road + castle; index++)
         {
-            cardList[index] = castleCards[Random.Range(0, castleCards.Length)];
+            cardList[index] = castleCardPrefab[Random.Range(0, castleCardPrefab.Length)];
         }
 
         if (index <= 0)
@@ -142,7 +131,7 @@ public class CardManager : MonoBehaviour
         GameObject cardPrefab = cardList[Random.Range(0, index)];
         GameObject card = Instantiate(cardPrefab, unitDrop.transform);
 
-        if (manageType == ManageType.Enemy)
+        if (teamType == TeamType.Enemy)
         {
             Image img = card.GetComponent<Image>();
             img.sprite = cardBack;
@@ -161,41 +150,31 @@ public class CardManager : MonoBehaviour
 
     public void UseCard(GameObject card)
     {
-        CardType cardType = card.GetComponent<Card>().GetCardType();
         CardName cardName = card.GetComponent<Card>().GetCardName();
 
-        if (cardType == CardType.Environment)
+        if (cardName == CardName.Desert)
         {
-            if (cardName == CardName.Desert)
-            {
-                cardAffect.Desert();
-            }
-            else if (cardName == CardName.Volcano)
-            {
-                cardAffect.Volcano();
-            }
+            cardAffect.Desert();
         }
-        else if (cardType == CardType.Road)
+        else if (cardName == CardName.Volcano)
         {
-            if (cardName == CardName.Walkway)
-            {
-                cardAffect.Walkway();
-            }
-            else if (cardName == CardName.Wormhole)
-            {
-                cardAffect.Wormhole();
-            }
+            cardAffect.Volcano();
         }
-        else if (cardType == CardType.Castle)
+        else if(cardName == CardName.Walkway)
         {
-            if (cardName == CardName.Tax)
-            {
-                cardAffect.Tax();
-            }
-            else if (cardName == CardName.Drum)
-            {
-                cardAffect.Drum();
-            }
+            cardAffect.Walkway();
+        }
+        else if (cardName == CardName.Wormhole)
+        {
+            cardAffect.Wormhole();
+        }
+        else if(cardName == CardName.Tax)
+        {
+            cardAffect.Tax();
+        }
+        else if (cardName == CardName.Drum)
+        {
+            cardAffect.Drum();
         }
 
         currentCardCount--;
@@ -205,7 +184,7 @@ public class CardManager : MonoBehaviour
 
     public void SetActiveCardDrop(bool tf)
     {
-        cardDrop.SetActive(tf);
+        cardDrop.gameObject.SetActive(tf);
     }
 
     public void ColorUnitDrop(UnitCardDrop unitDrop, Color color)

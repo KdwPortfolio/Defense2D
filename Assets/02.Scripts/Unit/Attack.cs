@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Hit : MonoBehaviour
+public class Attack : MonoBehaviour
 {
-    [SerializeField] TeamType teamType;
+    private TeamType teamType;
 
     List<GameObject> targetList;
 
@@ -13,6 +13,7 @@ public class Hit : MonoBehaviour
     {
         targetList = new List<GameObject>();
         damage = gameObject.transform.parent.GetComponent<Unit>().GetDamage();
+        teamType = gameObject.transform.parent.GetComponent<Unit>().GetTeamType();
     }
 
     void OnTriggerEnter2D(Collider2D coll)

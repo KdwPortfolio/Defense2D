@@ -20,9 +20,9 @@ public class CardAffect : MonoBehaviour
     [SerializeField] Transform roadPanel;
     [SerializeField] Transform castleTransform;
 
-    [SerializeField] Sprite[] goldIcons;
-    [SerializeField] Sprite[] backgrounds;
-    [SerializeField] Sprite[] roads;
+    [SerializeField] Sprite[] goldIconSprite;
+    [SerializeField] Sprite[] backgroundSprite;
+    [SerializeField] Sprite[] roadSprite;
 
     [SerializeField] GameObject goldDropEffectPrefab;
     [SerializeField] GameObject walkwayPrefab;
@@ -46,13 +46,13 @@ public class CardAffect : MonoBehaviour
 
     private IEnumerator SetEnvironmentAffect(int index, float time)
     {
-        background.sprite = backgrounds[index];
-        road.sprite = roads[index];
+        background.sprite = backgroundSprite[index];
+        road.sprite = roadSprite[index];
 
         yield return new WaitForSeconds(time);
 
-        background.sprite = backgrounds[0];
-        road.sprite = roads[0];
+        background.sprite = backgroundSprite[0];
+        road.sprite = roadSprite[0];
     }
 
     public void SetActiveBg(int index, float time)
@@ -123,7 +123,7 @@ public class CardAffect : MonoBehaviour
         StartCoroutine(VolcanoAffect());
     }
 
-    private IEnumerator VolcanoAffect()
+    IEnumerator VolcanoAffect()
     {
         SetEnvironment(2, 8f);
 
@@ -144,7 +144,7 @@ public class CardAffect : MonoBehaviour
         SetIsEnvironmentCardActive(false);
     }
 
-    private void DamageAll(int value)
+    void DamageAll(int value)
     {
         foreach (Unit unit in unitManager.GetUnitLists())
         {
@@ -164,7 +164,7 @@ public class CardAffect : MonoBehaviour
         }
     }
 
-    private void SetColorAll(Color color)
+    void SetColorAll(Color color)
     {
         foreach (Unit unit in unitManager.GetUnitLists())
         {
@@ -251,20 +251,20 @@ public class CardAffect : MonoBehaviour
         StartCoroutine(TaxAffect());
     }
 
-    private IEnumerator TaxAffect()
+    IEnumerator TaxAffect()
     {
         float goldIncreaseRate = GameManager.instance.GetGoldIncreaseRate();
 
         GameManager.instance.SetGold(25);
         GameManager.instance.SetGoldIncreaseRate(goldIncreaseRate);
         GameManager.instance.SetActiveDebuffText(true);
-        goldIcon.sprite = goldIconPrefab[1];
+        goldIcon.sprite = goldIconSprite[1];
         SetIsCastleCardActive(false);
 
         yield return new WaitForSeconds(10f);
         GameManager.instance.SetGoldIncreaseRate(-goldIncreaseRate);
         GameManager.instance.SetActiveDebuffText(false);
-        goldIcon.sprite = goldIconPrefab[0];
+        goldIcon.sprite = goldIconSprite[0];
     }
     public void Drum()
     {
@@ -278,7 +278,7 @@ public class CardAffect : MonoBehaviour
         StartCoroutine(DrumDelay());
     }
 
-    private IEnumerator DrumDelay()
+    IEnumerator DrumDelay()
     {
         GameObject drumMan = Instantiate(drumManPrefab, castleTransform);
         Animator anim = drumMan.GetComponent<Animator>();
@@ -293,6 +293,16 @@ public class CardAffect : MonoBehaviour
         anim.SetBool("isReadyDrum", true);
 
         yield return new WaitForSeconds(5f);
+        drumMan.GetComponent<SpriteRenderer>().flipX = true;
+
+        for (float t = 0; t < 0.8f; t += 0.1f)
+        {
+            anim.SetBool("isReadyDrum", false);
+            gameObject.transform.Translate(-0.1f, -0.1f, 0);
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        Destroy(drumMan);
         SetIsCastleCardActive(false);
     }
 }

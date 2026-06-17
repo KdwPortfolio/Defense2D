@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1437112890493709349}
   - component: {fileID: 4102891503370525576}
+  - component: {fileID: 5358309164882303595}
   - component: {fileID: -6719774482872804949}
-  - component: {fileID: 902218091028686115}
   - component: {fileID: 7082245552530502932}
   - component: {fileID: 2602084501925385356}
   - component: {fileID: -8095327253444676723}
@@ -90,6 +90,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5358309164882303595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8295882252466112045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &-6719774482872804949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102,20 +114,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deb7f29379b6ed64bb9c774027d39346, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hitType: 2
---- !u!114 &902218091028686115
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8295882252466112045}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  teamType: 4
 --- !u!114 &7082245552530502932
 MonoBehaviour:
   m_ObjectHideFlags: 0

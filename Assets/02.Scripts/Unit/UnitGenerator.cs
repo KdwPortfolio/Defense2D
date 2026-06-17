@@ -2,31 +2,44 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class UnitGenerator : MonoBehaviour
+public class TeamGenerator : MonoBehaviour
 {
-    [SerializeField] UnitManager teamUnitManager;
+    public static TeamGenerator instance;
+    UnitManager unitManager;
 
-    public SpawnSO[] spawnSO;
-    public GameObject castle;
+    [SerializeField] SpawnSO[] spawnSO;
+    [SerializeField] Transform castle;
+    [SerializeField] Image[] buttonFill;
+    [SerializeField] TextMeshProUGUI[] spawnPrice;
 
     Vector3 spawnPos;
 
-    public Image[] buttonFills;
-    public TextMeshProUGUI[] spawnPrices;
-    public TextMeshProUGUI goldText;
-    private float[] cooltimes;
+    float[] cooltimes;
+    int currentSpawn = 0;
+    int maxSpawn = 15;
 
-    private int currentSpawn = 0;
-    private int maxSpawn = 15;
+    void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            instance = this;
+        }
+    }
 
     void Start()
     {
-        spawnPos = new Vector3(castle.transform.position.x + 0.5f, -1.5f, 0f);
+        unitManager = UnitManager.instance;
+
+        spawnPos = new Vector3(castle.position.x + 0.5f, -1.5f, 0f);
         cooltimes = new float[spawnSO.Length];
 
         for (int i = 0; i < spawnSO.Length; i++)
         {
-            spawnPrices[i].text = spawnSO[i].Cost.ToString() + "G";
+            spawnPrice[i].text = spawnSO[i].Cost.ToString() + "G";
             cooltimes[i] = 0;
         }
     }
@@ -36,7 +49,7 @@ public class UnitGenerator : MonoBehaviour
         Cooldown();
     }
 
-    private void Cooldown()
+    void Cooldown()
     {
         for (int i = 0; i < spawnSO.Length; i++)
         {
@@ -45,7 +58,7 @@ public class UnitGenerator : MonoBehaviour
                 cooltimes[i] -= Time.deltaTime;
             }
 
-            buttonFills[i].fillAmount = cooltimes[i] / spawnSO[i].Cooltime;
+            buttonFill[i].fillAmount = cooltimes[i] / spawnSO[i].Cooltime;
         }
     }
 
@@ -65,16 +78,14 @@ public class UnitGenerator : MonoBehaviour
         
         if (currentSpawn >= maxSpawn)
         {
-            GameManager.instance.WarnTxtAdd("최대 유닛 수에 도달했습니다. [" + maxSpawn + "마리]");
+            GameManager.instance.WarnTxtAdd("최대 유닛 수에 도달했습니다. [" + maxSpawn + "명]");
             return;
         }
 
         GameManager.instance.SetGold(-spawnSO[index].Cost);
         cooltimes[index] = spawnSO[index].Cooltime;
 
-        GameObject obj = Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
-        Unit unit = obj.GetComponent<Unit>();
-        teamUnitManager.AddList(unit);
+        GameObject unit = Instantiate(spawnSO[index].Prefab, spawnPos, Quaternion.identity);
         currentSpawn++;
     }
 

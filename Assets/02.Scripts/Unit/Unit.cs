@@ -20,56 +20,54 @@ public enum CardType
 
 public class Unit: MonoBehaviour
 {
-    UnitGenerator unitGenerator;
     UnitManager unitManager;
 
     [SerializeField] TeamType teamType;
     [SerializeField] AttackType attackType;
     [SerializeField] CardType cardType;
-    StatSO statSO;
+    [SerializeField] StatSO statSO;
+    [SerializeField] GameObject[] attackPrefabs;
 
     Animator anim;
     Rigidbody2D rb;
+    SpriteRenderer spriteRender;
 
-    GameObject targetCastle;
-    [SerializeField] GameObject[] attackPrefabs;
-    GameObject closeTarget;
+    GameObject targetCastle; 
+    GameObject closeTarget;   
 
-    SpriteRenderer spriteRend;
     Color ogColor;
 
     Vector2 mousePos;
-    Vector2 ogPos;
-    bool isDrag;    
+    Vector2 ogPos;    
 
+    int health = 0;
+    int damage = 0;    
+    int knockBackCount = 0;
+    int maxKnockBack = 0;
+    int goldDrop = 0;
+    float range = 0f;
+    float attackSpeed = 0f;
+    float moveSpeed = 0f;
     float coolTimer = float.MaxValue;
 
-    int health;
-    int damage;
-    float range;
-    float attackSpeed;
-    float moveSpeed;
-    int knockBackCount;
-    int maxKnockBack;
-    int goldDrop;
-
-    bool isStop;
-    bool isForceKnocked;
-    bool isDead;
+    bool isDrag = false;
+    bool isStop = false;
+    bool isForceKnocked = false;
+    bool isDead = false;
 
 
     void Awake()
     {
+        unitManager = UnitManager.instance;
+
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
-        spriteRend = GetComponent<SpriteRenderer>();
+        spriteRender = GetComponent<SpriteRenderer>();
     }
 
     void Start()
     {
-        unitManager = UnitManager.instance;
         GameObject[] bothCastle = GameObject.FindGameObjectsWithTag("Castle");
-
         foreach (GameObject castle in bothCastle)
         {
             if (castle.GetComponent<Castle>().GetTeamType() != this.GetTeamType())
@@ -86,7 +84,7 @@ public class Unit: MonoBehaviour
         knockBackCount = statSO.KnockBackCount;
         maxKnockBack = knockBackCount;
         goldDrop = statSO.GoldDrop;
-        ogColor = spriteRend.color;
+        ogColor = spriteRender.color;
     }
 
     void Update()
@@ -99,7 +97,7 @@ public class Unit: MonoBehaviour
         if (isDrag)
             return;
 
-        if (statSO.MoveSpeed <= 0)
+        if (moveSpeed <= 0)
             return;
 
         anim.SetBool("isAttack", false);
@@ -145,7 +143,7 @@ public class Unit: MonoBehaviour
 
         if (maxKnockBack > 0)
         {
-            if (health <= statSO.Health * (knockBackCount / maxKnockBack + 1) && knockBackCount > 0)
+            if (health <= statSO.Health * ((float)knockBackCount / maxKnockBack + 1) && knockBackCount > 0)
             {
                 rb.AddForce(
                         teamType == TeamType.Team ?
@@ -269,6 +267,12 @@ public class Unit: MonoBehaviour
 
         ogPos = gameObject.transform.position;
         isDrag = true;
+
+        anim.SetBool("isMove", false);
+        anim.SetBool("isAttack", false);
+        anim.SetBool("isGetHit", false);
+
+        unitManager.RemoveList(this);
     }
 
     void OnMouseDrag()
@@ -277,13 +281,7 @@ public class Unit: MonoBehaviour
             return;
 
         mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        gameObject.transform.position = mousePos;
-
-        anim.SetBool("isMove", false);
-        anim.SetBool("isAttack", false);
-        anim.SetBool("isGetHit", false);
-
-        unitManager.RemoveList(this);
+        gameObject.transform.position = mousePos;          
     }
 
     void OnMouseUp()
@@ -308,13 +306,6 @@ public class Unit: MonoBehaviour
         GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity, transform);
     }
 
-
-    public void DecreaseSpawnCount()
-    {
-        if (unitGenerator != null)
-            unitGenerator.SetCurrentSpawn(-1);
-    }
-
     public void DecreaseHp(int value)
     {
         GetHit(value);
@@ -322,21 +313,17 @@ public class Unit: MonoBehaviour
 
     public void ForceKnockBack()
     {
+        if (isForceKnocked)
+            return;
+
         StartCoroutine(ForceKnockBackDelay());
     }
 
-    public void ForceGetHit()
+    IEnumerator ForceKnockBackDelay()
     {
+        rb.AddForce(teamType == TeamType.Team ? Vector2.right * 8f: Vector2.left * 8f, ForceMode2D.Impulse);
         anim.SetBool("isGetHit", true);
-    }
-
-    public IEnumerator ForceKnockBackDelay()
-    {
-        if (!isForceKnocked)
-        {
-            rb.AddForce(Vector2.right * 8f, ForceMode2D.Impulse);
-            isForceKnocked = true;
-        }
+        isForceKnocked = true;
 
         yield return new WaitForSeconds(2f);
         isForceKnocked = false;
@@ -384,7 +371,7 @@ public class Unit: MonoBehaviour
 
     public void SetColor(Color color)
     {
-        spriteRend.color = color;
+        spriteRender.color = color;
     }
 
     public void SetMoveSpeed(float percent)

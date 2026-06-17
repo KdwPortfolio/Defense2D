@@ -148,7 +148,7 @@ public class Wormhole : MonoBehaviour
             }
         }
 
-        if (coll.TryGetComponent<Hit>(out Hit hit))
+        if (coll.TryGetComponent<Attack>(out Attack atk))
         {
             DecreaseHitCount();
         }

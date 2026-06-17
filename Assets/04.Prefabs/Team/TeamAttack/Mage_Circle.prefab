@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3466856518982890607}
   - component: {fileID: 4340881426965622397}
-  - component: {fileID: 1230740153886022332}
+  - component: {fileID: -3094608173324774442}
   - component: {fileID: 3379655255768457899}
   m_Layer: 0
   m_Name: Mage_Circle
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1230740153886022332
+--- !u!114 &-3094608173324774442
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -146,7 +146,6 @@ GameObject:
   - component: {fileID: 1776131894125722003}
   - component: {fileID: 3437343287267471567}
   - component: {fileID: 2313958648025642704}
-  - component: {fileID: 6389923665327186597}
   - component: {fileID: 2540899834211614753}
   - component: {fileID: 7537990302793969858}
   m_Layer: 0
@@ -215,21 +214,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6389923665327186597
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4696734222128556761}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6595d9cb2f4dc57448963001360f62be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cardName: 5
-  cardType: 3
-  sliderPrefab: {fileID: 6761348575344386206, guid: a0404b8df96a5904ea3dd2c96c189d1f, type: 3}
 --- !u!61 &2540899834211614753
 BoxCollider2D:
   m_ObjectHideFlags: 0

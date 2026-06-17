@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 6929644556434642213}
   - component: {fileID: 8241018186869047441}
   - component: {fileID: 8617199678530550297}
-  - component: {fileID: 4107030172723665960}
   m_Layer: 0
   m_Name: DrumMan
   m_TagString: Untagged
@@ -107,15 +106,3 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4107030172723665960
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3175068599583916515}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

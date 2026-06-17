@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Splines;
 
 public enum UseType
 {
@@ -10,39 +9,32 @@ public enum UseType
 public class EnemyAI : MonoBehaviour
 {
     UnitManager unitManager;
+    CardManager cardManager;
 
-    [SerializeField] CardManager enemyCardManager;
-    [SerializeField] UnitCardDrop unitDrop;
+    [SerializeField] UnitDrop unitDrop;
 
-    private Dictionary<CardType, Unit> enemylist = new Dictionary<CardType, Unit>();
+    List<CardType> typeList = new List<CardType>();
 
     UseType useType;
 
-    [SerializeField] Transform enviornmentPanel;
-    [SerializeField] Transform roadPanel;
-    [SerializeField] Transform castlePanel;
+    CardType topType;
+    CardType middleType;
+    CardType bottomType;
 
-    [SerializeField] GameObject[] enviornmentCardPrefab;
-    [SerializeField] GameObject[] roadCardPrefab;
-    [SerializeField] GameObject[] castleCardPrefab;
-
-    [SerializeField] private Sprite cardBack;
+    Unit selectedUnit;
 
     int wasteCount = 0;
-
     int environmentCount = 0;
     int roadCount = 0;
-    int castleCount = 0;
-
-    int max = 0;
-    int middle = 0;
-    int min = 0;
+    int castleCount = 0;   
 
     float timer = 0;
 
     void Start()
     {
         unitManager = UnitManager.instance;
+        cardManager = CardManager.instance;
+
         useType = UseType.None;
     }
 
@@ -58,7 +50,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    private void CheckEnemyUnits()
+    void CheckEnemyUnits()
     {
         List<Unit> units = unitManager.GetUnitLists();
 
@@ -67,115 +59,94 @@ public class EnemyAI : MonoBehaviour
             if (unit.GetTeamType() == TeamType.Enemy)
             {
                 if (unit.GetCardType() == CardType.Environment)
-                {
-                    enemylist.Add(CardType.Environment, unit);
+                {               
                     environmentCount++;
                     Debug.Log("환경 타입 추가");
                 }
                 else if (unit.GetCardType() == CardType.Road)
                 {
-                    enemylist.Add(CardType.Road, unit);
                     roadCount++;
                     Debug.Log("길 타입 추가");
                 }
                 else if (unit.GetCardType() == CardType.Castle)
                 {
-                    enemylist.Add(CardType.Castle, unit);
                     castleCount++;
                     Debug.Log("성 타입 추가");
                 }
+
+                typeList.Add(unit.GetCardType());
             }
-        }
-
-        CheckTheTypes();
-    }
-
-    private void CheckTheTypes()
-    {
-        if (environmentCount >= roadCount && environmentCount >= castleCount)
-        {
-            max = environmentCount;
-            middle = Mathf.Max(roadCount, castleCount);
-            min = Mathf.Min(roadCount, castleCount);
-            Debug.Log("환경 타입이 가장 많음");
-        }
-        else if (roadCount >= environmentCount && roadCount >= castleCount)
-        {
-            max = roadCount;
-            middle = Mathf.Max(environmentCount, castleCount);
-            min = Mathf.Min(environmentCount, castleCount);
-            Debug.Log("길 타입이 가장 많음");
-        }
-        else
-        {
-            max = castleCount;
-            middle = Mathf.Max(environmentCount, roadCount);
-            min = Mathf.Min(environmentCount, roadCount);
-            Debug.Log("성 타입이 가장 많음");
         }
 
         PickTheWaste();
     }
 
 
-    private void PickTheWaste()
+    void PickTheWaste()
     {
-        if (enemylist.Count == 0)
+        int totalCount = environmentCount + roadCount + castleCount;
+
+        if (totalCount <= 0)
             return;
 
-        int rand = Random.Range(1, enemylist.Count + 1);
+        int rand = Random.Range(0, totalCount);
 
-        if (rand <= max)
+        if (rand < environmentCount)
         {
-            if (enemylist.TryGetValue(CardType.Environment, out Unit unit))
-            {
-                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.2f);
-                Debug.Log("환경 타입 이동");
-                wasteCount++;
-            }
-            else
-            {
-                Debug.Log("다시 찾기");
-                PickTheWaste();
-            }
+            RandomUnitMove(CardType.Environment);
         }
-        else if (rand < max + middle && rand > max)
+        else if (rand < environmentCount + roadCount)
         {
-            if (enemylist.TryGetValue(CardType.Road, out Unit unit))
-            {
-                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.2f);
-                Debug.Log("길 타입 이동");
-                wasteCount++;
-            }
-            else
-            {
-                Debug.Log("다시 찾기");
-                PickTheWaste();
-            }
+            RandomUnitMove(CardType.Road);
         }
-        else if (rand < max + middle + min && rand > max + middle)
+        else
         {
-            if (enemylist.TryGetValue(CardType.Castle, out Unit unit))
-            {
-                unit.transform.position = Vector3.MoveTowards(unit.transform.position, unitDrop.transform.position, 0.2f);
-                Debug.Log("성 타입 이동");
-                wasteCount++;
-            }
-            else
-            {
-                Debug.Log("다시 찾기");
-                PickTheWaste();
-            }
+            RandomUnitMove(CardType.Castle);
         }
 
         if (wasteCount >= 3)
         {
-            enemyCardManager.MakeCard(environmentCount, roadCount, castleCount, unitDrop);
+            //
         }
     }
 
+    void RandomUnitMove(CardType type)
+    {
+        List<Unit> unitList = new List<Unit>();
+        List<Unit> units = unitManager.GetUnitLists();
 
-    // 먼저 쓰는건 가지고 있는 카드들 중 랜덤
-    // 동시에 쓰는건 낮은 확률
-    // 늦게 쓰는건 팀 유닛 타입별로 유리한거 판단
+        foreach (Unit unit in units)
+        {
+            if (unit == null)
+                continue;
+
+            if (unit.GetTeamType() != TeamType.Enemy)
+                continue;
+
+            if (unit.GetCardType() != type)
+                continue;
+
+            unitList.Add(unit);
+        }
+
+        if (unitList.Count == 0)
+            return;
+
+        int rand = Random.Range(0, unitList.Count);
+        selectedUnit = unitList[rand];
+
+        selectedUnit.transform.position = Vector3.Lerp(
+            selectedUnit.transform.position,
+            unitDrop.transform.position,
+            Time.deltaTime * 2f
+        );
+
+        wasteCount++;
+
+        Debug.Log(type + " 타입 이동");
+    }
 }
+
+// 먼저 쓰는건 가지고 있는 카드들 중 랜덤
+// 동시에 쓰는건 낮은 확률
+// 늦게 쓰는건 팀 유닛 타입별로 유리한거 판단

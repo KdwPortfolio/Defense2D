@@ -10,10 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6480527764200608229}
   - component: {fileID: 483160562382584137}
-  - component: {fileID: 1741425825318606742}
-  - component: {fileID: 7667169664631844548}
-  - component: {fileID: -1040529693990865825}
-  - component: {fileID: 5449629720359384478}
+  - component: {fileID: -3140439761778553125}
   - component: {fileID: 2866558213370833842}
   - component: {fileID: 1318980994164438885}
   - component: {fileID: -1778886804068387492}
@@ -91,7 +88,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1741425825318606742
+--- !u!114 &-3140439761778553125
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -103,61 +100,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  atkType: 1
+  teamType: 2
+  attackType: 1
   cardType: 2
-  teamCheck: {fileID: 7667169664631844548}
   statSO: {fileID: 11400000, guid: b83e2752e94ddb742abfb0593c5e0653, type: 2}
   attackPrefabs:
   - {fileID: 6929469824229719418, guid: dc2f0dc09b176504eb8070e1b746bfa8, type: 3}
-  - {fileID: 6853363241887059285, guid: eed307f57db97e748902374f4cd891b8, type: 3}
---- !u!114 &7667169664631844548
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3460752542670435467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  teamType: 2
---- !u!114 &-1040529693990865825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3460752542670435467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29a074d529cf945029ef7cf40540c9df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Target: {fileID: 5564449863048067657, guid: d6e2aab0ba044ef4c9055cb4cc064c45, type: 3}
-  m_PlayOnAwake: 0
-  m_LoopMode: 0
-  m_Method: 0
-  m_Duration: 2
-  m_MaxSpeed: 652.74976
-  m_EasingMode: 3
-  m_AlignmentMode: 1
-  m_ObjectForwardAxis: 0
-  m_ObjectUpAxis: 1
-  m_StartOffset: 0
---- !u!114 &5449629720359384478
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3460752542670435467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!95 &2866558213370833842
 Animator:
   serializedVersion: 5

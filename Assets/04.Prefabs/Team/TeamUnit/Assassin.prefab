@@ -10,9 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3189870424579867158}
   - component: {fileID: 8854372230326089135}
-  - component: {fileID: 32651546055649602}
-  - component: {fileID: 3047780302699078471}
-  - component: {fileID: 1041781114183695371}
+  - component: {fileID: -6176340591539111430}
   - component: {fileID: 9004385291454054354}
   - component: {fileID: 4233282565251499560}
   - component: {fileID: 2563886097287256861}
@@ -90,7 +88,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &32651546055649602
+--- !u!114 &-6176340591539111430
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -102,37 +100,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  atkType: 1
+  teamType: 1
+  attackType: 1
   cardType: 2
-  teamCheck: {fileID: 3047780302699078471}
   statSO: {fileID: 11400000, guid: d73ebe1aacdb3b648a62c0223c2ff9e5, type: 2}
   attackPrefabs:
   - {fileID: 3920194281893835019, guid: 5499b1e87a2c70447a3b53bac5e1ccca, type: 3}
---- !u!114 &3047780302699078471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8679661949836932877}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  teamType: 1
---- !u!114 &1041781114183695371
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8679661949836932877}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!70 &9004385291454054354
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

@@ -3,14 +3,16 @@ using UnityEngine;
 public class Castle : MonoBehaviour
 {
     [SerializeField] TeamType teamType;
-    StatSO statSO;
+    [SerializeField] StatSO statSO;
+    [SerializeField] Sprite[] castleDestroyLevel;
 
     SpriteRenderer spriteRend;
     Color ogColor;
     Animator anim;
+    
+    int health = 0;
 
-    [SerializeField] Sprite[] castleDestroyLevel; 
-    int health;
+    bool isDestroyed = false;
 
     void Awake()
     {
@@ -27,10 +29,15 @@ public class Castle : MonoBehaviour
 
     public void DecreaseHp(int enemyDamage)
     {
+        if (isDestroyed)
+            return;
+
         health -= enemyDamage;
 
         if (health <= 0)
         {
+            isDestroyed = true;
+
             anim.SetInteger("DestroyCount", 3);
             SetSprite(3);
         }

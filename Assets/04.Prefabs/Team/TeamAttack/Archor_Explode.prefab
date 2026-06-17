@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7690439503673437457}
   - component: {fileID: 4195991076127226651}
-  - component: {fileID: 2357168749119178719}
+  - component: {fileID: -1988856453514625158}
   - component: {fileID: 7855297803889048675}
   m_Layer: 0
   m_Name: Archor_Explode
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &2357168749119178719
+--- !u!114 &-1988856453514625158
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

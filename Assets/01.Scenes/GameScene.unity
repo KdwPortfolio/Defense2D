@@ -507,7 +507,7 @@ GameObject:
   - component: {fileID: 258952331}
   - component: {fileID: 258952330}
   m_Layer: 0
-  m_Name: TeamDrop01
+  m_Name: UnitDrop01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -589,9 +589,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb84a98787438e4bbd0b9fcc78ba44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cardManager: {fileID: 2074791871}
-  dropType: 2
-  unitDropIndex: 0
+  teamType: 0
 --- !u!114 &258952332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -905,59 +903,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &361342769
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 361342770}
-  - component: {fileID: 361342771}
-  m_Layer: 0
-  m_Name: EnemyCardManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &361342770
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 361342769}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1388508526}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &361342771
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 361342769}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5f926bc04bfcbe47bb49985643ee930, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  teamType: 0
-  cardAffect: {fileID: 0}
-  unitGenerator: {fileID: 0}
-  cardDrop: {fileID: 706063192}
-  typeIconPrefab: []
-  enviornmentCardPrefab: []
-  roadCardPrefab: []
-  castleCardPrefab: []
-  cardBack: {fileID: 21300000, guid: 2cb1f2c6d82a6474a942ec03d766644c, type: 3}
 --- !u!1 &405641634
 GameObject:
   m_ObjectHideFlags: 0
@@ -1048,7 +993,7 @@ GameObject:
   - component: {fileID: 406754266}
   - component: {fileID: 406754265}
   m_Layer: 0
-  m_Name: TeamDrop03
+  m_Name: UnitDrop03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1130,9 +1075,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb84a98787438e4bbd0b9fcc78ba44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cardManager: {fileID: 2074791871}
-  dropType: 2
-  unitDropIndex: 2
+  teamType: 1
 --- !u!114 &406754267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1570,7 +1513,7 @@ GameObject:
   - component: {fileID: 481382996}
   - component: {fileID: 481382995}
   m_Layer: 0
-  m_Name: TeamDrop02
+  m_Name: UnitDrop02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1652,9 +1595,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb84a98787438e4bbd0b9fcc78ba44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cardManager: {fileID: 2074791871}
-  dropType: 2
-  unitDropIndex: 1
+  teamType: 0
 --- !u!114 &481382997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1798,7 +1739,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c5058d3f79d6b4caab1c60f795739f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainCamera: {fileID: 519420031}
   LeftRightImg:
   - {fileID: 405641636}
   - {fileID: 519835855}
@@ -2316,7 +2256,6 @@ GameObject:
   - component: {fileID: 673889856}
   - component: {fileID: 673889855}
   - component: {fileID: 673889861}
-  - component: {fileID: 673889863}
   - component: {fileID: 673889859}
   - component: {fileID: 673889860}
   m_Layer: 0
@@ -2472,22 +2411,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   teamType: 2
+  statSO: {fileID: 11400000, guid: ba9688ad392dd054f88c3c1bace1c2e3, type: 2}
   castleDestroyLevel:
   - {fileID: -1261728842, guid: 9cb03ed12a46ed9498c713bab81b273e, type: 3}
   - {fileID: -1892351081, guid: 592f17f5a0be5fa498c6bbbac0e79568, type: 3}
   - {fileID: 1800990691, guid: 1b53574db591b6142b70f92de2f0bf3e, type: 3}
---- !u!114 &673889863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 673889854}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &678466951
 GameObject:
   m_ObjectHideFlags: 0
@@ -2532,27 +2460,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30bb982eedf6ac4d8ae5b437b3e8d88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  teamUnitManager: {fileID: 1599790002}
   spawnSO:
   - {fileID: 11400000, guid: 69104f586207ea24d98e44f7584a627f, type: 2}
   - {fileID: 11400000, guid: 6bc0d11eff1cfdd42a69a4c3ab8ed307, type: 2}
   - {fileID: 11400000, guid: e26f97961c1a82244a32cf1d41670497, type: 2}
   - {fileID: 11400000, guid: 054252bb5fa6e0143a3dda1a8d99ae61, type: 2}
   - {fileID: 11400000, guid: 029b0667b2d1cd2469f36d5fae37c004, type: 2}
-  castle: {fileID: 1535157378}
-  buttonFills:
+  castle: {fileID: 1535157380}
+  buttonFill:
   - {fileID: 660180603}
   - {fileID: 339467740}
   - {fileID: 1548237713}
   - {fileID: 1799206889}
   - {fileID: 344692235}
-  spawnPrices:
+  spawnPrice:
   - {fileID: 1447185252}
   - {fileID: 525420026}
   - {fileID: 471889591}
   - {fileID: 852504616}
   - {fileID: 1368870248}
-  goldText: {fileID: 679518527}
 --- !u!1 &679518525
 GameObject:
   m_ObjectHideFlags: 0
@@ -2699,7 +2625,6 @@ GameObject:
   m_Component:
   - component: {fileID: 706063192}
   - component: {fileID: 706063195}
-  - component: {fileID: 706063196}
   - component: {fileID: 706063194}
   - component: {fileID: 706063193}
   m_Layer: 0
@@ -2811,21 +2736,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &706063196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706063191}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccb84a98787438e4bbd0b9fcc78ba44e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cardManager: {fileID: 2074791871}
-  dropType: 1
-  unitDropIndex: 0
 --- !u!1 &707912468
 GameObject:
   m_ObjectHideFlags: 0
@@ -3490,10 +3400,10 @@ GameObject:
   - component: {fileID: 1020295512}
   - component: {fileID: 1020295516}
   - component: {fileID: 1020295515}
-  - component: {fileID: 1020295514}
+  - component: {fileID: 1020295517}
   - component: {fileID: 1020295513}
   m_Layer: 0
-  m_Name: EnemyCard
+  m_Name: EnemyUnitDrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3564,21 +3474,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 200, y: 275}
   m_EdgeRadius: 0
---- !u!114 &1020295514
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1020295511}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccb84a98787438e4bbd0b9fcc78ba44e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cardManager: {fileID: 2074791871}
-  dropType: 3
-  unitDropIndex: 0
 --- !u!114 &1020295515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3617,6 +3512,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1020295511}
   m_CullTransparentMesh: 1
+--- !u!114 &1020295517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020295511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb84a98787438e4bbd0b9fcc78ba44e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  teamType: 2
 --- !u!1 &1075033875
 GameObject:
   m_ObjectHideFlags: 0
@@ -3920,15 +3828,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ae616f4c4db68d41868c6d269a43fb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyCardManager: {fileID: 361342771}
-  unitDrop: {fileID: 1020295514}
-  enviornmentPanel: {fileID: 707912469}
-  roadPanel: {fileID: 229468291}
-  castlePanel: {fileID: 913509882}
-  enviornmentCardPrefab: []
-  roadCardPrefab: []
-  castleCardPrefab: []
-  cardBack: {fileID: 21300000, guid: 2cb1f2c6d82a6474a942ec03d766644c, type: 3}
+  unitDrop: {fileID: 0}
 --- !u!1 &1261279947
 GameObject:
   m_ObjectHideFlags: 0
@@ -4170,7 +4070,6 @@ Transform:
   - {fileID: 1186399509}
   - {fileID: 271501883}
   - {fileID: 2074791872}
-  - {fileID: 361342770}
   - {fileID: 1599790001}
   - {fileID: 1885123155}
   m_Father: {fileID: 0}
@@ -4556,7 +4455,6 @@ GameObject:
   - component: {fileID: 1535157380}
   - component: {fileID: 1535157379}
   - component: {fileID: 1535157385}
-  - component: {fileID: 1535157387}
   - component: {fileID: 1535157383}
   - component: {fileID: 1535157384}
   m_Layer: 0
@@ -4712,22 +4610,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   teamType: 1
+  statSO: {fileID: 11400000, guid: dc91207c667f2e7458d573aa54ea5839, type: 2}
   castleDestroyLevel:
   - {fileID: -619817354, guid: 49b4f2107e06e9d49876f2d87ed9f457, type: 3}
   - {fileID: 410306423, guid: 7a205959b7577fc42b4fa3995d3fdcac, type: 3}
   - {fileID: -1349300403, guid: d7f60d5853d21034aba253abb0e6eb37, type: 3}
---- !u!114 &1535157387
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1535157378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1548237710
 GameObject:
   m_ObjectHideFlags: 0
@@ -6287,7 +6174,7 @@ GameObject:
   - component: {fileID: 2074791871}
   - component: {fileID: 2074791873}
   m_Layer: 0
-  m_Name: TeamCardManager
+  m_Name: CardManager
   m_TagString: CardManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6305,15 +6192,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5f926bc04bfcbe47bb49985643ee930, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  teamType: 1
   cardAffect: {fileID: 2074791873}
-  unitGenerator: {fileID: 678466954}
-  cardDrop: {fileID: 706063192}
-  typeIconPrefab:
-  - {fileID: 1850181016338221933, guid: ef9fc46e63c66a54cb9f42c671ca8a9c, type: 3}
-  - {fileID: 8480901395019673780, guid: 0d2e22a72eb60304d9c53cb60b6c37f0, type: 3}
-  - {fileID: 5713890758733229360, guid: 35630ba6a5428be408758ccebbc9ccff, type: 3}
-  enviornmentCardPrefab:
+  teamCardDrop: {fileID: 706063191}
+  environmentCardPrefab:
   - {fileID: 5988317299237609822, guid: bcbf4b9110d042843abad5beb6418985, type: 3}
   - {fileID: 4632274267919536845, guid: bd89e350ea3a6ec4d92533837e4379cf, type: 3}
   roadCardPrefab:
@@ -6322,7 +6203,10 @@ MonoBehaviour:
   castleCardPrefab:
   - {fileID: 133254752040940082, guid: 52ac0144db6e6b9488c395a84fdc6368, type: 3}
   - {fileID: 4696734222128556761, guid: 40bb983b879d6b74ba53e48fce9099c9, type: 3}
-  cardBack: {fileID: 21300000, guid: 2cb1f2c6d82a6474a942ec03d766644c, type: 3}
+  typeIconPrefab:
+  - {fileID: 1850181016338221933, guid: ef9fc46e63c66a54cb9f42c671ca8a9c, type: 3}
+  - {fileID: 8480901395019673780, guid: 0d2e22a72eb60304d9c53cb60b6c37f0, type: 3}
+  - {fileID: 5713890758733229360, guid: 35630ba6a5428be408758ccebbc9ccff, type: 3}
 --- !u!4 &2074791872
 Transform:
   m_ObjectHideFlags: 0
@@ -6358,15 +6242,9 @@ MonoBehaviour:
   road: {fileID: 587700327}
   roadPanel: {fileID: 229468291}
   castleTransform: {fileID: 0}
-  goldIconPrefab:
-  - {fileID: 0}
-  - {fileID: 0}
-  backgrounds:
-  - {fileID: 21300000, guid: 3b2d75793c4acd34d8e467ecf6d77ad1, type: 3}
-  - {fileID: 21300000, guid: 61923a26db1ead04084fa3286ec05904, type: 3}
-  roads:
-  - {fileID: 21300000, guid: dba2064c967f59a4a83e9a7933d81876, type: 3}
-  - {fileID: 21300000, guid: 8aac2801967c95246be8adbb05c1fd56, type: 3}
+  goldIconSprite: []
+  backgroundSprite: []
+  roadSprite: []
   goldDropEffectPrefab: {fileID: 8162489830449047653, guid: f0d67a6ca7142444493fa483398cc929, type: 3}
   walkwayPrefab: {fileID: 3341290659452227503, guid: 3d9519080edc986408239335059a433a, type: 3}
   firstholePrefab: {fileID: 3911637928285162050, guid: 1031a44e3b9c40640a00956535d89240, type: 3}

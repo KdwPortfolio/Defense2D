@@ -10,9 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5922337367544377406}
   - component: {fileID: 9214848350087092575}
-  - component: {fileID: 6204337533638932000}
-  - component: {fileID: 6451889887498274031}
-  - component: {fileID: 1514918884045173420}
+  - component: {fileID: -893089041421205402}
   - component: {fileID: 6662520414194131036}
   - component: {fileID: 4711466658978248996}
   - component: {fileID: 3448851767566900047}
@@ -90,7 +88,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &6204337533638932000
+--- !u!114 &-893089041421205402
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -102,38 +100,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ea863315b102442a08d200e4d87878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  atkType: 3
+  teamType: 1
+  attackType: 3
   cardType: 1
-  teamCheck: {fileID: 6451889887498274031}
   statSO: {fileID: 11400000, guid: 0abd5ad5a680e764294d126007760250, type: 2}
   attackPrefabs:
   - {fileID: 3081187445737557785, guid: fab72b860a374c143a2e9bf77be5c952, type: 3}
   - {fileID: 2070732345838639752, guid: 1489f479367285c479530f957dcc9e35, type: 3}
---- !u!114 &6451889887498274031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2908744032242313427}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb39ec12e38447e458f7193651dbaed6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  teamType: 1
---- !u!114 &1514918884045173420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2908744032242313427}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!70 &6662520414194131036
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

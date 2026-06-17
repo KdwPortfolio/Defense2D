@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 public class CameraController : MonoBehaviour
 {
-    [SerializeField] private Camera mainCamera;
     [SerializeField] private Image[] LeftRightImg;
 
     private Color ogColor;
@@ -22,9 +21,9 @@ public class CameraController : MonoBehaviour
         {
             LeftRightImg[0].color = new Color(0, 1, 0, 0.5f);
         }
-        else if (Input.GetKey(KeyCode.A) && mainCamera.transform.position.x > 0f)
+        else if (Input.GetKey(KeyCode.A) && gameObject.transform.position.x > 0f)
         { 
-            mainCamera.transform.Translate(-cameraMoveAmount * Time.deltaTime, 0, 0);
+            gameObject.transform.Translate(-cameraMoveAmount * Time.deltaTime, 0, 0);
         }
         else if (Input.GetKeyUp(KeyCode.A))
         {
@@ -35,20 +34,20 @@ public class CameraController : MonoBehaviour
         {
             LeftRightImg[1].color = new Color(0, 1, 0, 0.5f);
         }
-        else if (Input.GetKey(KeyCode.D) && mainCamera.transform.position.x < 14f)
+        else if (Input.GetKey(KeyCode.D) && gameObject.transform.position.x < 14f)
         {
-            mainCamera.transform.Translate(cameraMoveAmount * Time.deltaTime, 0, 0);
+            gameObject.transform.Translate(cameraMoveAmount * Time.deltaTime, 0, 0);
         }
         else if (Input.GetKeyUp(KeyCode.D))
         {
             LeftRightImg[1].color = ogColor;
         }
 
-        if (Input.GetKey(KeyCode.A) && mainCamera.transform.position.x <= 0f)
+        if (Input.GetKey(KeyCode.A) && gameObject.transform.position.x <= 0f)
         {
             LeftRightImg[0].color = new Color(1, 0, 0, 0.5f);
         }
-        else if (Input.GetKey(KeyCode.D) && mainCamera.transform.position.x >= 14f)
+        else if (Input.GetKey(KeyCode.D) && gameObject.transform.position.x >= 14f)
         {
             LeftRightImg[1].color = new Color(1, 0, 0, 0.5f);
         }

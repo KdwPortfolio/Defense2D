@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5829705126644931519}
   - component: {fileID: 5593167367253434261}
-  - component: {fileID: 4958594659631788180}
+  - component: {fileID: -5161138435140402937}
   - component: {fileID: 163490570326535204}
   m_Layer: 0
   m_Name: GoblinAttack_Explode
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &4958594659631788180
+--- !u!114 &-5161138435140402937
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

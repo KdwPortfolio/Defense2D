@@ -4,16 +4,15 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - CardDrop
   - RoadArea
-  - NoRoadArea
-  - CardManager
   - UnitManager
   - Castle
   - Team
   - Enemy
   - TeamAttack
   - EnemyAttack
+  - TeamCardManager
+  - EnemyCardManager
   layers:
   - Default
   - TransparentFX

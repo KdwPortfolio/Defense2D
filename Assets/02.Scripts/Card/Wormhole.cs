@@ -203,7 +203,7 @@ public class Wormhole : MonoBehaviour
         secondHole = second;
     }
 
-    private void CompareXPos()
+    void CompareXPos()
     {
         if (firstHole == null || secondHole == null)
             return;
@@ -229,7 +229,7 @@ public class Wormhole : MonoBehaviour
         right.SetPair(left, right);
     }
     
-    private void DecreaseHitCount()
+    void DecreaseHitCount()
     {
         if (firstHole == null || secondHole == null)
             return;

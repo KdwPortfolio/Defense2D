@@ -8,12 +8,11 @@ public enum CardName
     Desert, Volcano, Walkway, Wormhole, Tax, Drum
 }
 
-public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
+public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    [SerializeField] private CardName cardName;
+    [SerializeField] CardName cardName;
 
-    private CardManager cardManager;
-    [SerializeField] private Slider sliderPrefab;
+    CardManager teamCardManager;
 
     BoxCollider2D boxColl;
     Transform ogParent;
@@ -22,33 +21,23 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
     Canvas canvas;
     Vector2 ogPos;
 
-    private bool isDrag;
-    private bool isUsed;
+    bool isDrag;
+    bool isWatching;
 
-    private bool isPressed;
-    private bool isWatching;
-
-    void Start()
+    void Awake()
     {
-        GameObject cm = GameObject.FindGameObjectWithTag("CardManager");
-        cardManager = cm.GetComponent<CardManager>();
-
         rect = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
         boxColl = GetComponent<BoxCollider2D>();
+    }
+
+    void Start()
+    {
+        GameObject obj = GameObject.FindGameObjectWithTag("TeamCardManager");
+        teamCardManager = obj.GetComponent<CardManager>();
 
         ogPos = rect.anchoredPosition;
         ogParent = transform.parent;
-    }
-
-    public CardName GetCardName()
-    {
-        return cardName;
-    }
-
-    public void SetIsUsed(bool tf)
-    {
-        isUsed = tf;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -66,12 +55,8 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
             return;
 
         isWatching = false;
-        StopCoroutine(PressDurationCheck());
-        if (pressSlider != null)
-            Destroy(pressSlider.gameObject);
 
-        rect.anchoredPosition += eventData.delta / canvas.scaleFactor;
-        cardManager.SetActiveCardDrop(true);
+        rect.anchoredPosition += eventData.delta / canvas.scaleFactor;      
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -81,83 +66,37 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
         isDrag = false;
 
-        if (isUsed == false)
+        float distance = Vector2.Distance(transform.position, ogPos);
+        Debug.Log(distance);
+
+        if (distance >= 1.5f)
+        {
+            teamCardManager.UseCard(this.gameObject);
+        }
+        else
         {
             ResetPos();
-            cardManager.SetActiveCardDrop(false);
         }
     }
 
-    public void OnPointerDown(PointerEventData eventData)
+    public void ScaleAtMiddle()
     {
         if (!isWatching)
         {
-            isPressed = true;
-            pressSlider = Instantiate(sliderPrefab, transform.parent);
+            transform.SetParent(ogParent.parent);
 
-            StartCoroutine(PressDurationCheck());
+            if (pressSlider != null)
+                Destroy(pressSlider.gameObject);
+
+            rect.anchoredPosition = new Vector2(0, 0);
+            rect.localScale = new Vector2(2f, 2f);
+
+            isWatching = true;
         }
-    }
-
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        isWatching = false;
-    }
-
-    private IEnumerator PressDurationCheck()
-    {
-        if (isPressed)
+        else if (isWatching)
         {
-            for (int i = 0; i < 10; i++)
-            {
-                yield return new WaitForSeconds(0.2f);
-                pressSlider.value += 0.2f;
-
-                if (i >= 9)
-                {
-                    boxColl.enabled = false;
-                    StartCoroutine(ScaleAtMiddle());
-                    isWatching = true;
-
-                }
-            }
-        }
-    }
-
-    public void OnPointerUp(PointerEventData eventData)
-    {
-        isPressed = false;
-
-        if (pressSlider != null)
-            Destroy(pressSlider.gameObject);
-
-        StopCoroutine(PressDurationCheck());
-    }
-
-    public IEnumerator ScaleAtMiddle()
-    {
-        transform.SetParent(ogParent.parent);
-
-        if (pressSlider != null)
-            Destroy(pressSlider.gameObject);
-
-        rect.anchoredPosition = new Vector2(0, 0);
-        rect.localScale = new Vector2(2f, 2f);
-
-        for (int j = 0; j < 10; j++)
-        {
-            yield return new WaitForSeconds(0.5f);
-
-            if (j >= 9)
-            {
-                ResetPos();
-                StopCoroutine(PressDurationCheck());
-            }
-
-            if (isWatching)
-                continue;
-            else
-                ResetPos();
+            ResetPos();
+            isWatching = false;
         }
     }
 
@@ -170,5 +109,10 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
         rect.anchoredPosition = ogPos;
         rect.localScale = Vector2.one;
+    }
+
+    public CardName GetCardName()
+    {
+        return cardName;
     }
 }

@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class CardAffect : MonoBehaviour
 {
+    [SerializeField] TeamType teamType;
+
     UnitManager unitManager;
 
     GameObject[] bothCastle;

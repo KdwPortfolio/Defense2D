@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2959517619302801974}
   - component: {fileID: 6817389197083922754}
+  - component: {fileID: 6881251640804780275}
   - component: {fileID: 1719653429908333526}
   - component: {fileID: 349165261343582459}
   m_Layer: 0
@@ -86,6 +87,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6881251640804780275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8526340111517289846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7c9826db57c80946a773d7a4273ac32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  holeType: 2
+  noRoadPrefab: {fileID: 5889444024065522729, guid: 39687e2456906b44e85afaf528511343, type: 3}
+  secondHolePrefab: {fileID: 8526340111517289846}
 --- !u!70 &1719653429908333526
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

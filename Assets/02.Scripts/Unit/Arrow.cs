@@ -7,7 +7,7 @@ public class Arrow : MonoBehaviour
 
     Rigidbody2D rb;
 
-    private float arrowSpeed = 20f;
+    float arrowSpeed = 20f;
 
     void Start()
     {
@@ -18,6 +18,9 @@ public class Arrow : MonoBehaviour
     void OnTriggerEnter2D(Collider2D coll)
     {
         if (coll.GetComponent<Arrow>() || (!coll.GetComponent<Unit>() && !coll.GetComponent<Castle>())) 
+            return;
+
+        if (coll.GetComponent<Unit>().GetTeamType() == teamType)
             return;
 
         Vector3 currentPos = new Vector3(transform.position.x, transform.position.y, transform.position.z);

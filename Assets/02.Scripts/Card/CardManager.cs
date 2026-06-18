@@ -5,11 +5,12 @@ using UnityEngine.UI;
 
 public class CardManager : MonoBehaviour
 {
-    public static CardManager instance;
+    [SerializeField] TeamType teamType;
+
     TeamGenerator teamGenerator;
     [SerializeField] CardAffect cardAffect;
 
-    [SerializeField] GameObject teamCardDrop;
+    [SerializeField] GameObject cardDrop;
     [SerializeField] GameObject[] environmentCardPrefab;
     [SerializeField] GameObject[] roadCardPrefab;
     [SerializeField] GameObject[] castleCardPrefab;
@@ -24,22 +25,10 @@ public class CardManager : MonoBehaviour
     int currentCardCount = 0;
     int maxCardCount = 3;
 
-    void Awake()
-    {
-        if (instance != null)
-        {
-            Destroy(this);
-        }
-        else
-        {
-            instance = this;
-        }
-    }
+    [SerializeField] Sprite cardBack;
 
     void Start()
     {
-        SetActiveCardDrop(false);
-
         teamGenerator = TeamGenerator.instance;
 
         environmentCount = new int[3];
@@ -47,37 +36,51 @@ public class CardManager : MonoBehaviour
         castleCount = new int[maxCardCount];
     }
 
-    public void WasteTeamUnit(Unit unit, UnitDrop whichDrop)
+    public void WasteUnit(Unit unit, UnitDrop unitDrop)
     {
         if (unit == null)
             return;
 
-        index = whichDrop.GetUnitDropIndex();
+        if (teamType == TeamType.Team)
+        {
+            index = unitDrop.GetUnitDropIndex();
 
-        if (whichDrop.transform.childCount == 1 && whichDrop.transform.GetChild(0).TryGetComponent<Card>(out Card card))
-        {
-            GameManager.instance.WarnTxtAdd("이 자리에 이미 카드가 있습니다.");
-            return;
-        }      
+            if (unitDrop.transform.childCount == 1 && unitDrop.transform.GetChild(0).TryGetComponent<Card>(out Card card))
+            {
+                GameManager.instance.WarnTxtAdd("이 자리에 이미 카드가 있습니다.");
+                return;
+            }
 
-        TeamGenerator.instance.SetMaxSpawn(-1);
-        TeamGenerator.instance.SetCurrentSpawn(-1); 
+            TeamGenerator.instance.SetMaxSpawn(-1);
+            TeamGenerator.instance.SetCurrentSpawn(-1);
+        }     
+        else if (teamType == TeamType.Enemy)
+        {
+            Debug.Log("적 유닛 사용");
+        }
 
-        if (unit.GetCardType() == CardType.Environment)
+        CardType cardType = unit.GetCardType();
+        int i = 0;
+
+        switch (cardType)
         {
-            GameObject icon = Instantiate(typeIconPrefab[0], new Vector3(whichDrop.transform.position.x -0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
-            environmentCount[index]++;
+            case CardType.Environment:
+                i = 0;
+                environmentCount[index]++;
+                break;
+            case CardType.Road:
+                i = 1;
+                roadCount[index]++;
+                break;
+            case CardType.Castle:
+                i = 2;
+                castleCount[index]++;
+                break;               
         }
-        else if (unit.GetCardType() == CardType.Road)
-        {
-            GameObject icon = Instantiate(typeIconPrefab[1], new Vector3(whichDrop.transform.position.x - 0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
-            roadCount[index]++;
-        }
-        else if (unit.GetCardType() == CardType.Castle)
-        {
-            GameObject icon = Instantiate(typeIconPrefab[2], new Vector3(whichDrop.transform.position.x - 0.5f + (wasteCount * 0.5f), whichDrop.transform.position.y + 2f, whichDrop.transform.position.z), Quaternion.identity, whichDrop.transform);
-            castleCount[index]++;
-        }
+
+        GameObject icon = Instantiate(typeIconPrefab[i],
+                    new Vector3(unitDrop.transform.position.x - 0.5f + (wasteCount * 0.5f), unitDrop.transform.position.y + 2f, unitDrop.transform.position.z),
+                    Quaternion.identity, unitDrop.transform);
 
         wasteCount = environmentCount[index] + roadCount[index] + castleCount[index];
 
@@ -85,12 +88,12 @@ public class CardManager : MonoBehaviour
 
         if (wasteCount >= requireCount)
         {
-            foreach (Transform childs in whichDrop.transform)
+            foreach (Transform childs in unitDrop.transform)
             {
                 Destroy(childs.gameObject);
             }
 
-            MakeTeamCard(environmentCount[index], roadCount[index], castleCount[index], whichDrop);  
+            MakeCard(environmentCount[index], roadCount[index], castleCount[index], unitDrop);  
 
             environmentCount[index] = 0;
             roadCount[index] = 0;
@@ -99,7 +102,7 @@ public class CardManager : MonoBehaviour
         }
     }
 
-    public void MakeTeamCard(int environment, int road, int castle, UnitDrop unitDrop)
+    public void MakeCard(int environment, int road, int castle, UnitDrop unitDrop)
     {
         if (currentCardCount >= maxCardCount)
             return;
@@ -131,6 +134,11 @@ public class CardManager : MonoBehaviour
         GameObject cardPrefab = cardList[Random.Range(0, index)];
         GameObject card = Instantiate(cardPrefab, unitDrop.transform);
 
+        if (teamType == TeamType.Enemy)
+        {
+            card.GetComponent<Image>().sprite = cardBack;
+        }
+
         currentCardCount++;
     }
 
@@ -142,7 +150,7 @@ public class CardManager : MonoBehaviour
         cardRect.localScale = new Vector2(2f, 2f);
     }
 
-    public void UseTeamCard(GameObject card)
+    public void UseCard(GameObject card)
     {
         CardName cardName = card.GetComponent<Card>().GetCardName();
 
@@ -181,7 +189,7 @@ public class CardManager : MonoBehaviour
 
     public void SetActiveCardDrop(bool tf)
     {
-        teamCardDrop.SetActive(tf);
+        cardDrop.SetActive(tf);
     }
 
     public void ColorUnitDrop(UnitDrop unitDrop, Color color)

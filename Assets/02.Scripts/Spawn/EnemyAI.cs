@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public enum UseType
 {
@@ -9,17 +10,13 @@ public enum UseType
 public class EnemyAI : MonoBehaviour
 {
     UnitManager unitManager;
-    CardManager cardManager;
-
     [SerializeField] UnitDrop unitDrop;
+
+    [SerializeField] TextMeshProUGUI cardCountTxt;
 
     List<CardType> typeList = new List<CardType>();
 
     UseType useType;
-
-    CardType topType;
-    CardType middleType;
-    CardType bottomType;
 
     Unit selectedUnit;
 
@@ -28,26 +25,35 @@ public class EnemyAI : MonoBehaviour
     int roadCount = 0;
     int castleCount = 0;   
 
-    float timer = 0;
+    float checktimer = 0f;
+    float lerpTimer = 0f;
+    float maxLerpTime = 2f;
+
+    bool isCanMove = false;
 
     void Start()
     {
         unitManager = UnitManager.instance;
-        cardManager = CardManager.instance;
 
         useType = UseType.None;
     }
 
     void Update()
     {
-        timer += Time.deltaTime;
+        checktimer += Time.deltaTime;
 
-        if (timer >= 5.0f)
+        if (checktimer >= 5.0f)
         {
-            timer = 0f;
+            checktimer = 0f;
 
             CheckEnemyUnits();
         }
+
+        if (selectedUnit == null || unitDrop == null)
+            return;
+
+        if (isCanMove)
+            RandomUnitMove(selectedUnit, unitDrop);
     }
 
     void CheckEnemyUnits()
@@ -93,24 +99,19 @@ public class EnemyAI : MonoBehaviour
 
         if (rand < environmentCount)
         {
-            RandomUnitMove(CardType.Environment);
+            RandomUnitPick(CardType.Environment);
         }
         else if (rand < environmentCount + roadCount)
         {
-            RandomUnitMove(CardType.Road);
+            RandomUnitPick(CardType.Road);
         }
         else
         {
-            RandomUnitMove(CardType.Castle);
-        }
-
-        if (wasteCount >= 3)
-        {
-            //
+            RandomUnitPick(CardType.Castle);
         }
     }
 
-    void RandomUnitMove(CardType type)
+    void RandomUnitPick(CardType type)
     {
         List<Unit> unitList = new List<Unit>();
         List<Unit> units = unitManager.GetUnitLists();
@@ -134,18 +135,42 @@ public class EnemyAI : MonoBehaviour
 
         int rand = Random.Range(0, unitList.Count);
         selectedUnit = unitList[rand];
-
+ 
         selectedUnit.transform.position = Vector3.Lerp(
             selectedUnit.transform.position,
             unitDrop.transform.position,
             Time.deltaTime * 2f
         );
-
-        wasteCount++;
+      
+        isCanMove = true;
 
         Debug.Log(type + " 타입 이동");
     }
+
+    void RandomUnitMove(Unit selectedUnit, UnitDrop unitDrop)
+    {
+        lerpTimer += Time.deltaTime;
+
+        Vector3 distance = unitDrop.transform.position - selectedUnit.transform.position;
+        float remainDistance = distance.magnitude;
+        float remainTime = maxLerpTime - lerpTimer;
+
+        selectedUnit.transform.position = Vector3.Lerp(
+                    selectedUnit.transform.position,
+                    unitDrop.transform.position,
+                    (remainDistance / remainTime) * Time.deltaTime);
+
+        if (remainDistance < 0.01f)
+        {
+            selectedUnit.transform.position = unitDrop.transform.position;
+            wasteCount++;
+            cardCountTxt.text = wasteCount + "/ 3";
+            isCanMove = false;
+        }
+    }
 }
+
+
 
 // 먼저 쓰는건 가지고 있는 카드들 중 랜덤
 // 동시에 쓰는건 낮은 확률

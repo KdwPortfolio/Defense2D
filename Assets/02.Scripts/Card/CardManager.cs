@@ -10,7 +10,6 @@ public class CardManager : MonoBehaviour
     TeamGenerator teamGenerator;
     [SerializeField] CardAffect cardAffect;
 
-    [SerializeField] GameObject cardDrop;
     [SerializeField] GameObject[] environmentCardPrefab;
     [SerializeField] GameObject[] roadCardPrefab;
     [SerializeField] GameObject[] castleCardPrefab;
@@ -133,10 +132,17 @@ public class CardManager : MonoBehaviour
 
         GameObject cardPrefab = cardList[Random.Range(0, index)];
         GameObject card = Instantiate(cardPrefab, unitDrop.transform);
+        card.GetComponent<Card>().SetTeamType(teamType);
 
         if (teamType == TeamType.Enemy)
         {
             card.GetComponent<Image>().sprite = cardBack;
+            card.GetComponent<RectTransform>().sizeDelta = new Vector2(120f, 160f);
+
+            for (int i = 0; i < card.transform.childCount; i++)
+            {
+                card.transform.GetChild(i).gameObject.SetActive(false);
+            }
         }
 
         currentCardCount++;
@@ -153,6 +159,7 @@ public class CardManager : MonoBehaviour
     public void UseCard(GameObject card)
     {
         CardName cardName = card.GetComponent<Card>().GetCardName();
+        TeamType cardTeam = card.GetComponent<Card>().GetTeamType();
 
         switch (cardName)
         {
@@ -165,19 +172,19 @@ public class CardManager : MonoBehaviour
                 break;
 
             case CardName.Walkway:
-                cardAffect.Walkway();
+                cardAffect.Walkway(cardTeam);
                 break;
 
             case CardName.Wormhole:
-                cardAffect.Wormhole();
+                cardAffect.Wormhole(cardTeam);
                 break;
 
             case CardName.Tax:
-                cardAffect.Tax();
+                cardAffect.Tax(cardTeam);
                 break;
 
             case CardName.Drum:
-                cardAffect.Drum();
+                cardAffect.Drum(cardTeam);
                 break;
         }
 
@@ -185,11 +192,6 @@ public class CardManager : MonoBehaviour
         teamGenerator.SetMaxSpawn(requireCount);
 
         Destroy(card);             
-    }
-
-    public void SetActiveCardDrop(bool tf)
-    {
-        cardDrop.SetActive(tf);
     }
 
     public void ColorUnitDrop(UnitDrop unitDrop, Color color)

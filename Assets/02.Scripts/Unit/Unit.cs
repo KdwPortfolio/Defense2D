@@ -184,6 +184,17 @@ public class Unit: MonoBehaviour
         isDead = true;
     }
 
+    IEnumerator ChargeAttack()
+    {
+        Vector3 chargePos = new(transform.position.x, transform.position.y, transform.position.z);
+        Instantiate(attackPrefabs[1], chargePos, Quaternion.identity, gameObject.transform);
+
+        yield return new WaitForSeconds(1.0f);
+
+        Vector3 attackPos = new Vector3(closeTarget.transform.position.x, closeTarget.transform.position.y, transform.position.z);
+        Instantiate(attackPrefabs[0], attackPos, Quaternion.identity, gameObject.transform);
+    }
+
     void DistanceEnemy()
     {
         if (isDrag)
@@ -295,16 +306,6 @@ public class Unit: MonoBehaviour
         unitManager.AddList(this);
     }
 
-    IEnumerator ChargeAttack()
-    {
-        Vector3 chargePos = new(transform.position.x, transform.position.y, transform.position.z);
-        GameObject charge = Instantiate(attackPrefabs[1], chargePos, Quaternion.identity, gameObject.transform);
-
-        yield return new WaitForSeconds(1.0f);
-
-        Vector3 attackPos = new Vector3(closeTarget.transform.position.x, transform.position.y, transform.position.z);
-        GameObject attack = Instantiate(attackPrefabs[0], attackPos, Quaternion.identity, transform);
-    }
 
     public void DecreaseHp(int value)
     {

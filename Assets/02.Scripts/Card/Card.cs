@@ -11,6 +11,7 @@ public enum CardName
 public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [SerializeField] CardName cardName;
+    TeamType teamType;
 
     CardManager teamCardManager;
 
@@ -42,6 +43,9 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (teamType != TeamType.Team)
+            return;
+
         if (isWatching)
             return;
 
@@ -56,7 +60,7 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
         isWatching = false;
 
-        rect.anchoredPosition += eventData.delta / canvas.scaleFactor;      
+        rect.anchoredPosition += eventData.delta / canvas.scaleFactor;
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -66,10 +70,10 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 
         isDrag = false;
 
-        float distance = Vector2.Distance(transform.position, ogPos);
+        float distance = Vector2.Distance(rect.anchoredPosition, ogPos);
         Debug.Log(distance);
 
-        if (distance >= 1.5f)
+        if (distance >= 300f)
         {
             teamCardManager.UseCard(this.gameObject);
         }
@@ -114,5 +118,15 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
     public CardName GetCardName()
     {
         return cardName;
+    }
+
+    public TeamType GetTeamType()
+    {
+        return teamType;
+    }
+
+    public void SetTeamType(TeamType cardTeam)
+    {
+        teamType = cardTeam;
     }
 }

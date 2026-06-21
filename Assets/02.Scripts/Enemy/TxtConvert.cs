@@ -8,16 +8,16 @@ public class TxtConvert : MonoBehaviour
 {
     public static TxtConvert instance;
 
-    [SerializeField] private EnemyGenerator enemyGenerator;
+    [SerializeField] EnemyGenerator enemyGenerator;
 
-    private string[] fileName = new string[4];
+    string[] fileName = new string[4];
 
-    private Queue<SpawnData> spawnQueue = new Queue<SpawnData>();
+    Queue<SpawnData> spawnQueue = new Queue<SpawnData>();
 
-    private int waveCount = 0;
+    int waveCount = 0;
 
-    private int minRand = 0;
-    private int maxRand = 0;
+    int minRand = 0;
+    int maxRand = 0;
 
     void Awake()
     {
@@ -43,7 +43,7 @@ public class TxtConvert : MonoBehaviour
         StartCoroutine(WaveUpgradeDelay(waveCount));
     }
 
-    private IEnumerator WaveUpgradeDelay(int wave)
+    IEnumerator WaveUpgradeDelay(int wave)
     {
         float delay = 999f;
 
@@ -83,7 +83,7 @@ public class TxtConvert : MonoBehaviour
         WaveUpgrade();
     }
 
-    private void LoadTxt()
+    void LoadTxt()
     {
         int rand = Random.Range(minRand, maxRand + 1);
 
@@ -100,7 +100,7 @@ public class TxtConvert : MonoBehaviour
         SplitText(text);
     }
 
-    private void SplitText(string text)
+    void SplitText(string text)
     {
         spawnQueue.Clear();
 

@@ -20,8 +20,13 @@ public class Arrow : MonoBehaviour
         if (coll.GetComponent<Arrow>() || (!coll.GetComponent<Unit>() && !coll.GetComponent<Castle>())) 
             return;
 
-        if (coll.GetComponent<Unit>().GetTeamType() == teamType)
-            return;
+        if (coll.TryGetComponent<Unit>(out Unit unit))
+            if (unit.GetTeamType() == teamType)
+                return;
+
+        if (coll.TryGetComponent<Castle>(out Castle castle))
+            if (castle.GetTeamType() == teamType)
+                return;
 
         Vector3 currentPos = new Vector3(transform.position.x, transform.position.y, transform.position.z);
         Destroy(gameObject);

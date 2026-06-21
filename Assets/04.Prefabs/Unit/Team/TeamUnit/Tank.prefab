@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4247497983802390943}
   - component: {fileID: 105675686562247909}
   - component: {fileID: 760118583829261764}
+  - component: {fileID: -7707211843806016307}
   - component: {fileID: 8688924031495947578}
   - component: {fileID: 8587991197493465144}
   - component: {fileID: 7355120691771291809}
@@ -106,6 +107,18 @@ MonoBehaviour:
   statSO: {fileID: 11400000, guid: 6efd78ddd1ce03c4e9b680ae07dc2db1, type: 2}
   attackPrefabs:
   - {fileID: 5582178303457843020, guid: 2f6163df41678e644bf82d1f1c24c5ee, type: 3}
+--- !u!114 &-7707211843806016307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4051182594426098546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!70 &8688924031495947578
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

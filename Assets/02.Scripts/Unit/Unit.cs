@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -205,6 +204,13 @@ public class Unit: MonoBehaviour
         float closeDistance = float.MaxValue;
         closeTarget = null;
 
+        float distanceToCastle = Vector2.Distance(transform.position, targetCastle.transform.position);
+        if (distanceToCastle < closeDistance)
+        {
+            closeDistance = distanceToCastle;
+            closeTarget = targetCastle.gameObject;
+        }
+
         foreach (Unit targetUnit in unitList)
         {
             if (targetUnit == null || targetUnit.GetTeamType() == GetTeamType())
@@ -213,20 +219,14 @@ public class Unit: MonoBehaviour
             if (targetUnit == null || targetUnit.GetIsDrag())
                 continue;
 
-            float distanceToEnemy = Vector2.Distance(transform.position, targetUnit.transform.position);
-            float distanceToCastle = Vector2.Distance(transform.position, targetCastle.transform.position);
+            float distanceToEnemy = Vector2.Distance(transform.position, targetUnit.transform.position);         
 
             if (distanceToEnemy < closeDistance)
             {
                 closeDistance = distanceToEnemy;
                 closeTarget = targetUnit.gameObject;
             }
-            else if (distanceToCastle < closeDistance)
-            {
-                closeDistance = distanceToCastle;
-                closeTarget = targetCastle.gameObject;
-            }
-        }
+        }        
 
         if (closeTarget == null)
         {
@@ -327,6 +327,7 @@ public class Unit: MonoBehaviour
         isForceKnocked = true;
 
         yield return new WaitForSeconds(2f);
+        anim.SetBool("isGetHit", false);
         isForceKnocked = false;
     }
 

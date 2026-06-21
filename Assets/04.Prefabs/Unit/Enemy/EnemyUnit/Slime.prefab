@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3730156427857303804}
   - component: {fileID: 4148485568068026449}
   - component: {fileID: 911941694159436717}
+  - component: {fileID: 5997118935513285320}
   - component: {fileID: 2865411962693117278}
   - component: {fileID: 3749145421058668621}
   - component: {fileID: 7526813608175572265}
@@ -106,6 +107,18 @@ MonoBehaviour:
   statSO: {fileID: 11400000, guid: 9dd7fc5a1d2671b488ffedffb150c57a, type: 2}
   attackPrefabs:
   - {fileID: 5388285047186408866, guid: 8f103a7c124806145a1556a892c6ae53, type: 3}
+--- !u!114 &5997118935513285320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8883542668726549148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25f96f3adc4562046bd73b55787214c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!95 &2865411962693117278
 Animator:
   serializedVersion: 5

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Attack : MonoBehaviour
 {
-    private TeamType teamType;
+    TeamType teamType;
 
     List<GameObject> targetList;
 
@@ -11,9 +11,11 @@ public class Attack : MonoBehaviour
 
     void Start()
     {
+        teamType = gameObject.transform.parent.GetComponent<Unit>().GetTeamType();
+        Debug.Log(teamType);
+
         targetList = new List<GameObject>();
         damage = gameObject.transform.parent.GetComponent<Unit>().GetDamage();
-        teamType = gameObject.transform.parent.GetComponent<Unit>().GetTeamType();
     }
 
     void OnTriggerEnter2D(Collider2D coll)
@@ -21,8 +23,13 @@ public class Attack : MonoBehaviour
         if (!coll.GetComponent<Unit>() && !coll.GetComponent<Castle>())
             return;
 
-        if (coll.GetComponent<Unit>().GetTeamType() == teamType || coll.GetComponent<Castle>().GetTeamType() == teamType)
-            return;
+        if (coll.TryGetComponent<Unit>(out Unit unit))
+            if (unit.GetTeamType() == teamType)
+                return;
+
+        if (coll.TryGetComponent<Castle>(out Castle castle))
+            if (castle.GetTeamType() == teamType)
+                return;
 
         Unit parentUnit = transform.parent.GetComponent<Unit>();
 

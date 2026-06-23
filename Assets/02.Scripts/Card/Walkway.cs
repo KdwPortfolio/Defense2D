@@ -22,7 +22,7 @@ public class Walkway : MonoBehaviour
 
         roadArea = gameObject.transform.parent.gameObject;
         roadArea.GetComponent<BoxCollider2D>().enabled = true;
-        roadArea.GetComponent<SpriteRenderer>().enabled = true;
+        roadArea.GetComponent<SpriteRenderer>().enabled = true;      
     }
 
     void Update()
@@ -54,7 +54,7 @@ public class Walkway : MonoBehaviour
         StartCoroutine(WaitDespawnDelay(maxTime));
     }
 
-    private IEnumerator WaitDespawnDelay(float time)
+    IEnumerator WaitDespawnDelay(float time)
     {
         yield return new WaitForSeconds(time);
 

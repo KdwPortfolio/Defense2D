@@ -261,6 +261,7 @@ public class CardAffect : MonoBehaviour
         Destroy(drumMan);
         SetIsCastleCardActive(false);
     }
+    
 
     void DamageAll(int value)
     {

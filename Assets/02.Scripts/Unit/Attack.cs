@@ -55,7 +55,7 @@ public class Attack : MonoBehaviour
         Damage(targetList);
     }
 
-    private void Damage(List<GameObject> targetList)
+    void Damage(List<GameObject> targetList)
     {
         if (targetList.Count == 0)
             return;
@@ -66,7 +66,8 @@ public class Attack : MonoBehaviour
             {
                 u.GetHit(damage);
             }
-            else if (target.TryGetComponent<Castle>(out Castle c))
+
+            if (target.TryGetComponent<Castle>(out Castle c))
             {
                 c.DecreaseHp(damage);
             }

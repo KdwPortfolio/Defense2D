@@ -6,8 +6,11 @@ using UnityEngine.UI;
 public class CardManager : MonoBehaviour
 {
     [SerializeField] TeamType teamType;
+    CardType recentCardType;
 
-    TeamGenerator teamGenerator;
+    [SerializeField] TeamGenerator teamGenerator;
+    EnemyAI enemyAI;
+
     [SerializeField] CardAffect cardAffect;
 
     [SerializeField] GameObject[] environmentCardPrefab;
@@ -28,7 +31,7 @@ public class CardManager : MonoBehaviour
 
     void Start()
     {
-        teamGenerator = TeamGenerator.instance;
+        enemyAI = EnemyAI.instance;
 
         environmentCount = new int[3];
         roadCount = new int[maxCardCount];
@@ -50,13 +53,9 @@ public class CardManager : MonoBehaviour
                 return;
             }
 
-            TeamGenerator.instance.SetMaxSpawn(-1);
-            TeamGenerator.instance.SetCurrentSpawn(-1);
+            teamGenerator.SetMaxSpawn(-1);
+            teamGenerator.SetCurrentSpawn(-1);
         }     
-        else if (teamType == TeamType.Enemy)
-        {
-            Debug.Log("Àû À¯´Ö »ç¿ë");
-        }
 
         CardType cardType = unit.GetCardType();
         int i = 0;
@@ -138,6 +137,7 @@ public class CardManager : MonoBehaviour
         {
             card.GetComponent<Image>().sprite = cardBack;
             card.GetComponent<RectTransform>().sizeDelta = new Vector2(120f, 160f);
+            enemyAI.SetWasteCount(-4);
 
             for (int i = 0; i < card.transform.childCount; i++)
             {
@@ -165,38 +165,65 @@ public class CardManager : MonoBehaviour
         {
             case CardName.Desert:
                 cardAffect.Desert();
+                recentCardType = CardType.Environment;
                 break;
 
             case CardName.Volcano:
                 cardAffect.Volcano();
+                recentCardType = CardType.Environment;
                 break;
 
             case CardName.Walkway:
                 cardAffect.Walkway(cardTeam);
+                recentCardType = CardType.Road;
                 break;
 
             case CardName.Wormhole:
                 cardAffect.Wormhole(cardTeam);
+                recentCardType = CardType.Road;
                 break;
 
             case CardName.Tax:
                 cardAffect.Tax(cardTeam);
+                recentCardType = CardType.Castle;
                 break;
 
             case CardName.Drum:
                 cardAffect.Drum(cardTeam);
+                recentCardType = CardType.Castle;
                 break;
         }
 
         currentCardCount--;
         teamGenerator.SetMaxSpawn(requireCount);
-
+        ResetRecentCardType();
         Destroy(card);             
+    }
+
+    IEnumerator ResetRecentCardType()
+    {
+        yield return new WaitForSeconds(10f);
+        recentCardType = CardType.None;
+    }
+
+    public void Clash()
+    {
+
     }
 
     public void ColorUnitDrop(UnitDrop unitDrop, Color color)
     {
         Image unitDropImg = unitDrop.GetComponent<Image>();
         unitDropImg.color = color;
+    }
+
+    public CardType GetRecentCardType()
+    {
+        return recentCardType;
+    }
+
+    public int GetCurrentCardCount()
+    {
+        return currentCardCount;
     }
 }

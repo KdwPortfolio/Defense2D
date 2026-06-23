@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
 public enum UseType
 {
@@ -9,14 +10,18 @@ public enum UseType
 
 public class EnemyAI : MonoBehaviour
 {
+    public static EnemyAI instance;
+
     UnitManager unitManager;
-    [SerializeField] UnitDrop unitDrop;
+    [SerializeField] CardManager teamCardManager;
+    [SerializeField] CardManager enemyCardManager;
+    [SerializeField] UnitDrop enemyUnitDrop;
 
     [SerializeField] TextMeshProUGUI cardCountTxt;
 
     List<CardType> typeList = new List<CardType>();
 
-    UseType useType;
+    UseType useType = UseType.None;
 
     Unit selectedUnit;
 
@@ -31,15 +36,30 @@ public class EnemyAI : MonoBehaviour
 
     bool isCanMove = false;
 
+    void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            instance = this;
+        }
+    }
+
     void Start()
     {
         unitManager = UnitManager.instance;
-
-        useType = UseType.None;
     }
 
     void Update()
     {
+        if (enemyCardManager.GetCurrentCardCount() > 1)
+        {
+            CheckUseCard();
+        }
+
         checktimer += Time.deltaTime;
 
         if (checktimer >= 5.0f)
@@ -49,11 +69,11 @@ public class EnemyAI : MonoBehaviour
             CheckEnemyUnits();
         }
 
-        if (selectedUnit == null || unitDrop == null)
+        if (selectedUnit == null || enemyUnitDrop == null)
             return;
 
         if (isCanMove)
-            RandomUnitMove(selectedUnit, unitDrop);
+            RandomUnitMove(selectedUnit, enemyUnitDrop);
     }
 
     void CheckEnemyUnits()
@@ -84,10 +104,15 @@ public class EnemyAI : MonoBehaviour
             }
         }
 
-        int totalCount = environmentCount + roadCount + castleCount;
+        if (typeList.Count < 3)
+            return;
 
-        if (totalCount >= 3)
-            RandomUnitPick(CardType.Environment); // 임시 조건
+        if (environmentCount >= roadCount && environmentCount >= castleCount)
+            RandomUnitPick(CardType.Environment);
+        else if (roadCount >= environmentCount && roadCount >= castleCount)
+            RandomUnitPick(CardType.Road);
+        else if (castleCount >= environmentCount && castleCount >= roadCount)
+            RandomUnitPick(CardType.Castle);
     }
 
 
@@ -125,6 +150,7 @@ public class EnemyAI : MonoBehaviour
         }
 
         isCanMove = true;
+        typeList.Remove(type);
 
         Debug.Log(type + " 타입 이동");
     }
@@ -145,10 +171,61 @@ public class EnemyAI : MonoBehaviour
         if (remainDistance < 0.01f)
         {
             selectedUnit.transform.position = unitDrop.transform.position;
-            wasteCount++;
-            cardCountTxt.text = wasteCount + "/ 3";
-            isCanMove = false;
         }
+    }
+
+    void CheckUseCard()
+    {
+        StartCoroutine(DelayCheck());
+    }
+
+    IEnumerator DelayCheck()
+    {
+        float delay = Random.Range(5f, 10f);
+
+        yield return new WaitForSeconds(delay);
+
+        if (teamCardManager.GetRecentCardType() == CardType.None)
+            useType = UseType.First;
+        else if (teamCardManager.GetRecentCardType() != CardType.None)
+            useType = UseType.Later;
+
+        if (useType == UseType.First)
+        {
+            GameObject card = enemyUnitDrop.transform.GetChild(0).gameObject;
+            enemyCardManager.UseCard(card);
+        }
+        else if (useType == UseType.Later)
+        {
+            for (int i = 0; i < enemyUnitDrop.transform.childCount; i++)
+            {
+                GameObject card = enemyUnitDrop.transform.GetChild(i).gameObject;
+
+                if (card.GetComponent<Card>().GetCardType() == enemyCardManager.GetRecentCardType())
+                {
+                    enemyCardManager.UseCard(card);
+                }
+            }
+        }
+        else if (useType == UseType.Clash)
+        {
+            //
+        }
+    }
+
+    public void SetWasteCount(int add)
+    {
+        if (wasteCount < 0)
+            wasteCount = 0;
+
+        wasteCount += add;
+        cardCountTxt.text = wasteCount + "/3";
+        isCanMove = false;
+    }
+
+    public void RemoveTypeList(Unit unit)
+    {
+        typeList.Remove(unit.GetCardType());
     }
 }
 

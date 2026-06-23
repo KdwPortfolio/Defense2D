@@ -20,6 +20,7 @@ public enum CardType
 public class Unit: MonoBehaviour
 {
     UnitManager unitManager;
+    EnemyAI enemyAI;
 
     [SerializeField] TeamType teamType;
     [SerializeField] AttackType attackType;
@@ -57,15 +58,18 @@ public class Unit: MonoBehaviour
 
     void Awake()
     {
-        unitManager = UnitManager.instance;
-
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         spriteRender = GetComponent<SpriteRenderer>();
+
+        unitManager = UnitManager.instance;
     }
 
     void Start()
     {
+        
+        enemyAI = EnemyAI.instance;
+
         GameObject[] bothCastle = GameObject.FindGameObjectsWithTag("Castle");
         foreach (GameObject castle in bothCastle)
         {
@@ -133,6 +137,7 @@ public class Unit: MonoBehaviour
             return;
 
         health -= enemyDamage;
+        Debug.Log("[" + gameObject.name + "] 남은 체력: " + health);
 
         if (health <= 0)
         {          
@@ -172,12 +177,13 @@ public class Unit: MonoBehaviour
 
         if (attackType == AttackType.ChargeMultiple)
         {
-            StartCoroutine(ChargeAttack());
+            StopCoroutine(ChargeAttack());
         }
 
-        if (teamType == TeamType.Enemy && goldDrop > 0)
+        if (teamType == TeamType.Enemy)
         {
-            GameManager.instance.SetGold(goldDrop);
+            if (goldDrop > 0)
+                GameManager.instance.SetGold(goldDrop);
         }
 
         isDead = true;
@@ -269,6 +275,7 @@ public class Unit: MonoBehaviour
     void OnDisable()
     {
         unitManager.RemoveList(this);
+        enemyAI.RemoveTypeList(this);
     }
 
     void OnMouseDown()

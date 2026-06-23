@@ -4,9 +4,6 @@ using TMPro;
 
 public class TeamGenerator : MonoBehaviour
 {
-    public static TeamGenerator instance;
-    UnitManager unitManager;
-
     [SerializeField] SpawnSO[] spawnSO;
     [SerializeField] Transform castle;
     [SerializeField] Image[] buttonFill;
@@ -18,22 +15,8 @@ public class TeamGenerator : MonoBehaviour
     int currentSpawn = 0;
     int maxSpawn = 15;
 
-    void Awake()
-    {
-        if (instance != null)
-        {
-            Destroy(this);
-        }
-        else
-        {
-            instance = this;
-        }
-    }
-
     void Start()
     {
-        unitManager = UnitManager.instance;
-
         spawnPos = new Vector3(castle.position.x + 0.5f, -1.5f, 0f);
         cooltimes = new float[spawnSO.Length];
 

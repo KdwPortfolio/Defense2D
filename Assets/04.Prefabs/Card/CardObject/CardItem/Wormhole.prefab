@@ -334,6 +334,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6595d9cb2f4dc57448963001360f62be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cardType: 2
   cardName: 3
 --- !u!114 &1051175050684584427
 MonoBehaviour:

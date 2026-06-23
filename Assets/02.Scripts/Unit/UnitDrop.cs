@@ -4,10 +4,16 @@ public class UnitDrop : MonoBehaviour
 {
     [SerializeField] TeamType teamType;
 
+    EnemyAI enemyAI;
     [SerializeField] CardManager cardManager;
     Unit currentUnit;
 
     int unitDropIndex;
+
+    void Start()
+    {
+        enemyAI = EnemyAI.instance;
+    }
 
     void Update()
     {
@@ -21,10 +27,6 @@ public class UnitDrop : MonoBehaviour
 
             cardManager.WasteUnit(currentUnit, this);
             cardManager.ColorUnitDrop(this, Color.white);
-        }
-        else if (teamType == TeamType.Enemy)
-        {
-            //
         }
         
         currentUnit = null;
@@ -41,8 +43,10 @@ public class UnitDrop : MonoBehaviour
                 if (teamType == TeamType.Team)
                     cardManager.ColorUnitDrop(this, Color.green);
                 else if (teamType == TeamType.Enemy)
+                {
                     cardManager.WasteUnit(unit, this);
-
+                    enemyAI.SetWasteCount(1);
+                }                  
             }
         }
     }

@@ -971,7 +971,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2074791872}
-  - {fileID: 1599790001}
   m_Father: {fileID: 1388508526}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &405641634
@@ -2834,6 +2833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   teamType: 2
+  teamGenerator: {fileID: 678466954}
   cardAffect: {fileID: 450982682}
   environmentCardPrefab:
   - {fileID: 2999591581383044, guid: bcbf4b9110d042843abad5beb6418985, type: 3}
@@ -3500,8 +3500,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1691340541}
+  m_Children: []
   m_Father: {fileID: 883575014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -3908,7 +3907,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ae616f4c4db68d41868c6d269a43fb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unitDrop: {fileID: 1020295517}
+  enemyCardManager: {fileID: 765484956}
+  enemyUnitDrop: {fileID: 1020295517}
   cardCountTxt: {fileID: 1691340542}
 --- !u!1 &1246416176
 GameObject:
@@ -4519,6 +4519,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1691340541}
   - {fileID: 185896717}
   - {fileID: 679518526}
   m_Father: {fileID: 1586690137}
@@ -5086,7 +5087,7 @@ GameObject:
   - component: {fileID: 1599790001}
   - component: {fileID: 1599790002}
   m_Layer: 0
-  m_Name: TeamManager
+  m_Name: UnitManager
   m_TagString: UnitManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5105,7 +5106,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 382538442}
+  m_Father: {fileID: 1856563960}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1599790002
 MonoBehaviour:
@@ -5234,7 +5235,7 @@ GameObject:
   - component: {fileID: 1691340543}
   - component: {fileID: 1691340542}
   m_Layer: 0
-  m_Name: EnemyCardCount
+  m_Name: EnemyCardCountText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5252,11 +5253,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1020295512}
+  m_Father: {fileID: 1528007788}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 175, y: 0}
+  m_AnchoredPosition: {x: 725, y: 449.99997}
   m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1691340542
@@ -5602,6 +5603,7 @@ Transform:
   m_Children:
   - {fileID: 271501883}
   - {fileID: 450982683}
+  - {fileID: 1599790001}
   m_Father: {fileID: 1388508526}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1885123153
@@ -6328,6 +6330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   teamType: 1
+  teamGenerator: {fileID: 678466954}
   cardAffect: {fileID: 450982682}
   environmentCardPrefab:
   - {fileID: 2999591581383044, guid: bcbf4b9110d042843abad5beb6418985, type: 3}

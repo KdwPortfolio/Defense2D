@@ -8,19 +8,19 @@ public enum HoleType
 
 public class Wormhole : MonoBehaviour
 {
-    [SerializeField] private HoleType holeType;
+    [SerializeField] HoleType holeType;
 
-    private CardAffect cardAffect;
+    CardAffect cardAffect;
 
-    private GameObject roadArea;
-    private GameObject noRoadArea;
-    [SerializeField] private GameObject noRoadPrefab;
+    GameObject roadArea;
+    GameObject noRoadArea;
+    [SerializeField] GameObject noRoadPrefab;
 
-    private Wormhole firstHole;
-    private Wormhole secondHole;
-    [SerializeField] private GameObject secondHolePrefab;
+    Wormhole firstHole;
+    Wormhole secondHole;
+    [SerializeField] GameObject secondHolePrefab;
 
-    private int hitCount;
+    int hitCount;
 
     bool isOnArea;
     bool isCanPlace;

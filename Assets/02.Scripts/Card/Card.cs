@@ -10,8 +10,9 @@ public enum CardName
 
 public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    [SerializeField] CardType cardType;
     [SerializeField] CardName cardName;
-    TeamType teamType;
+    TeamType teamType;  
 
     CardManager teamCardManager;
 
@@ -125,6 +126,10 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
         return teamType;
     }
 
+    public CardType GetCardType()
+    {
+        return cardType;
+    }
     public void SetTeamType(TeamType cardTeam)
     {
         teamType = cardTeam;

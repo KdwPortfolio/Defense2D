@@ -33,6 +33,7 @@ public class Castle : MonoBehaviour
             return;
 
         health -= enemyDamage;
+        Debug.Log("[" + gameObject.name + "] 남은 체력: " + health);
 
         if (health <= 0)
         {

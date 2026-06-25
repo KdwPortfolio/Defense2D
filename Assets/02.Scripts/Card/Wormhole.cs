@@ -12,6 +12,9 @@ public class Wormhole : MonoBehaviour
 
     CardAffect cardAffect;
 
+    BoxCollider2D roadAreaBC2D;
+    SpriteRenderer roadAreaSR;
+
     GameObject roadArea;
     GameObject noRoadArea;
     [SerializeField] GameObject noRoadPrefab;
@@ -29,17 +32,16 @@ public class Wormhole : MonoBehaviour
     void Awake()
     {
         roadArea = gameObject.transform.parent.gameObject;
-
-        roadArea.GetComponent<BoxCollider2D>().enabled = false;
-        roadArea.GetComponent<SpriteRenderer>().enabled = false;
+        roadAreaBC2D = roadArea.GetComponent<BoxCollider2D>();
+        roadAreaSR = roadArea.GetComponent<SpriteRenderer>();
     }
 
     void Start()
     {
         cardAffect = FindAnyObjectByType<CardAffect>();
 
-        roadArea.GetComponent<BoxCollider2D>().enabled = true;
-        roadArea.GetComponent<SpriteRenderer>().enabled = true;
+        roadAreaBC2D.enabled = true;
+        roadAreaSR.enabled = true;
     }
 
     void Update()
@@ -102,8 +104,8 @@ public class Wormhole : MonoBehaviour
             noRoadArea = firstHole.GetNoRoadArea();
             Destroy(noRoadArea);
 
-            roadArea.GetComponent<BoxCollider2D>().enabled = false;
-            roadArea.GetComponent<SpriteRenderer>().enabled = false;
+            roadAreaBC2D.enabled = false;
+            roadAreaSR.enabled = false;
             
             isPlaced = true;
         }

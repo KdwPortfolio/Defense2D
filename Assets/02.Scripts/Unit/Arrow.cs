@@ -12,7 +12,7 @@ public class Arrow : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.velocity = new Vector2(teamType == TeamType.Team ? arrowSpeed: -arrowSpeed, 0f);
+        rb.velocity = new Vector2(teamType == TeamType.Team ? arrowSpeed : -arrowSpeed, 0f);
     }
 
     void OnTriggerEnter2D(Collider2D coll)
@@ -31,6 +31,6 @@ public class Arrow : MonoBehaviour
         Vector3 currentPos = new Vector3(transform.position.x, transform.position.y, transform.position.z);
         Destroy(gameObject);
 
-        GameObject explode = Instantiate(arrowExplode, currentPos, Quaternion.identity);
+        Instantiate(arrowExplode, currentPos, Quaternion.identity);
     }
 }

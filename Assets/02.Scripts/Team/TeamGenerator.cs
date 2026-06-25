@@ -22,7 +22,7 @@ public class TeamGenerator : MonoBehaviour
 
         for (int i = 0; i < spawnSO.Length; i++)
         {
-            spawnPrice[i].text = spawnSO[i].Cost.ToString() + "G";
+            spawnPrice[i].text = $"{spawnSO[i].Cost}G";
             cooltimes[i] = 0;
         }
     }
@@ -61,7 +61,7 @@ public class TeamGenerator : MonoBehaviour
         
         if (currentSpawn >= maxSpawn)
         {
-            GameManager.instance.WarnTxtAdd("최대 유닛 수에 도달했습니다. [" + maxSpawn + "명]");
+            GameManager.instance.WarnTxtAdd($"최대 유닛 수에 도달했습니다. [{maxSpawn}명]") ;
             return;
         }
 

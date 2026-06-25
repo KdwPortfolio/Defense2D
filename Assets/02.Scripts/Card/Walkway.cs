@@ -8,6 +8,9 @@ public class Walkway : MonoBehaviour
     GameObject roadArea;
     Animator anim;
 
+    BoxCollider2D roadAreaBC2D;
+    SpriteRenderer roadAreaSR;
+
     float forceMoveAmount = 0.25f;
 
     float maxTime = 10f;
@@ -17,12 +20,15 @@ public class Walkway : MonoBehaviour
 
     void Start()
     {
+        roadAreaBC2D = roadArea.GetComponent<BoxCollider2D>();
+        roadAreaSR = roadArea.GetComponent<SpriteRenderer>();
+
         anim = GetComponent<Animator>();
         anim.SetBool("isUnitOn", false);
 
         roadArea = gameObject.transform.parent.gameObject;
-        roadArea.GetComponent<BoxCollider2D>().enabled = true;
-        roadArea.GetComponent<SpriteRenderer>().enabled = true;      
+        roadAreaBC2D.enabled = true;
+        roadAreaSR.enabled = true;      
     }
 
     void Update()
@@ -43,8 +49,8 @@ public class Walkway : MonoBehaviour
         
         isPlaced = true;
 
-        roadArea.GetComponent<BoxCollider2D>().enabled = false;
-        roadArea.GetComponent<SpriteRenderer>().enabled = false;
+        roadAreaBC2D.enabled = false;
+        roadAreaSR.enabled = false;
 
         WaitDespawn();
     }

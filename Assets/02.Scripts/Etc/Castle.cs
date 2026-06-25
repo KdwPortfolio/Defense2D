@@ -17,8 +17,8 @@ public class Castle : MonoBehaviour
     void Awake()
     {
         spriteRend = GetComponent<SpriteRenderer>();
-        ogColor = spriteRend.color;
         anim = GetComponent<Animator>();
+        ogColor = spriteRend.color;
     }
 
     void Start()

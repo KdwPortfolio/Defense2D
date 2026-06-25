@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class CardAffect : MonoBehaviour
 {
     UnitManager unitManager;
+    GameManager gm;
 
     [SerializeField] GameObject[] bothCastle;
 
@@ -32,6 +33,7 @@ public class CardAffect : MonoBehaviour
     void Start()
     {
         unitManager = UnitManager.instance;
+        gm = GameManager.instance;
 
         bgEffects[0].SetActive(false);
         bgEffects[1].SetActive(false);
@@ -71,7 +73,7 @@ public class CardAffect : MonoBehaviour
     {
         if (isEnviornmentCardActive)
         {
-            GameManager.instance.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
+            gm.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
             return;
         }
 
@@ -83,7 +85,7 @@ public class CardAffect : MonoBehaviour
     {
         SetEnvironment(1, 10f);
 
-        for (float time = 0f; time < 10f; time += 2f)
+        for(int i=0; i < 5; i++)
         {
             SetActiveBg(0, 2f);
 
@@ -113,7 +115,7 @@ public class CardAffect : MonoBehaviour
     {
         if (isEnviornmentCardActive)
         {
-            GameManager.instance.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
+            gm.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
             return;
         }
 
@@ -125,7 +127,7 @@ public class CardAffect : MonoBehaviour
     {
         SetEnvironment(2, 8f);
 
-        for (float time = 0f; time < 8f; time += 2f)
+        for (int i=0; i < 4; i++)
         {
             bgEffects[1].SetActive(true);
             DamageAll(10);
@@ -146,7 +148,7 @@ public class CardAffect : MonoBehaviour
     {
         if (isRoadCardActive)
         {
-            GameManager.instance.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
+            gm.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
             return;
         }
 
@@ -161,19 +163,19 @@ public class CardAffect : MonoBehaviour
     {
         if (isRoadCardActive)
         {
-            GameManager.instance.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
+            gm.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
             return;
         }
 
         SetIsRoadCardActive(true);
-        GameObject firstHole = Instantiate(firstholePrefab, roadPanel);
+        Instantiate(firstholePrefab, roadPanel);
     }
 
     public void Tax(TeamType cardTeam)
     {
         if (isCastleCardActive)
         {
-            GameManager.instance.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
+            gm.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
             return;
         }
 
@@ -188,25 +190,25 @@ public class CardAffect : MonoBehaviour
 
     IEnumerator TaxAffect(TeamType cardTeam)
     {
-        float goldIncreaseRate = GameManager.instance.GetGoldIncreaseRate();
+        float goldIncreaseRate = gm.GetGoldIncreaseRate();
 
-        GameManager.instance.SetGold(25);
-        GameManager.instance.SetGoldIncreaseRate(goldIncreaseRate);
+        gm.SetGold(25);
+        gm.SetGoldIncreaseRate(goldIncreaseRate);
 
         if (cardTeam == TeamType.Team)
         {
-            GameManager.instance.SetActiveDebuffText(true);
+            gm.SetActiveDebuffText(true);
             goldIcon.sprite = goldIconSprite[1];
         }
 
         SetIsCastleCardActive(false);
 
         yield return new WaitForSeconds(10f);
-        GameManager.instance.SetGoldIncreaseRate(-goldIncreaseRate);
+        gm.SetGoldIncreaseRate(-goldIncreaseRate);
 
         if (cardTeam == TeamType.Team)
         {
-            GameManager.instance.SetActiveDebuffText(false);
+            gm.SetActiveDebuffText(false);
             goldIcon.sprite = goldIconSprite[0];
         }
     }
@@ -215,7 +217,7 @@ public class CardAffect : MonoBehaviour
     {
         if (isCastleCardActive)
         {
-            GameManager.instance.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
+            gm.WarnTxtAdd("아직 같은 타입의 카드가 발동 중입니다.");
             return;
         }
 

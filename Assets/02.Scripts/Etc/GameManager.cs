@@ -10,12 +10,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI goldText;
     [SerializeField] private GameObject taxDebuff;
     [SerializeField] private TextMeshProUGUI warnTxt;
-    private Queue<TextMeshProUGUI> warnTxts;
 
     [SerializeField] private GameObject stageClearScreen;
     [SerializeField] private GameObject gameOverScreen;
 
     [SerializeField] private RectTransform rectWarnSlot;
+
+    private Queue<TextMeshProUGUI> warnTxts = new Queue<TextMeshProUGUI>();
 
     private int currentGold;
     private float goldIncreaseRate = 0.5f;
@@ -36,14 +37,12 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        warnTxts = new Queue<TextMeshProUGUI>();
-
         gameOverScreen.SetActive(false);
         stageClearScreen.SetActive(false);
         SetActiveDebuffText(false);
 
         currentGold = 10;
-        goldText.text = currentGold.ToString() + "G";
+        goldText.text = $"{currentGold}G";
     }
 
     void Update()
@@ -58,7 +57,7 @@ public class GameManager : MonoBehaviour
         if (goldTimer >= goldIncreaseRate)
         {
             currentGold += goldAddAmount;
-            goldText.text = currentGold.ToString() + "G";
+            goldText.text = $"{currentGold}G";
 
             goldTimer = 0f;
         }
@@ -77,7 +76,7 @@ public class GameManager : MonoBehaviour
     public void SetGold(int value)
     {
         currentGold += value;
-        goldText.text = currentGold.ToString() + "G";
+        goldText.text = $"{currentGold}G";
     }
 
     public void SetGoldIncreaseRate(float value)

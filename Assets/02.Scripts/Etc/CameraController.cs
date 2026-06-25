@@ -17,6 +17,7 @@ public class CameraController : MonoBehaviour
 
     void Update()
     {
+        // mathf.clamp ¾µ°Í
         if (Input.GetKeyDown(KeyCode.A))
         {
             LeftRightImg[0].color = new Color(0, 1, 0, 0.5f);

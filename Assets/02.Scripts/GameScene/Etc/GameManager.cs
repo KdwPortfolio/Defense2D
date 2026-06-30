@@ -1,27 +1,32 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
-    [SerializeField] private TextMeshProUGUI goldText;
-    [SerializeField] private GameObject taxDebuff;
-    [SerializeField] private TextMeshProUGUI warnTxt;
+    [SerializeField] Button pauseButton;
+    [SerializeField] Button backButton;
+    [SerializeField] GameObject PauseObj;
 
-    [SerializeField] private GameObject stageClearScreen;
-    [SerializeField] private GameObject gameOverScreen;
+    [SerializeField] TextMeshProUGUI goldText;
+    [SerializeField] GameObject taxDebuff;
+    [SerializeField] TextMeshProUGUI warnTxt;
 
-    [SerializeField] private RectTransform rectWarnSlot;
+    [SerializeField] GameObject stageClearScreen;
+    [SerializeField] GameObject gameOverScreen;
 
-    private Queue<TextMeshProUGUI> warnTxts = new Queue<TextMeshProUGUI>();
+    [SerializeField] RectTransform rectWarnSlot;
 
-    private int currentGold;
-    private float goldIncreaseRate = 0.5f;
-    private int goldAddAmount = 1;
-    private float goldTimer = 0;
+    Queue<TextMeshProUGUI> warnTxts = new Queue<TextMeshProUGUI>();
+
+    int currentGold;
+    float goldIncreaseRate = 0.5f;
+    int goldAddAmount = 1;
+    float goldTimer = 0;
 
     void Awake()
     {
@@ -33,10 +38,15 @@ public class GameManager : MonoBehaviour
         {
             instance = this;
         }
+
+        PauseObj.SetActive(false);
     }
 
     void Start()
     {
+        pauseButton.onClick.AddListener(PauseGame);
+        backButton.onClick.AddListener(BackGame);
+
         gameOverScreen.SetActive(false);
         stageClearScreen.SetActive(false);
         SetActiveDebuffText(false);
@@ -50,7 +60,19 @@ public class GameManager : MonoBehaviour
         GoldIncrease();
     }
 
-    private void GoldIncrease()
+    void PauseGame()
+    {
+        PauseObj.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    void BackGame()
+    {
+        PauseObj.SetActive(false);
+        Time.timeScale = 1f;
+    }
+
+    void GoldIncrease()
     {
         goldTimer += Time.deltaTime;
 
@@ -110,7 +132,7 @@ public class GameManager : MonoBehaviour
         StartCoroutine(WarnTxtAddAffect(text));
     }
 
-    private IEnumerator WarnTxtAddAffect(string text)
+    IEnumerator WarnTxtAddAffect(string text)
     {
         if (warnTxts.Count == 0)
         {

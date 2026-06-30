@@ -228,10 +228,10 @@ RectTransform:
   - {fileID: 679518526}
   m_Father: {fileID: 738404041}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &185896716
 GameObject:
@@ -257,15 +257,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 185896716}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 90}
-  m_LocalScale: {x: 0.009259259, y: 0.009259259, z: 0.009259259}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 96053824}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -960, y: -537.2222}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &229468290
@@ -566,8 +566,8 @@ MonoBehaviour:
   goldText: {fileID: 679518527}
   taxDebuff: {fileID: 1549199469}
   warnTxt: {fileID: 3981287442564485445, guid: 8d01bf82fc49afa40872c5031dd8be78, type: 3}
-  stageClearScreen: {fileID: 0}
-  gameOverScreen: {fileID: 0}
+  stageClearScreen: {fileID: 71435108}
+  gameOverScreen: {fileID: 1646884687}
   rectWarnSlot: {fileID: 185896717}
 --- !u!4 &271501883
 Transform:
@@ -2628,7 +2628,7 @@ RectTransform:
   m_GameObject: {fileID: 679518525}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 90}
-  m_LocalScale: {x: 0.009259259, y: 0.009259259, z: 0.009259259}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 296068391}
@@ -2637,7 +2637,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -916.1111, y: -585.69446}
+  m_AnchoredPosition: {x: 325, y: -100}
   m_SizeDelta: {x: 300, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &679518527
@@ -3853,7 +3853,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ae616f4c4db68d41868c6d269a43fb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  teamCardManager: {fileID: 0}
+  teamCardManager: {fileID: 765484956}
   enemyCardManager: {fileID: 765484956}
   enemyUnitDrop: {fileID: 1020295517}
   cardCountTxt: {fileID: 1691340542}

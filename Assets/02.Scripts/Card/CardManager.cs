@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -204,11 +203,6 @@ public class CardManager : MonoBehaviour
     {
         yield return new WaitForSeconds(10f);
         recentCardType = CardType.None;
-    }
-
-    public void Clash()
-    {
-
     }
 
     public void ColorUnitDrop(UnitDrop unitDrop, Color color)

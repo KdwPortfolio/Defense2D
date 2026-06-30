@@ -4,11 +4,11 @@ using UnityEngine.UI;
 
 public class CameraController : MonoBehaviour
 {
-    [SerializeField] private Image[] LeftRightImg;
+    [SerializeField] Image[] LeftRightImg;
 
-    private Color ogColor;
+    Color ogColor;
 
-    private float cameraMoveAmount = 3f;
+    float cameraMoveAmount = 3f;
 
     void Start()
     {
@@ -17,14 +17,23 @@ public class CameraController : MonoBehaviour
 
     void Update()
     {
-        // mathf.clamp ¾µ°Í
+        transform.position = new Vector3(Mathf.Clamp(transform.position.x, 0f, 14f), 0, transform.position.z);
+
+        if (Input.GetKey(KeyCode.A))
+        {
+            gameObject.transform.Translate(-cameraMoveAmount * Time.deltaTime, 0, 0);
+        }
+        else if (Input.GetKey(KeyCode.D))
+        {
+            gameObject.transform.Translate(cameraMoveAmount * Time.deltaTime, 0, 0);
+        }
+
         if (Input.GetKeyDown(KeyCode.A))
         {
             LeftRightImg[0].color = new Color(0, 1, 0, 0.5f);
-        }
-        else if (Input.GetKey(KeyCode.A) && gameObject.transform.position.x > 0f)
-        { 
-            gameObject.transform.Translate(-cameraMoveAmount * Time.deltaTime, 0, 0);
+
+            if (transform.position.x <= 0f)
+                LeftRightImg[0].color = new Color(1, 0, 0, 0.5f);
         }
         else if (Input.GetKeyUp(KeyCode.A))
         {
@@ -34,23 +43,13 @@ public class CameraController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.D))
         {
             LeftRightImg[1].color = new Color(0, 1, 0, 0.5f);
-        }
-        else if (Input.GetKey(KeyCode.D) && gameObject.transform.position.x < 14f)
-        {
-            gameObject.transform.Translate(cameraMoveAmount * Time.deltaTime, 0, 0);
+
+            if (transform.position.x >= 14f)
+                LeftRightImg[1].color = new Color(1, 0, 0, 0.5f);
         }
         else if (Input.GetKeyUp(KeyCode.D))
         {
             LeftRightImg[1].color = ogColor;
-        }
-
-        if (Input.GetKey(KeyCode.A) && gameObject.transform.position.x <= 0f)
-        {
-            LeftRightImg[0].color = new Color(1, 0, 0, 0.5f);
-        }
-        else if (Input.GetKey(KeyCode.D) && gameObject.transform.position.x >= 14f)
-        {
-            LeftRightImg[1].color = new Color(1, 0, 0, 0.5f);
         }
     }
 }

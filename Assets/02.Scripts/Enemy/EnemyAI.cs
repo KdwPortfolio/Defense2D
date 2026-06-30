@@ -201,15 +201,11 @@ public class EnemyAI : MonoBehaviour
             {
                 GameObject card = enemyUnitDrop.transform.GetChild(i).gameObject;
 
-                if (card.GetComponent<Card>().GetCardType() == enemyCardManager.GetRecentCardType())
+                if (card.GetComponent<Card>().GetCardType() == teamCardManager.GetRecentCardType())
                 {
                     enemyCardManager.UseCard(card);
                 }
             }
-        }
-        else if (useType == UseType.Clash)
-        {
-            //
         }
     }
 
